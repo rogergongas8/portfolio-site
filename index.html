@@ -1303,6 +1303,8 @@
     }
     .dock-app-btn { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; transform-origin: bottom center; transition: transform 180ms var(--ease-spring); }
     .dock-app-btn .app-squircle { width: 44px; height: 44px; border-radius: 12px; }
+    .dock-real-ico { width: 44px; height: 44px; display: block; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+    .dock-sep { width: 1px; align-self: stretch; margin: 4px 2px 12px; background: rgba(255,255,255,.22); }
     .dock-dot { width: 4px; height: 4px; border-radius: 50%; background: transparent; }
     .dock-app-btn.active .dock-dot { background: #FFF; box-shadow: 0 0 6px #60A5FA; }
 
@@ -1748,6 +1750,7 @@
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
+  <link rel="stylesheet" href="./assets/mac/apps.css" />
 </head>
 <body>
   <!-- =====================================================
@@ -2239,6 +2242,13 @@
 
                     <!-- macOS Dock -->
                     <div class="macos-dock" id="macosDock" role="toolbar" aria-label="macOS Dock">
+                      <button type="button" class="dock-app-btn" data-dock-launch="finder" title="Finder"><img class="dock-real-ico" src="./assets/macos/finder.webp" alt="" width="44" height="44" draggable="false"><span class="dock-dot"></span></button>
+                      <button type="button" class="dock-app-btn" data-dock-launch="safari" title="Safari"><img class="dock-real-ico" src="./assets/macos/safari.webp" alt="" width="44" height="44" draggable="false"><span class="dock-dot"></span></button>
+                      <button type="button" class="dock-app-btn" data-dock-launch="chrome" title="Google Chrome"><img class="dock-real-ico" src="./assets/macos/chrome.webp" alt="" width="44" height="44" draggable="false"><span class="dock-dot"></span></button>
+                      <button type="button" class="dock-app-btn" data-dock-launch="notes" title="Notas"><img class="dock-real-ico" src="./assets/macos/notes.webp" alt="" width="44" height="44" draggable="false"><span class="dock-dot"></span></button>
+                      <button type="button" class="dock-app-btn" data-dock-launch="terminal" title="Terminal"><img class="dock-real-ico" src="./assets/macos/terminal.webp" alt="" width="44" height="44" draggable="false"><span class="dock-dot"></span></button>
+                      <button type="button" class="dock-app-btn" data-dock-launch="mail" title="Mail"><img class="dock-real-ico" src="./assets/macos/mail.webp" alt="" width="44" height="44" draggable="false"><span class="dock-dot"></span></button>
+                      <span class="dock-sep" aria-hidden="true"></span>
                       <button type="button" class="dock-app-btn" data-dock-launch="bcnmap" title="BcnMap Live"><span class="app-squircle sq-bcnmap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg></span><span class="dock-dot"></span></button>
                       <button type="button" class="dock-app-btn" data-dock-launch="signcraft" title="SignCraft Live"><span class="app-squircle sq-signcraft"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span class="dock-dot"></span></button>
                       <button type="button" class="dock-app-btn" data-dock-launch="aisearch" title="Buscador IA · Rumbo"><span class="app-squircle sq-aisearch"><span style="font-weight:900;font-size:15px;color:#fff;">R</span></span><span class="dock-dot"></span></button>
@@ -2556,6 +2566,7 @@
   <div class="toast" id="copyToast" role="status" aria-live="polite">roger.gonzalbo8@gmail.com copiado</div>
 
   <!-- Three.js r160 + GSAP 3.12.5 + ScrollTrigger -->
+  <script src="./assets/mac/apps.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
@@ -3460,7 +3471,8 @@
       }
 
       function openMacApp(key, clickedEl) {
-        const app = realMacApps[key];
+        const native = window.MacNative && window.MacNative[key];
+        const app = realMacApps[key] || native;
         if (!app) return;
         const trigger = clickedEl || getIconEl(key);
 
@@ -3479,7 +3491,13 @@
         activeMacTrigger = trigger;
         menubarAppName.textContent = app.menu;
         macWinUrlText.textContent = app.bar;
-        macWinExtLink.href = app.ext;
+        macWinExtLink.href = app.ext || '#';
+        macActiveWindow.dataset.kind = native ? 'native' : 'media';
+        macWinBody.textContent = '';
+        if (native) {
+          native.build(macWinBody, macCtx);
+          macActiveWindow.classList.toggle('maximized', key === 'safari' || key === 'chrome');
+        } else {
         macWinBody.innerHTML = `<video class="mac-real-media" src="${app.video}" poster="${app.poster}" muted playsinline preload="auto"${autoShowcase ? '' : ' loop'} aria-label="${app.menu}"></video>
           <div class="mac-caption"><strong>${app.menu}</strong><span>${app.tag}</span></div>
           <div class="mac-progress"><i></i></div>`;
@@ -3489,6 +3507,7 @@
         mediaEl.addEventListener('ended', () => { if (autoShowcase) nextShowcase(); });
         if (stageVisible) mediaEl.play().catch(() => {});
         macActiveWindow.classList.add('maximized');
+        }
         const coach = document.getElementById('notchCoachmark'); if (coach) coach.style.display = 'none';
         macActiveWindow.classList.remove('closed');
         macosDesktopArea?.classList.add('has-window');
@@ -3498,6 +3517,7 @@
         unfoldFromRect(macActiveWindow, trigger, wasOpen ? 0.05 : 0);
       }
 
+      const macCtx = { open: (k) => userOpen(k, getIconEl(k)), projects: realMacApps, order: showcaseOrder };
       const userOpen = (key, el) => { autoShowcase = false; showcaseStarted = true; macWinBody.querySelector('video')?.setAttribute('loop', ''); openMacApp(key, el); };
       document.querySelectorAll('.desktop-app-tile[data-mac-launch]').forEach(el => el.addEventListener('click', () => userOpen(el.dataset.macLaunch, el)));
       document.querySelectorAll('.dock-app-btn[data-dock-launch]').forEach(el => el.addEventListener('click', () => userOpen(el.dataset.dockLaunch, el)));
