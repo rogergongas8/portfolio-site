@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KPG Race Parts — Recambios de Competición</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #FFFFFF; color: #111; }
+    .k-hero {
+      position: relative; height: 260px;
+      background: #141414 url('../../assets/shots/kpg.jpg') center top / cover no-repeat;
+      display: flex; align-items: flex-start; justify-content: space-between; padding: 16px 24px;
+    }
+    .k-hero-bar { display: flex; gap: 10px; align-items: center; }
+    .k-btn {
+      background: #111; color: #FFF; text-decoration: none; font: inherit; font-size: 12.5px; font-weight: 700;
+      padding: 9px 16px; border-radius: 999px; border: none; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .k-btn.cart { background: #E11D48; }
+    .k-sheet { margin-top: -26px; position: relative; background: #FFF; border-radius: 26px 26px 0 0; padding: 26px clamp(18px, 4vw, 48px) 48px; }
+    .fitment-bar {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+      background: #F4F5F7; border: 1px solid rgba(0,0,0,0.08); border-radius: 16px; padding: 14px; margin-bottom: 22px;
+    }
+    .fitment-bar select, .fitment-bar input {
+      padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.14); background: #FFF; font: inherit; font-size: 13px;
+    }
+    .k-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .k-pill { padding: 8px 18px; border-radius: 999px; border: none; background: #F1F2F4; color: #222; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .k-pill.active { background: #111; color: #FFF; }
+    .k-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .k-card { background: #F7F7F8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; border: 1px solid rgba(0,0,0,0.07); }
+    .k-tag { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #E11D48; }
+    .add-btn { background: #111; color: #FFF; border: none; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .add-btn:hover { background: #E11D48; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(360px, 92vw); background: #FFF;
+      box-shadow: -14px 0 40px rgba(0,0,0,0.22); padding: 22px; display: flex; flex-direction: column; gap: 14px;
+      transform: translateX(105%); transition: transform 240ms ease; z-index: 40;
+    }
+    .drawer.open { transform: translateX(0); }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid #EEE; font-size: 13px; }
+    @media (max-width: 720px) { .fitment-bar { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="k-hero">
+    <a href="https://kpgraceparts.es" target="_blank" rel="noopener noreferrer" class="k-btn">Abrir kpgraceparts.es (Producción) ↗</a>
+    <div class="k-hero-bar">
+      <button type="button" class="k-btn cart" id="openCartBtn">Carrito (0)</button>
+    </div>
+  </div>
+  <div class="k-sheet">
+    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:28px;letter-spacing:-0.03em;margin-bottom:14px;">Buscador de recambios por moto · Shopify Horizon</h2>
+
+    <div class="fitment-bar">
+      <select id="selBrand">
+        <option value="all">Todas las marcas</option>
+        <option value="Honda">Honda</option>
+        <option value="Yamaha">Yamaha</option>
+        <option value="Kawasaki">Kawasaki</option>
+        <option value="Ducati">Ducati</option>
+      </select>
+      <select id="selCat">
+        <option value="all">Todas las categorías</option>
+        <option value="Carenados">Carenados</option>
+        <option value="Estriberas">Estriberas &amp; Mandos</option>
+        <option value="Protección">Protección Carbono</option>
+        <option value="Frenos">Frenos &amp; Telemetría</option>
+      </select>
+      <input type="text" id="kSearch" placeholder="Buscar pieza o modelo (ej. CBR, R6)..." style="grid-column: span 2;" />
+    </div>
+
+    <div class="k-pills">
+      <button type="button" class="k-pill active" data-brand="all">Todos</button>
+      <button type="button" class="k-pill" data-brand="Honda">Honda</button>
+      <button type="button" class="k-pill" data-brand="Yamaha">Yamaha</button>
+      <button type="button" class="k-pill" data-brand="Kawasaki">Kawasaki</button>
+      <button type="button" class="k-pill" data-brand="Ducati">Ducati</button>
+    </div>
+
+    <div class="k-grid" id="kGrid"></div>
+  </div>
+
+  <aside class="drawer" id="cartDrawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:17px;">Tu carrito · KPG Race</strong>
+      <button type="button" id="closeCartBtn" style="border:none;background:#F1F2F4;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:800;">×</button>
+    </div>
+    <div id="shipBar" style="font-size:12px;color:#047857;background:#ECFDF5;padding:8px 12px;border-radius:10px;font-weight:600;">Envío gratis en pedidos desde 250 €</div>
+    <div id="cartItems" style="flex:1;overflow:auto;"></div>
+    <div style="border-top:1px solid #E5E7EB;padding-top:14px;">
+      <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800;margin-bottom:12px;">
+        <span>Subtotal</span><span id="cartTotal">0,00 €</span>
+      </div>
+      <a href="https://kpgraceparts.es" target="_blank" rel="noopener noreferrer" class="k-btn" style="display:block;text-align:center;">Finalizar en kpgraceparts.es ↗</a>
+    </div>
+  </aside>
+
+  <script>
+    const items = [
+      { id: 1, brand: 'Honda', cat: 'Carenados', model: 'CBR600RR / CBR1000RR-R', name: 'Carenado Circuito Fibra Pro', price: 489 },
+      { id: 2, brand: 'Yamaha', cat: 'Estriberas', model: 'YZF-R6 / YZF-R1', name: 'Estriberas Regulables CNC 7075', price: 319 },
+      { id: 3, brand: 'Kawasaki', cat: 'Protección', model: 'ZX-10R (2021–2026)', name: 'Protector Motor Carbono Kevlar', price: 195 },
+      { id: 4, brand: 'Honda', cat: 'Estriberas', model: 'CBR1000RR-R SP', name: 'Semimanillares GP 50mm Elevación 0°', price: 164 },
+      { id: 5, brand: 'Ducati', cat: 'Frenos', model: 'Panigale V4 / V4S', name: 'Conductos Refrigeración Pinza Carbono', price: 229 },
+      { id: 6, brand: 'Yamaha', cat: 'Frenos', model: 'YZF-R1 / R6', name: 'Protector Maneta Freno FIM Spec', price: 94 }
+    ];
+    const cart = [];
+
+    function syncCart() {
+      const qty = cart.reduce((s, x) => s + x.q, 0);
+      const sum = cart.reduce((s, x) => s + x.price * x.q, 0);
+      document.getElementById('openCartBtn').textContent = `Carrito (${qty})`;
+      document.getElementById('cartTotal').textContent = sum.toLocaleString('es-ES', { minimumFractionDigits: 2 }) + ' €';
+      document.getElementById('shipBar').textContent = sum >= 250 ? '✓ ¡Tienes envío urgente 24h GRATIS!' : `Te faltan ${(250 - sum).toFixed(0)} € para envío 24h gratis`;
+      document.getElementById('cartItems').innerHTML = cart.length ? cart.map(c => `
+        <div class="cart-item">
+          <div><div style="font-weight:700;">${c.name}</div><div style="font-size:11.5px;color:#64748B;">${c.brand} · ${c.price} € × ${c.q}</div></div>
+          <button type="button" data-rem="${c.id}" style="border:none;background:#FEE2E2;color:#B91C1C;border-radius:6px;padding:4px 8px;cursor:pointer;font-weight:700;">–</button>
+        </div>
+      `).join('') : '<p style="color:#64748B;font-size:13px;">Añade cualquier pieza para probar el carrito interactivo.</p>';
+      document.querySelectorAll('[data-rem]').forEach(b => b.onclick = () => {
+        const i = cart.findIndex(x => x.id === Number(b.dataset.rem));
+        if (i >= 0) { cart[i].q > 1 ? cart[i].q-- : cart.splice(i, 1); syncCart(); }
+      });
+    }
+
+    function render() {
+      const br = document.getElementById('selBrand').value;
+      const cat = document.getElementById('selCat').value;
+      const q = document.getElementById('kSearch').value.toLowerCase();
+      const f = items.filter(i => (br === 'all' || i.brand === br) && (cat === 'all' || i.cat === cat) && (i.name + i.model + i.brand).toLowerCase().includes(q));
+      const g = document.getElementById('kGrid');
+      g.innerHTML = f.map(i => `
+        <div class="k-card">
+          <div>
+            <div class="k-tag">${i.brand} · ${i.cat}</div>
+            <h3 style="font-size:15px;margin:6px 0 4px;">${i.name}</h3>
+            <p style="font-size:12px;color:#64748B;">Fitment: ${i.model}</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid rgba(0,0,0,0.08);">
+            <strong style="font-size:16px;">${i.price},00 €</strong>
+            <button type="button" class="add-btn" data-add="${i.id}">+ Añadir</button>
+          </div>
+        </div>
+      `).join('') || '<p style="color:#64748B;font-size:14px;">No hay piezas con ese filtro.</p>';
+      g.querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
+        const it = items.find(x => x.id === Number(b.dataset.add));
+        const ex = cart.find(x => x.id === it.id);
+        if (ex) ex.q++; else cart.push({ ...it, q: 1 });
+        syncCart();
+        document.getElementById('cartDrawer').classList.add('open');
+      });
+    }
+    render(); syncCart();
+
+    ['selBrand', 'selCat', 'kSearch'].forEach(id => document.getElementById(id).addEventListener('input', render));
+    document.querySelectorAll('.k-pill').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.k-pill').forEach(x => x.classList.toggle('active', x === b));
+      document.getElementById('selBrand').value = b.dataset.brand;
+      render();
+    });
+    document.getElementById('openCartBtn').onclick = () => document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('closeCartBtn').onclick = () => document.getElementById('cartDrawer').classList.remove('open');
+  </script>
+</body>
+</html>

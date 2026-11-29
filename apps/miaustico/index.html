@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Miaustico — Practise the Spanish past tenses</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #F5F6FA; color: #141824; }
+    .m-hero {
+      background: #2753AF; color: #FFFFFF;
+      padding: 36px clamp(20px, 5vw, 60px) 52px;
+      position: relative; overflow: hidden; border-radius: 0 0 36px 36px;
+    }
+    .m-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .m-brand { font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .m-xp { background: rgba(255,255,255,0.16); padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
+    .m-title { font-size: clamp(28px, 4.4vw, 48px); font-weight: 800; line-height: 1.05; max-width: 14ch; letter-spacing: -0.03em; }
+    .m-lead { margin-top: 14px; max-width: 46ch; font-size: 15px; line-height: 1.58; color: rgba(255,255,255,0.9); }
+    .m-actions { margin-top: 22px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .m-cta {
+      background: #FF9419; color: #111; font-weight: 800; font-size: 13.5px;
+      padding: 11px 22px; border-radius: 999px; text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    }
+    .m-tab-row { display: flex; gap: 8px; margin-top: 24px; flex-wrap: wrap; }
+    .m-tab { padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,0.14); color: #FFF; font: inherit; font-size: 13px; font-weight: 700; border: none; cursor: pointer; }
+    .m-tab.active { background: #FFF; color: #2753AF; }
+    .m-cat-hero { position: absolute; right: 24px; bottom: -10px; width: clamp(130px, 20vw, 210px); filter: drop-shadow(0 16px 28px rgba(0,0,0,0.28)); pointer-events: none; }
+    .m-sec { max-width: 960px; margin: 0 auto; padding: 30px 22px 48px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .quiz-box {
+      background: #FFF; border-radius: 24px; padding: 24px;
+      border: 2px solid #2753AF; box-shadow: 0 14px 34px rgba(39,83,175,0.08);
+    }
+    .opt-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .opt-btn {
+      padding: 11px 22px; border-radius: 999px; border: 2px solid #CBD5E1; background: #FFF;
+      font: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; transition: all 140ms ease;
+    }
+    .opt-btn:hover { border-color: #2753AF; }
+    .opt-btn.ok { background: #10B981; border-color: #10B981; color: #FFF; }
+    .opt-btn.bad { background: #EF4444; border-color: #EF4444; color: #FFF; }
+    .write-inp {
+      width: 100%; padding: 13px 16px; border-radius: 14px; border: 2px solid #CBD5E1;
+      font: inherit; font-size: 15px; margin-top: 12px; outline: none;
+    }
+    .write-inp:focus { border-color: #2753AF; }
+    .cats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .cat-card { background: #FFF; border-radius: 22px; padding: 20px; border: 2px solid #E5E8F0; display: flex; flex-direction: column; gap: 10px; }
+    .cat-card img { height: 105px; width: auto; object-fit: contain; align-self: center; }
+    @media (max-width: 720px) { .cats-grid { grid-template-columns: 1fr; } .m-cat-hero { opacity: 0.22; } }
+  </style>
+</head>
+<body>
+  <section class="m-hero">
+    <div class="m-nav">
+      <div class="m-brand">MIAUSTICO · LIVE PLAYGROUND</div>
+      <div class="m-xp" id="xpBadge">⚡ 0 XP · Racha 0</div>
+    </div>
+    <h1 class="m-title">Practise the Spanish past tenses, one cat at a time.</h1>
+    <p class="m-lead">Juega a <em>Lío de tiempos</em>, escribe tu propia frase para que Zas, Mimo y Javi Tostado analicen tu tiempo verbal, o abre la app oficial en producción.</p>
+    <div class="m-actions">
+      <a href="https://www.miaustico.com" target="_blank" rel="noopener noreferrer" class="m-cta">Abrir miaustico.com (Producción) ↗</a>
+    </div>
+    <div class="m-tab-row">
+      <button type="button" class="m-tab active" data-mtab="quiz">⚡ Lío de tiempos (8 retos)</button>
+      <button type="button" class="m-tab" data-mtab="write">✍ Analiza tu frase</button>
+      <button type="button" class="m-tab" data-mtab="cats">🐾 Los 3 gatos</button>
+    </div>
+    <img src="./img/zas.webp" alt="Zas" class="m-cat-hero" />
+  </section>
+
+  <section class="m-sec">
+    <!-- Mode 1: Full Lío de Tiempos Game -->
+    <div class="panel active" id="panel-quiz">
+      <div class="quiz-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:#2753AF;text-transform:uppercase;">
+          <span>Lío de tiempos · Next.js + Supabase</span>
+          <span id="qStep">Reto 1 / 8</span>
+        </div>
+        <p id="qPrompt" style="font-size:20px;font-weight:700;margin-top:10px;line-height:1.4;"></p>
+        <div class="opt-row" id="qOpts"></div>
+        <p id="qMsg" style="margin-top:14px;font-size:14px;color:#334155;font-weight:600;min-height:22px;"></p>
+      </div>
+    </div>
+
+    <!-- Mode 2: Write your own sentence analyzer -->
+    <div class="panel" id="panel-write">
+      <div class="quiz-box">
+        <div style="font-size:12px;font-weight:800;color:#2753AF;text-transform:uppercase;">Analizador interactivo de pasados</div>
+        <p style="font-size:15px;color:#475569;margin-top:6px;">Escribe una frase en pasado en español (ej: <em>“Ayer fui al cine”</em>, <em>“Antes vivía en Girona”</em> o <em>“Hoy he estudiado mucho”</em>):</p>
+        <input type="text" class="write-inp" id="sentenceInp" placeholder="Escribe tu frase aquí y pulsa Enter..." />
+        <div class="opt-row">
+          <button type="button" class="m-cta" id="analyzeBtn" style="padding:9px 20px;">Analizar con los gatos</button>
+          <button type="button" class="opt-btn" data-ex="Ayer compré una moto nueva.">Ej. Indefinido</button>
+          <button type="button" class="opt-btn" data-ex="Cuando era pequeño jugaba cada tarde.">Ej. Imperfecto</button>
+          <button type="button" class="opt-btn" data-ex="Esta mañana he terminado el proyecto.">Ej. Pretérito perfecto</button>
+        </div>
+        <div id="analyzeOut" style="margin-top:16px;padding:14px;border-radius:14px;background:#F8FAFC;border:1px solid #E2E8F0;display:none;align-items:center;gap:14px;"></div>
+      </div>
+    </div>
+
+    <!-- Mode 3: 3 Cats Guide -->
+    <div class="panel" id="panel-cats">
+      <div class="cats-grid">
+        <div class="cat-card">
+          <img src="./img/zas.webp" alt="Zas" />
+          <strong style="color:#4A5BB5;font-size:17px;">Indefinido · Zas</strong>
+          <p style="font-size:13.5px;color:#475569;line-height:1.5;">Acciones puntuales y cerradas: <em>“Ayer comí paella con mis compañeros.”</em></p>
+        </div>
+        <div class="cat-card">
+          <img src="./img/mimo.webp" alt="Mimo" />
+          <strong style="color:#E8922A;font-size:17px;">Imperfecto · Mimo</strong>
+          <p style="font-size:13.5px;color:#475569;line-height:1.5;">Hábitos, descripciones y contexto: <em>“De pequeño, comía paella los domingos.”</em></p>
+        </div>
+        <div class="cat-card">
+          <img src="./img/javi.webp" alt="Javi Tostado" />
+          <strong style="color:#C85C6E;font-size:17px;">Pretérito perfecto · Javi Tostado</strong>
+          <p style="font-size:13.5px;color:#475569;line-height:1.5;">Pasado conectado con el presente: <em>“Hoy he comido paella en la cafetería.”</em></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const qs = [
+      { q: '“Ayer por la tarde _______ (ir, nosotros) a estudiar a la biblioteca.”', opts: ['íbamos', 'fuimos', 'hemos ido'], ok: 1, why: '¡Zas! “Ayer” cierra la acción en el pasado → indefinido (fuimos).' },
+      { q: '“Cuando era niño, siempre _______ (jugar, yo) en esta plaza.”', opts: ['jugaba', 'jugué', 'he jugado'], ok: 0, why: '¡Mimo! Hábito repetido en el pasado → imperfecto (jugaba).' },
+      { q: '“Esta semana ya _______ (terminar, ellos) dos entregas.”', opts: ['terminaban', 'terminaron', 'han terminado'], ok: 2, why: '¡Javi Tostado! “Esta semana” sigue abierta → pretérito perfecto (han terminado).' },
+      { q: '“El verano pasado _______ (visitar, yo) Japón con mis amigos.”', opts: ['visitaba', 'visité', 'he visitado'], ok: 1, why: '¡Zas! Tiempo terminado (“el verano pasado”) → indefinido (visité).' },
+      { q: '“Mientras _______ (llover), nos quedamos tomando café.”', opts: ['llovía', 'llovió', 'ha llovido'], ok: 0, why: '¡Mimo! Escenario de fondo en progreso → imperfecto (llovía).' },
+      { q: '“¿Todavía no _______ (probar, tú) el nuevo buscador?”', opts: ['probabas', 'probaste', 'has probado'], ok: 2, why: '¡Javi Tostado! “Todavía no” conecta con el ahora → pretérito perfecto (has probado).' },
+      { q: '“De repente, el motor _______ (hacer) un ruido extraño.”', opts: ['hacía', 'hizo', 'ha hecho'], ok: 1, why: '¡Zas! Interrupción súbita (“de repente”) → indefinido (hizo).' },
+      { q: '“Antes los ordenadores _______ (ser) mucho más grandes.”', opts: ['eran', 'fueron', 'han sido'], ok: 0, why: '¡Mimo! Descripción general de otra época → imperfecto (eran).' }
+    ];
+    let idx = 0, xp = 0, streak = 0;
+    function syncXp() { document.getElementById('xpBadge').textContent = `⚡ ${xp} XP · Racha ${streak}`; }
+    function renderQ() {
+      const cur = qs[idx];
+      document.getElementById('qStep').textContent = `Reto ${idx + 1} / ${qs.length}`;
+      document.getElementById('qPrompt').textContent = cur.q;
+      document.getElementById('qMsg').textContent = '';
+      const wrap = document.getElementById('qOpts');
+      wrap.innerHTML = '';
+      cur.opts.forEach((label, i) => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.textContent = label;
+        b.onclick = () => {
+          if (i === cur.ok) {
+            b.classList.add('ok');
+            xp += 25; streak += 1; syncXp();
+            document.getElementById('qMsg').textContent = cur.why;
+            setTimeout(() => { idx = (idx + 1) % qs.length; renderQ(); }, 1350);
+          } else {
+            b.classList.add('bad');
+            streak = 0; syncXp();
+            document.getElementById('qMsg').textContent = 'Casi — fíjate en si el marcador temporal está cerrado, es hábito o sigue abierto hoy.';
+          }
+        };
+        wrap.appendChild(b);
+      });
+    }
+    renderQ();
+
+    function analyzeSentence(raw) {
+      const s = (raw || '').trim();
+      if (!s) return;
+      const t = s.toLowerCase();
+      let cat = { img: './img/zas.webp', title: 'Indefinido · Zas', color: '#4A5BB5', msg: 'Detecto una acción puntual cerrada en el pasado. ¡Perfecto para Zas!' };
+      if (/\b(he|has|ha|hemos|hab[eé]is|han)\s+\w+(ado|ido|to|so|cho)\b|\bhoy\b|\besta (mañana|tarde|semana)\b|\btodav[ií]a\b/.test(t)) {
+        cat = { img: './img/javi.webp', title: 'Pretérito perfecto · Javi Tostado', color: '#C85C6E', msg: 'Usas un pasado conectado con el presente (“he/has/ha + participio” o marcador abierto).' };
+      } else if (/\w+(aba|abas|[aá]bamos|aban|[ií]a|[ií]as|[ií]amos|[ií]an)\b|\bantes\b|\bsiempre\b|\bcuando era\b|\bmientras\b/.test(t)) {
+        cat = { img: './img/mimo.webp', title: 'Imperfecto · Mimo', color: '#E8922A', msg: 'Detecto hábito, descripción o contexto continuo en el pasado. ¡Turno de Mimo!' };
+      }
+      const out = document.getElementById('analyzeOut');
+      out.style.display = 'flex';
+      out.innerHTML = `<img src="${cat.img}" style="width:64px;height:64px;object-fit:contain;" /><div><strong style="color:${cat.color};font-size:15px;">${cat.title}</strong><div style="font-size:13.5px;color:#334155;margin-top:3px;">${cat.msg}</div></div>`;
+      xp += 15; syncXp();
+    }
+    document.getElementById('analyzeBtn').onclick = () => analyzeSentence(document.getElementById('sentenceInp').value);
+    document.getElementById('sentenceInp').addEventListener('keydown', (e) => { if (e.key === 'Enter') analyzeSentence(e.target.value); });
+    document.querySelectorAll('[data-ex]').forEach(b => b.onclick = () => { document.getElementById('sentenceInp').value = b.dataset.ex; analyzeSentence(b.dataset.ex); });
+
+    document.querySelectorAll('.m-tab').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.m-tab').forEach(x => x.classList.toggle('active', x === b));
+      document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + b.dataset.mtab));
+    });
+  </script>
+</body>
+</html>

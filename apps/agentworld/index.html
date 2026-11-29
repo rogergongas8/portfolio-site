@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgentWorld — Native macOS Control Room</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0B0C10;
+      color: #ECEEF4;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .aw-topbar {
+      height: 40px;
+      padding: 0 12px;
+      background: #12141B;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .aw-tabs { display: flex; gap: 4px; align-items: center; overflow-x: auto; }
+    .aw-tab {
+      height: 26px; padding: 0 10px; border-radius: 7px;
+      border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03);
+      color: #9DA3B4; font: inherit; font-size: 11px; font-weight: 600;
+      white-space: nowrap; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      transition: all 140ms ease;
+    }
+    .aw-tab:hover { color: #FFF; background: rgba(255,255,255,0.08); }
+    .aw-tab.active { color: #111; background: #E5C27A; border-color: #E5C27A; }
+    .aw-stats { display: flex; align-items: center; gap: 12px; font-size: 11px; color: #8B92A5; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+    .aw-body { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+    .aw-view { display: none; width: 100%; height: 100%; overflow: auto; }
+    .aw-view.active { display: flex; }
+
+    /* 1. Control Room */
+    .cr-layout { width: 100%; display: grid; grid-template-columns: 280px 1fr; min-height: 100%; }
+    .cr-sidebar { background: #101218; border-right: 1px solid rgba(255,255,255,0.07); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .cr-head { display: flex; justify-content: space-between; align-items: center; }
+    .cr-btn { background: #E5C27A; color: #111; border: none; border-radius: 7px; padding: 5px 10px; font: inherit; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .cr-btn.ghost { background: rgba(255,255,255,0.07); color: #E2E6F0; }
+    .agent-card { padding: 11px 12px; border-radius: 10px; background: #161922; border: 1px solid rgba(255,255,255,0.08); cursor: pointer; display: flex; flex-direction: column; gap: 4px; transition: border-color 140ms ease; }
+    .agent-card.active { border-color: #E5C27A; background: #1B1F2B; }
+    .agent-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; }
+    .pill-run { font-size: 10px; padding: 2px 7px; border-radius: 999px; background: rgba(79,163,130,0.18); color: #5FD1A5; font-weight: 700; }
+    .pill-idle { font-size: 10px; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #9DA3B4; font-weight: 600; }
+    .cr-main { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .cr-term { flex: 1; background: #08090C; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.6; display: flex; flex-direction: column; gap: 10px; min-height: 260px; }
+    .cr-log { flex: 1; overflow-y: auto; white-space: pre-wrap; color: #CBD5E1; }
+    .cr-in-row { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .cr-in-row input { flex: 1; background: transparent; border: none; outline: none; color: #FFF; font: inherit; }
+
+    /* 2. Skills */
+    .skills-wrap { padding: 18px 22px; width: 100%; display: flex; flex-direction: column; gap: 14px; }
+    .search-inp { width: 100%; max-width: 420px; padding: 9px 13px; border-radius: 9px; background: #151821; border: 1px solid rgba(255,255,255,0.12); color: #FFF; font: inherit; font-size: 12.5px; outline: none; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .skill-tile { padding: 12px 14px; border-radius: 10px; background: #141720; border: 1px solid rgba(255,255,255,0.08); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .toggle { width: 34px; height: 20px; border-radius: 999px; background: rgba(255,255,255,0.15); position: relative; cursor: pointer; flex-shrink: 0; border: none; }
+    .toggle.on { background: #4FA382; }
+    .toggle::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #FFF; transition: transform 160ms ease; }
+    .toggle.on::after { transform: translateX(14px); }
+
+    /* 3. Interactive Dependency Map */
+    .map-wrap { width: 100%; height: 100%; position: relative; background: radial-gradient(circle at 50% 45%, #161A26 0%, #0B0C10 72%); display: flex; flex-direction: column; }
+    .map-info { position: absolute; bottom: 14px; left: 16px; background: rgba(16,18,24,0.9); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 10px 14px; font-size: 12px; max-width: 340px; }
+    svg.dep-svg { width: 100%; height: 100%; }
+    .dep-node { cursor: pointer; }
+    .dep-node circle { transition: r 150ms ease, fill 150ms ease; }
+
+    /* 4. Shared MCP Memory */
+    .mem-wrap { padding: 18px 22px; width: 100%; display: flex; flex-direction: column; gap: 14px; }
+    .mem-add { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mem-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+    .mem-card { padding: 12px 14px; border-radius: 10px; background: #141720; border: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+
+    /* 5. Command Palette Modal */
+    .pal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.62); backdrop-filter: blur(6px); display: none; align-items: flex-start; justify-content: center; padding-top: 72px; z-index: 50; }
+    .pal-backdrop.open { display: flex; }
+    .pal-box { width: min(520px, 92vw); background: #161922; border: 1px solid rgba(229,194,122,0.4); border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.65); }
+    .pal-box input { width: 100%; padding: 14px 16px; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.08); color: #FFF; font: inherit; font-size: 14px; outline: none; }
+    .pal-item { padding: 10px 16px; font-size: 12.5px; display: flex; justify-content: space-between; cursor: pointer; color: #D8DCE6; }
+    .pal-item:hover { background: rgba(229,194,122,0.14); color: #FFF; }
+  </style>
+</head>
+<body>
+  <div class="aw-topbar">
+    <div class="aw-tabs">
+      <button type="button" class="aw-tab active" data-view="cr">⊞ Control Room (Live)</button>
+      <button type="button" class="aw-tab" data-view="skills">✦ Skills (29) &amp; Tokens</button>
+      <button type="button" class="aw-tab" data-view="map">☍ 2D Dependency Map</button>
+      <button type="button" class="aw-tab" data-view="mem">◈ Shared MCP Memory</button>
+      <button type="button" class="aw-tab" id="openPalBtn">⌘K Command Palette</button>
+    </div>
+    <div class="aw-stats">
+      <span id="awAgentCount">4 active worktrees · 15.2M tokens</span>
+      <a href="../../agentworld/index.html" target="_blank" style="color:#E5C27A;text-decoration:none;font-weight:600;">Product Site ↗</a>
+    </div>
+  </div>
+
+  <div class="aw-body">
+    <!-- 1. Live Control Room + Interactive SwiftTerm PTY -->
+    <div class="aw-view active" id="view-cr">
+      <div class="cr-layout">
+        <aside class="cr-sidebar">
+          <div class="cr-head">
+            <strong style="font-size:12px;color:#9DA3B4;">ISOLATED GIT WORKTREES</strong>
+            <button type="button" class="cr-btn" id="spawnAgentBtn">+ Spawn</button>
+          </div>
+          <div id="agentList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </aside>
+        <section class="cr-main">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div id="activeAgentTitle" style="font-size:15px;font-weight:700;">Claude Code · wt/agentworld-main</div>
+              <div id="activeAgentSub" style="font-size:11.5px;color:#8B92A5;">SwiftTerm PTY · 3 MCP servers attached · 29 skills loaded</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="cr-btn ghost" id="runTestsBtn">▶ Run swift test</button>
+              <button type="button" class="cr-btn ghost" id="toggleStatusBtn">Pause / Resume</button>
+            </div>
+          </div>
+          <div class="cr-term">
+            <div class="cr-log" id="crLog"></div>
+            <div class="cr-in-row">
+              <span style="color:#E5C27A;">agent &gt;</span>
+              <input type="text" id="crInput" placeholder="Try: status, diff, worktrees, memory, or any engineering prompt..." />
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 2. Interactive Skills & Token Controls -->
+    <div class="aw-view" id="view-skills">
+      <div class="skills-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <input type="text" class="search-inp" id="skillSearch" placeholder="Filter synced Claude / Codex / Gemini skills..." />
+          <div style="font-size:12px;color:#9DA3B4;" id="skillCounter">Active skills: 8 / 8 shown</div>
+        </div>
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </div>
+
+    <!-- 3. Live Interactive 2D Dependency Graph -->
+    <div class="aw-view" id="view-map">
+      <div class="map-wrap">
+        <svg class="dep-svg" id="depSvg" viewBox="0 0 860 440"></svg>
+        <div class="map-info" id="mapInfo">
+          <strong style="color:#E5C27A;">124 Swift files · 532 cross-links</strong><br/>
+          Click any module node above to trace its live dependencies across the AgentWorld codebase.
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Live Shared MCP Memory Vault -->
+    <div class="aw-view" id="view-mem">
+      <div class="mem-wrap">
+        <div class="mem-add">
+          <input type="text" class="search-inp" id="memInput" placeholder="Write a shared memory note synced across Claude, Codex & Gemini..." style="flex:1;max-width:none;" />
+          <button type="button" class="cr-btn" id="memSaveBtn" style="padding:0 16px;">+ Sync to MCP Vault</button>
+        </div>
+        <div class="mem-list" id="memList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⌘K Command Palette -->
+  <div class="pal-backdrop" id="palBackdrop">
+    <div class="pal-box">
+      <input type="text" id="palInput" placeholder="Type a command (spawn, skills, map, memory, test)..." />
+      <div id="palItems"></div>
+    </div>
+  </div>
+
+  <script>
+    const agents = [
+      { id: 'claude', name: 'Claude Code', model: 'claude-sonnet-4', branch: 'wt/agentworld-main', running: true, log: '╭─ Claude Code · git worktree: wt/agentworld-main\n✓ Attached MCP memory vault (~/AgentWorld/Memory)\n✓ Indexing 124 Swift files & 532 cross-links...\nReady. Type "status", "diff", "worktrees" or any prompt below.' },
+      { id: 'codex', name: 'Codex CLI', model: 'gpt-5-codex', branch: 'wt/pty-scrollback', running: true, log: '╭─ Codex CLI · git worktree: wt/pty-scrollback\n✓ Isolated branch created from main\n● Optimizing SwiftTerm VT100 ring buffer (+42 -11)\n✓ Zero file collisions with Claude Code worktree.' },
+      { id: 'gemini', name: 'Gemini CLI', model: 'gemini-2.5-pro', branch: 'wt/mcp-memory-sync', running: true, log: '╭─ Gemini CLI · git worktree: wt/mcp-memory-sync\n✓ Reading shared project decisions via MCP\n✓ Verified JSON-RPC tool schemas & memory search latency (11 ms).' },
+      { id: 'ollama', name: 'Ollama Local', model: 'qwen2.5-coder:14b', branch: 'wt/local-offline', running: false, log: '╭─ Ollama Local · Apple Silicon Metal GPU\n● Standing by for offline zero-cost code reviews.' }
+    ];
+    let activeAgentId = 'claude';
+
+    function renderAgents() {
+      const list = document.getElementById('agentList');
+      list.innerHTML = agents.map(a => `
+        <div class="agent-card ${a.id === activeAgentId ? 'active' : ''}" data-aid="${a.id}">
+          <div class="agent-row">
+            <span>${a.name}</span>
+            <span class="${a.running ? 'pill-run' : 'pill-idle'}">${a.running ? 'LIVE' : 'IDLE'}</span>
+          </div>
+          <div style="font-size:11px;color:#8B92A5;font-family:ui-monospace,monospace;">${a.branch}</div>
+          <div style="font-size:10.5px;color:#6E7587;">${a.model}</div>
+        </div>
+      `).join('');
+      list.querySelectorAll('.agent-card').forEach(el => el.onclick = () => { activeAgentId = el.dataset.aid; renderAgents(); });
+      const cur = agents.find(a => a.id === activeAgentId);
+      document.getElementById('activeAgentTitle').textContent = `${cur.name} · ${cur.branch}`;
+      document.getElementById('activeAgentSub').textContent = `${cur.model} · SwiftTerm PTY · ${cur.running ? 'Running in isolated worktree' : 'Paused'}`;
+      const logEl = document.getElementById('crLog');
+      logEl.textContent = cur.log;
+      logEl.scrollTop = logEl.scrollHeight;
+      document.getElementById('awAgentCount').textContent = `${agents.filter(a => a.running).length} active worktrees · 15.2M tokens`;
+    }
+    renderAgents();
+
+    document.getElementById('spawnAgentBtn').onclick = () => {
+      const n = agents.length + 1;
+      const id = 'agent-' + n;
+      agents.push({ id, name: `Claude Worker #${n}`, model: 'claude-sonnet-4', branch: `wt/feature-task-${n}`, running: true, log: `╭─ Spawned new isolated git worktree wt/feature-task-${n}\n✓ Shared MCP memory loaded automatically.\n✓ Ready for parallel execution.` });
+      activeAgentId = id;
+      renderAgents();
+    };
+    document.getElementById('toggleStatusBtn').onclick = () => {
+      const cur = agents.find(a => a.id === activeAgentId);
+      cur.running = !cur.running;
+      cur.log += `\n[${cur.running ? 'RESUMED' : 'PAUSED'}] Process state updated via AppKit PTY controller.`;
+      renderAgents();
+    };
+    document.getElementById('runTestsBtn').onclick = () => {
+      const cur = agents.find(a => a.id === activeAgentId);
+      cur.log += `\n\n$ swift test --parallel\n✔ Test Suite 'AgentWorldTests' passed (48 tests in 0.84s).`;
+      renderAgents();
+    };
+    document.getElementById('crInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && e.target.value.trim()) {
+        const q = e.target.value.trim();
+        const cur = agents.find(a => a.id === activeAgentId);
+        let reply = `● Analyzing ${cur.branch} with shared MCP context...\n✓ Applied changes (+19 -4) cleanly inside isolated worktree.`;
+        if (/status/i.test(q)) reply = `Worktrees active: ${agents.filter(a => a.running).length}/${agents.length} · Zero merge conflicts · MCP server healthy.`;
+        else if (/diff/i.test(q)) reply = `diff --git a/Sources/ProjectMapView.swift b/Sources/ProjectMapView.swift\n+    @State private var selectedNodeID: UUID?\n+    // Highlight incoming & outgoing dependency edges in Metal`;
+        else if (/worktree/i.test(q)) reply = agents.map(a => `  ${a.running ? '●' : '○'} ${a.branch} (${a.name})`).join('\n');
+        else if (/memory/i.test(q)) reply = `Synced notes: ${memories.length} items available across Claude, Codex & Gemini.`;
+        cur.log += `\n\n> ${q}\n${reply}`;
+        e.target.value = '';
+        renderAgents();
+      }
+    });
+
+    /* Skills */
+    const skills = [
+      { name: 'swiftui-appkit-bridge', desc: 'Native macOS NSPanel & SwiftTerm integration', on: true },
+      { name: 'mcp-memory-vault', desc: 'Cross-agent persistent project memory', on: true },
+      { name: 'git-worktree-isolation', desc: 'Zero-conflict parallel agent branches', on: true },
+      { name: 'laravel-quadis-search', desc: 'LLM query -> catalog filter schema', on: true },
+      { name: 'kestra-snowflake-etl', desc: 'Oracle/Snowflake pipeline verification', on: true },
+      { name: 'playwright-visual-qa', desc: 'Retina screenshot & layout audit loop', on: true },
+      { name: 'foundry-audit-guard', desc: 'Smart contract fuzzing & fork checks', on: false },
+      { name: 'shopify-liquid-horizon', desc: 'Custom storefront section templates', on: true }
+    ];
+    function renderSkills(q = '') {
+      const f = skills.filter(s => (s.name + s.desc).toLowerCase().includes(q.toLowerCase()));
+      document.getElementById('skillCounter').textContent = `Active: ${skills.filter(s => s.on).length} / ${skills.length}`;
+      const grid = document.getElementById('skillsGrid');
+      grid.innerHTML = f.map(s => `
+        <div class="skill-tile">
+          <div>
+            <div style="font-size:12.5px;font-weight:700;font-family:ui-monospace,monospace;">${s.name}</div>
+            <div style="font-size:11px;color:#8B92A5;margin-top:3px;">${s.desc}</div>
+          </div>
+          <button type="button" class="toggle ${s.on ? 'on' : ''}" data-sname="${s.name}" aria-label="Toggle ${s.name}"></button>
+        </div>
+      `).join('');
+      grid.querySelectorAll('.toggle').forEach(b => b.onclick = () => {
+        const item = skills.find(x => x.name === b.dataset.sname);
+        item.on = !item.on;
+        renderSkills(document.getElementById('skillSearch').value);
+      });
+    }
+    renderSkills();
+    document.getElementById('skillSearch').addEventListener('input', (e) => renderSkills(e.target.value));
+
+    /* Interactive 2D Dependency Map */
+    const nodes = [
+      { id: 'App', label: 'AgentWorldApp.swift', x: 430, y: 80, info: 'Entry point · MenuBar + Control Room window manager' },
+      { id: 'PTY', label: 'SwiftTermHost.swift', x: 180, y: 200, info: 'Native PTY wrapper running Claude, Codex & Gemini CLIs' },
+      { id: 'WT', label: 'WorktreeManager.swift', x: 430, y: 215, info: 'Creates & cleans isolated git worktrees per parallel agent' },
+      { id: 'MCP', label: 'MCPMemoryServer.swift', x: 680, y: 200, info: 'Shared JSON-RPC memory bridge synced across all CLIs' },
+      { id: 'Map', label: 'ProjectMapView.swift', x: 280, y: 345, info: '2D dependency graph renderer (124 files / 532 links)' },
+      { id: 'Pal', label: 'CommandPalette.swift', x: 580, y: 345, info: 'Global ⌘K fuzzy launcher for workspaces, agents & diffs' }
+    ];
+    const edges = [['App','PTY'],['App','WT'],['App','MCP'],['WT','PTY'],['WT','Map'],['MCP','PTY'],['App','Pal'],['Pal','WT'],['Pal','MCP'],['Map','MCP']];
+    let selNode = 'WT';
+    function renderMap() {
+      const svg = document.getElementById('depSvg');
+      const lines = edges.map(([a, b]) => {
+        const na = nodes.find(n => n.id === a), nb = nodes.find(n => n.id === b);
+        const lit = a === selNode || b === selNode;
+        return `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" stroke="${lit ? '#E5C27A' : 'rgba(255,255,255,0.14)'}" stroke-width="${lit ? 2.4 : 1.2}" />`;
+      }).join('');
+      const circs = nodes.map(n => {
+        const on = n.id === selNode;
+        return `<g class="dep-node" data-nid="${n.id}">
+          <circle cx="${n.x}" cy="${n.y}" r="${on ? 24 : 18}" fill="${on ? '#E5C27A' : '#1E2331'}" stroke="${on ? '#FFF' : 'rgba(255,255,255,0.35)'}" stroke-width="1.6" />
+          <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="${on ? '#111' : '#FFF'}" font-size="11" font-weight="700">${n.id}</text>
+          <text x="${n.x}" y="${n.y + 38}" text-anchor="middle" fill="#B6BDCC" font-size="11" font-family="ui-monospace,monospace">${n.label}</text>
+        </g>`;
+      }).join('');
+      svg.innerHTML = lines + circs;
+      svg.querySelectorAll('.dep-node').forEach(g => g.onclick = () => { selNode = g.dataset.nid; renderMap(); });
+      const cur = nodes.find(n => n.id === selNode);
+      const linked = edges.filter(e => e.includes(selNode)).map(e => e[0] === selNode ? e[1] : e[0]);
+      document.getElementById('mapInfo').innerHTML = `<strong style="color:#E5C27A;">${cur.label}</strong><br/>${cur.info}<br/><span style="color:#8B92A5;">Connected modules: ${linked.join(', ')}</span>`;
+    }
+    renderMap();
+
+    /* Live Shared MCP Memory */
+    const memories = [
+      { tag: 'Architecture', text: 'Always run parallel coding agents in isolated git worktrees to prevent overlapping file edits.', agents: 'Claude · Codex · Gemini' },
+      { tag: 'Quadis Stack', text: 'Production platforms (quadis.es, quadisdream.es, mercedesocasion.com) run PHP, Laravel, JS, Vue.js & Kestra.', agents: 'Claude · Gemini' },
+      { tag: 'Benchmark', text: 'Buscador IA classifier achieved 0.49 s median response across 50,000 vehicles at <50% cost vs Haiku.', agents: 'Claude · Codex' }
+    ];
+    function renderMem() {
+      document.getElementById('memList').innerHTML = memories.map(m => `
+        <div class="mem-card">
+          <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#E5C27A;font-weight:700;"><span>${m.tag}</span><span style="color:#5FD1A5;">Synced · ${m.agents}</span></div>
+          <div style="color:#DCE1EB;line-height:1.5;">${m.text}</div>
+        </div>
+      `).join('');
+    }
+    renderMem();
+    document.getElementById('memSaveBtn').onclick = () => {
+      const inp = document.getElementById('memInput');
+      if (!inp.value.trim()) return;
+      memories.unshift({ tag: 'Live Note', text: inp.value.trim(), agents: 'Claude · Codex · Gemini' });
+      inp.value = '';
+      renderMem();
+    };
+
+    /* Tabs + ⌘K Command Palette */
+    function switchView(v) {
+      document.querySelectorAll('.aw-tab[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+      document.querySelectorAll('.aw-view').forEach(el => el.classList.toggle('active', el.id === 'view-' + v));
+    }
+    document.querySelectorAll('.aw-tab[data-view]').forEach(b => b.onclick = () => switchView(b.dataset.view));
+
+    const cmds = [
+      { label: 'Spawn new isolated git worktree agent', key: '⌘N', run: () => { switchView('cr'); document.getElementById('spawnAgentBtn').click(); } },
+      { label: 'Open Skills (29) & Token Monitor', key: '⌘2', run: () => switchView('skills') },
+      { label: 'Inspect 2D Swift Dependency Map', key: '⌘3', run: () => switchView('map') },
+      { label: 'Open Shared MCP Memory Vault', key: '⌘4', run: () => switchView('mem') },
+      { label: 'Run swift test --parallel in active PTY', key: '⌘T', run: () => { switchView('cr'); document.getElementById('runTestsBtn').click(); } }
+    ];
+    const palBg = document.getElementById('palBackdrop');
+    const palInp = document.getElementById('palInput');
+    function renderPal(q = '') {
+      const f = cmds.filter(c => c.label.toLowerCase().includes(q.toLowerCase()));
+      const box = document.getElementById('palItems');
+      box.innerHTML = f.map((c, i) => `<div class="pal-item" data-idx="${i}"><span>${c.label}</span><span style="color:#8B92A5;font-family:ui-monospace,monospace;">${c.key}</span></div>`).join('');
+      box.querySelectorAll('.pal-item').forEach(el => el.onclick = () => { palBg.classList.remove('open'); f[el.dataset.idx].run(); });
+    }
+    function openPal() { palBg.classList.add('open'); palInp.value = ''; renderPal(''); palInp.focus(); }
+    document.getElementById('openPalBtn').onclick = openPal;
+    palBg.onclick = (e) => { if (e.target === palBg) palBg.classList.remove('open'); };
+    palInp.addEventListener('input', () => renderPal(palInp.value));
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPal(); }
+      if (e.key === 'Escape') palBg.classList.remove('open');
+    });
+  </script>
+</body>
+</html>

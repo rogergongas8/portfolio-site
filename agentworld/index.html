@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgentWorld — Native macOS control room for coding agents</title>
+  <meta name="description" content="Run Claude Code, Codex, Gemini CLI, Ollama, Aider and custom coding agents side by side in one native macOS window — with git worktrees, shared MCP memory, attention rings, live web preview and a 2D dependency map." />
+  <meta property="og:title" content="AgentWorld — Native macOS control room for coding agents" />
+  <meta property="og:description" content="Cloud and local coding agents side by side. Isolated git worktrees, shared MCP memory, inline diff review and 2D codebase map." />
+  <meta property="og:image" content="assets/launcher.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08090c;
+      --surface: #101218;
+      --surface-2: #161a23;
+      --surface-hover: #1c212d;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --ink: #f2f4f8;
+      --text: #cfd5e0;
+      --muted: #8b94a6;
+      --faint: #646e82;
+      --accent: #60a5fa;
+      --live: #34d399;
+      --warn: #f5b041;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; color-scheme: dark; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: rgba(96, 165, 250, 0.28); color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 9, 12, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 150ms ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: var(--ink);
+      color: #090a0e;
+    }
+    .btn-primary:hover { background: #ffffff; }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { background: var(--surface-2); border-color: rgba(255,255,255,0.24); }
+    .btn-sm { height: 32px; padding: 0 13px; font-size: 13px; border-radius: 7px; }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 48px;
+    }
+    .hero-head {
+      max-width: 720px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      font-weight: 600;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .hero-sub {
+      margin: 20px 0 0;
+      max-width: 600px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-meta {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+    }
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .dot-live { width: 6px; height: 6px; border-radius: 50%; background: var(--live); }
+
+    /* Interactive Stage */
+    .stage-wrap {
+      margin-top: 44px;
+    }
+    .stage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .stage-tab {
+      position: relative;
+      background: transparent;
+      border: 0;
+      padding: 12px 16px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 150ms ease, transform 140ms var(--ease-out);
+    }
+    .stage-tab:hover { color: var(--ink); }
+    .stage-tab:active { transform: scale(0.98); }
+    .stage-tab[aria-selected="true"] {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .stage-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--accent);
+    }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .stage-frame {
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+    }
+    .stage-viewport {
+      position: relative;
+      aspect-ratio: 1600 / 1012;
+      background: #090a0e;
+      overflow: hidden;
+    }
+    .stage-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 200ms var(--ease-out), filter 200ms var(--ease-out);
+    }
+    .stage-img.swapping {
+      opacity: 0.45;
+      filter: blur(2px);
+    }
+    .stage-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .stage-caption strong { color: var(--ink); font-weight: 600; }
+
+    /* Sections */
+    section {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+    }
+    .sec-head {
+      max-width: 640px;
+      margin-bottom: 36px;
+    }
+    h2 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .sec-head p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    /* Unified Architectural Feature Grid (zero isolated card clutter) */
+    .feature-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--border);
+      gap: 1px;
+    }
+    .feature-cell {
+      background: var(--bg);
+      padding: 28px 26px;
+      transition: background-color 160ms ease;
+    }
+    .feature-cell:hover { background: var(--surface); }
+    .feature-cell h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .feature-cell p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .tag-warn { color: var(--warn); }
+    .tag-live { color: var(--live); }
+
+    /* Providers Row */
+    .providers-bar {
+      margin-top: 28px;
+      padding: 18px 22px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .providers-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .providers-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 640px;
+    }
+    th, td {
+      text-align: left;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    tr:last-child td { border-bottom: 0; }
+    thead th {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    thead th.col-aw { color: var(--ink); }
+    td.col-aw {
+      color: var(--ink);
+      font-weight: 600;
+      background: rgba(96, 165, 250, 0.045);
+    }
+    .yes { color: var(--live); font-weight: 600; }
+    .partial { color: var(--muted); }
+    .no { color: var(--faint); }
+
+    /* Install / Download Box */
+    .install-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .install-panel {
+      min-width: 0;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .install-panel h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .install-panel p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .code-box {
+      position: relative;
+      background: #090a0e;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 16px 18px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: var(--ink);
+      overflow-x: auto;
+    }
+    .code-box .dim { color: var(--faint); user-select: none; }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 120ms var(--ease-out), background-color 140ms ease, color 140ms ease;
+    }
+    .copy-btn:hover { background: var(--surface-hover); color: var(--ink); }
+    .copy-btn:active { transform: scale(0.96); }
+    .copy-btn.copied { border-color: rgba(52, 211, 153, 0.45); color: var(--live); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 44px;
+      font-size: 13.5px;
+      color: var(--faint);
+    }
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .foot a { color: var(--muted); text-decoration: none; }
+    .foot a:hover { color: var(--ink); }
+    .foot-links { display: flex; gap: 20px; }
+
+    @media (max-width: 900px) {
+      .feature-matrix { grid-template-columns: repeat(2, 1fr); }
+      .install-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { width: calc(100% - 32px); }
+      .nav-links { display: none; }
+      .hero { padding: 44px 0 36px; }
+      .feature-matrix { grid-template-columns: 1fr; }
+      .stage-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .stage-tab { white-space: nowrap; flex-shrink: 0; padding: 10px 12px; font-size: 13px; }
+      .stage-caption { flex-direction: column; align-items: flex-start; }
+      .install-panel { padding: 20px; }
+      section { padding: 52px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">&gt;_</span>
+        <span>AgentWorld</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Capabilities</a>
+        <a href="#compare">Compare</a>
+        <a href="#install">Download</a>
+        <a href="https://github.com/rogergongas8/AgentWorld" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#install">Download for macOS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top: 0;">
+      <div class="container">
+        <div class="hero-head">
+          <h1>Run every coding agent in one native Mac window.</h1>
+          <p class="hero-sub">
+            A SwiftUI &amp; SwiftTerm control room for cloud and local agent CLIs. Launch up to nine tiled terminals isolated in git worktrees, share Markdown memory over MCP, inspect diffs inline, and preview localhost side by side.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#install">Download for macOS</a>
+            <a class="btn btn-secondary" href="https://github.com/rogergongas8/AgentWorld" target="_blank" rel="noreferrer">View source on GitHub</a>
+          </div>
+          <div class="hero-meta">
+            <span><i class="dot-live" aria-hidden="true"></i>Native SwiftUI · zero Electron</span>
+            <span>macOS 14+ · Apple Silicon &amp; Intel</span>
+            <span>Open source · MIT</span>
+          </div>
+        </div>
+
+        <div class="stage-wrap">
+          <div class="stage-tabs" role="tablist" aria-label="AgentWorld screens">
+            <button class="stage-tab" role="tab" aria-selected="true" data-src="assets/launcher.jpg" data-title="Workspace Launcher" data-desc="Launch cloud or local CLIs (Ollama, Aider, custom scripts), pick tiled grids, or run multi-agent workflows.">
+              Launcher
+            </button>
+            <button class="stage-tab" role="tab" aria-selected="false" data-src="assets/map.jpg" data-title="2D Elastic Dependency Map" data-desc="Interactive spring-physics graph of every file, import, hub and uncommitted change in your repo.">
+              Dependency Map <span class="kbd">⇧⌘M</span>
+            </button>
+            <button class="stage-tab" role="tab" aria-selected="false" data-src="assets/diff.jpg" data-title="Inline Diff Review" data-desc="Review uncommitted hunks, discard individual blocks, or click Ask agent to send a targeted fix right to the terminal.">
+              Diff Review
+            </button>
+            <button class="stage-tab" role="tab" aria-selected="false" data-src="assets/palette.jpg" data-title="Zero-Latency Command Palette" data-desc="Jump to any session, launch CLIs, mention files, trigger skills, or toggle Live Web Preview with zero animation delay.">
+              Command Palette <span class="kbd">⌘K</span>
+            </button>
+          </div>
+
+          <div class="stage-frame">
+            <div class="stage-viewport">
+              <img id="stage-img" class="stage-img" src="assets/launcher.jpg" alt="AgentWorld Studio Pro workspace launcher on macOS" width="1600" height="1012" />
+            </div>
+            <div class="stage-caption">
+              <div><strong id="stage-title">Workspace Launcher</strong> — <span id="stage-desc">Launch cloud or local CLIs (Ollama, Aider, custom scripts), pick tiled grids, or run multi-agent workflows.</span></div>
+              <span class="kbd">macOS native</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Built for real parallel agent workflows.</h2>
+          <p>Every tool you reach for when running multiple CLIs at once — unified in one calm obsidian interface without wrapping or locking you into a single provider.</p>
+        </div>
+
+        <div class="feature-matrix">
+          <article class="feature-cell">
+            <h3>Cloud &amp; local CLIs <span class="tag">0 lock-in</span></h3>
+            <p>Run Claude Code, Codex, Gemini CLI, OpenCode, Cursor Agent, Kiro, Ollama, Aider or any custom binary side by side — with 1-click local presets saved to <code>profiles.json</code>.</p>
+          </article>
+          <article class="feature-cell">
+            <h3>Attention rings <span class="tag tag-warn">Input</span></h3>
+            <p>Never lose track of a blocked agent in a 4-pane grid. Panes waiting for approval light up with an amber border and sidebar badge; active agents show a live emerald strip.</p>
+          </article>
+          <article class="feature-cell">
+            <h3>Shared MCP memory <span class="tag tag-live">MCP</span></h3>
+            <p>A local Markdown vault exposed automatically as MCP tools to every CLI. What Claude discovers in the morning is immediately searchable by Codex, Gemini or Ollama.</p>
+          </article>
+          <article class="feature-cell">
+            <h3>Git worktree isolation <span class="tag">Safe</span></h3>
+            <p>Toggle isolate once and each agent opens on its own branch and copy of the repo. Review, apply or discard changes cleanly without two agents clobbering the same file.</p>
+          </article>
+          <article class="feature-cell">
+            <h3>Live web preview <span class="tag">⇧⌘L</span></h3>
+            <p>Native <code>WKWebView</code> split pane beside your terminals with quick <code>:3000</code>, <code>:5173</code> and <code>:8000</code> port chips and a 390px mobile viewport toggle.</p>
+          </article>
+          <article class="feature-cell">
+            <h3>Inline hunk review &amp; map <span class="tag">⇧⌘M</span></h3>
+            <p>Send targeted per-hunk fix prompts straight from the diff viewer to your active agent, and explore real file imports in a 60fps elastic 2D dependency map.</p>
+          </article>
+        </div>
+
+        <div class="providers-bar">
+          <span class="providers-label">Works with your existing CLIs</span>
+          <div class="providers-list">
+            <span>Claude Code</span>
+            <span>Codex</span>
+            <span>Gemini CLI</span>
+            <span>Ollama</span>
+            <span>Aider</span>
+            <span>OpenCode</span>
+            <span>Cursor Agent</span>
+            <span>Kimi</span>
+            <span>Grok</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="container">
+        <div class="sec-head">
+          <h2>How AgentWorld compares.</h2>
+          <p>Native macOS performance without giving up worktree safety, cross-CLI memory, or architectural visibility.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th class="col-aw">AgentWorld</th>
+                <th>cmux</th>
+                <th>Conductor</th>
+                <th>Superset</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Native macOS app (zero Electron)</td>
+                <td class="col-aw"><span class="yes">Yes</span></td>
+                <td><span class="yes">Yes</span></td>
+                <td><span class="yes">Yes</span></td>
+                <td><span class="no">Electron</span></td>
+              </tr>
+              <tr>
+                <td>Cloud + local CLI presets (Ollama, Aider)</td>
+                <td class="col-aw"><span class="yes">Yes</span></td>
+                <td><span class="yes">Yes</span></td>
+                <td><span class="partial">Limited</span></td>
+                <td><span class="partial">Partial</span></td>
+              </tr>
+              <tr>
+                <td>Attention rings when agent needs input</td>
+                <td class="col-aw"><span class="yes">Yes</span></td>
+                <td><span class="yes">Yes</span></td>
+                <td><span class="partial">Partial</span></td>
+                <td><span class="no">No</span></td>
+              </tr>
+              <tr>
+                <td>Built-in localhost preview split pane</td>
+                <td class="col-aw"><span class="yes">Yes</span></td>
+                <td><span class="yes">Yes</span></td>
+                <td><span class="no">No</span></td>
+                <td><span class="partial">Partial</span></td>
+              </tr>
+              <tr>
+                <td>Inline per-hunk diff review → agent</td>
+                <td class="col-aw"><span class="yes">Yes</span></td>
+                <td><span class="no">No</span></td>
+                <td><span class="yes">Yes</span></td>
+                <td><span class="yes">Yes</span></td>
+              </tr>
+              <tr>
+                <td>Shared cross-CLI Markdown / MCP memory</td>
+                <td class="col-aw"><span class="yes">Yes</span></td>
+                <td><span class="no">No</span></td>
+                <td><span class="no">No</span></td>
+                <td><span class="no">No</span></td>
+              </tr>
+              <tr>
+                <td>Interactive 2D codebase dependency map</td>
+                <td class="col-aw"><span class="yes">Yes</span></td>
+                <td><span class="no">No</span></td>
+                <td><span class="no">No</span></td>
+                <td><span class="no">No</span></td>
+              </tr>
+              <tr>
+                <td>Open source without vendor lock-in</td>
+                <td class="col-aw"><span class="yes">MIT</span></td>
+                <td><span class="yes">Open</span></td>
+                <td><span class="no">Closed</span></td>
+                <td><span class="partial">ELv2</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Get AgentWorld for macOS.</h2>
+          <p>Download the latest GitHub release or build the native app bundle directly from source in under a minute.</p>
+        </div>
+
+        <div class="install-grid">
+          <div class="install-panel">
+            <div>
+              <h3>GitHub Releases</h3>
+              <p>Grab the latest compiled release or follow updates directly on the open-source repository. Requires macOS 14+.</p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a class="btn btn-primary" href="https://github.com/rogergongas8/AgentWorld/releases" target="_blank" rel="noreferrer">Open Releases</a>
+              <a class="btn btn-secondary" href="https://github.com/rogergongas8/AgentWorld" target="_blank" rel="noreferrer">Star on GitHub</a>
+            </div>
+          </div>
+
+          <div class="install-panel">
+            <div>
+              <h3>Build from source</h3>
+              <p>Zero external runtime dependencies — builds straight into <code>/Applications/AgentWorld.app</code> with Swift.</p>
+            </div>
+            <div class="code-box">
+              <button class="copy-btn" type="button" id="copy-install">Copy</button>
+              <code id="install-cmd"><span class="dim">$ </span>git clone https://github.com/rogergongas8/AgentWorld.git<br><span class="dim">$ </span>cd AgentWorld/Sidebar &amp;&amp; make app</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>Built in Barcelona by <a href="https://github.com/rogergongas8" target="_blank" rel="noreferrer">Roger Gonzalbo</a></span>
+      <div class="foot-links">
+        <a href="https://github.com/rogergongas8/AgentWorld" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/rogergongas8" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const tabs = document.querySelectorAll(".stage-tab");
+    const img = document.getElementById("stage-img");
+    const titleEl = document.getElementById("stage-title");
+    const descEl = document.getElementById("stage-desc");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        if (tab.getAttribute("aria-selected") === "true") return;
+        tabs.forEach((t) => t.setAttribute("aria-selected", "false"));
+        tab.setAttribute("aria-selected", "true");
+        img.classList.add("swapping");
+        const nextSrc = tab.dataset.src;
+        const nextTitle = tab.dataset.title;
+        const nextDesc = tab.dataset.desc;
+        window.setTimeout(() => {
+          img.src = nextSrc;
+          img.alt = nextTitle;
+          titleEl.textContent = nextTitle;
+          descEl.textContent = nextDesc;
+          img.classList.remove("swapping");
+        }, 120);
+      });
+    });
+
+    const copyBtn = document.getElementById("copy-install");
+    copyBtn.addEventListener("click", async () => {
+      const cmd = "git clone https://github.com/rogergongas8/AgentWorld.git && cd AgentWorld/Sidebar && make app";
+      try {
+        await navigator.clipboard.writeText(cmd);
+        copyBtn.textContent = "Copied";
+        copyBtn.classList.add("copied");
+        setTimeout(() => {
+          copyBtn.textContent = "Copy";
+          copyBtn.classList.remove("copied");
+        }, 1800);
+      } catch {
+        copyBtn.textContent = "Select text";
+      }
+    });
+  </script>
+</body>
+</html>

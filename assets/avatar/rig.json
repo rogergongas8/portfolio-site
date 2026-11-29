@@ -1,0 +1,17 @@
+{
+  "size": 1024,
+  "headPivotPct": {
+    "x": 50.0,
+    "y": 64.5
+  },
+  "leftEye": {
+    "cxPct": 42.139,
+    "cyPct": 40.61,
+    "dPct": 5.566
+  },
+  "rightEye": {
+    "cxPct": 57.812,
+    "cyPct": 40.708,
+    "dPct": 5.469
+  }
+}

@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Casete — The MacBook notch, put to work</title>
+  <meta name="description" content="A native SwiftUI macOS utility that hides invisibly inside the MacBook notch and expands on hover or file drag into Now Playing controls, a file shelf, calendar and quick shortcuts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --border: rgba(17, 18, 21, 0.09);
+      --border-strong: rgba(17, 18, 21, 0.16);
+      --ink: #111215;
+      --muted: #5b616e;
+      --faint: #868c9a;
+      --hardware: #050608;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.22);
+      --accent-ring: rgba(56, 189, 248, 0.48);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: rgba(17, 18, 21, 0.12); color: var(--ink); }
+    :focus-visible { outline: 2px solid #0a84ff; outline-offset: 3px; border-radius: 6px; }
+
+    .container {
+      width: min(1040px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 245, 247, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 24px;
+      height: 17px;
+      border-radius: 4px;
+      background: var(--hardware);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .brand-icon i {
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      border: 1.2px solid #ffffff;
+      display: block;
+    }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 140ms ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 140ms var(--ease-out), background-color 150ms ease, border-color 150ms ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-dark { background: var(--ink); color: #ffffff; }
+    .btn-dark:hover { background: #23262d; }
+    .btn-light { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+    .btn-light:hover { background: #ededf0; }
+    .btn-sm { height: 32px; padding: 0 14px; font-size: 13px; }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 44px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0 auto;
+      max-width: 680px;
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .hero-sub {
+      margin: 18px auto 0;
+      max-width: 560px;
+      font-size: 17px;
+      color: var(--muted);
+    }
+    .hero-actions {
+      margin-top: 26px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Interactive MacBook Showcase */
+    .macbook-stage {
+      margin-top: 42px;
+      text-align: left;
+    }
+    .interactive-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hint-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mini-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 120ms var(--ease-out), background-color 140ms ease;
+    }
+    .mini-btn:hover { background: #eceef2; }
+    .mini-btn:active { transform: scale(0.96); }
+
+    .macbook-bezel {
+      background: #0d0e11;
+      padding: 12px 12px 16px;
+      border-radius: 24px;
+      box-shadow:
+        0 34px 90px rgba(17, 18, 21, 0.22),
+        0 4px 16px rgba(17, 18, 21, 0.12),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+    .mac-screen {
+      position: relative;
+      height: 490px;
+      border-radius: 14px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(56, 118, 196, 0.38), transparent 48%),
+        radial-gradient(circle at 82% 76%, rgba(102, 58, 168, 0.30), transparent 48%),
+        linear-gradient(145deg, #0d121d 0%, #141f35 52%, #0a0d16 100%);
+      color: #f4f5f7;
+      user-select: none;
+    }
+
+    /* macOS menu bar */
+    .mac-menubar {
+      position: relative;
+      z-index: 5;
+      height: 34px;
+      padding: 0 18px;
+      background: rgba(0, 0, 0, 0.28);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .mac-menubar-left, .mac-menubar-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .mac-menubar-right { font-variant-numeric: tabular-nums; }
+
+    /* Dynamic Notch */
+    .notch-anchor {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      justify-content: center;
+    }
+    .notch-shell {
+      position: relative;
+      width: 196px;
+      height: 34px;
+      background: #000000;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0);
+      transition:
+        width 360ms var(--ease-spring),
+        height 360ms var(--ease-spring),
+        border-radius 320ms var(--ease-out),
+        box-shadow 260ms ease;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .notch-anchor::before,
+    .notch-anchor::after {
+      display: none;
+    }
+    .notch-anchor.open .notch-shell {
+      width: min(504px, calc(100% - 28px));
+      height: 256px;
+      border-radius: 0 0 24px 24px;
+      box-shadow:
+        0 26px 54px rgba(0, 0, 0, 0.62),
+        0 0 0 1px rgba(255, 255, 255, 0.12);
+      cursor: default;
+    }
+    .notch-anchor {
+      width: 100%;
+      pointer-events: none;
+    }
+    .notch-shell {
+      pointer-events: auto;
+    }
+    .notch-anchor.drop-hot .notch-shell {
+      box-shadow:
+        0 26px 54px rgba(0, 0, 0, 0.62),
+        0 0 0 1.5px var(--accent);
+    }
+
+    .camera-dot {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1a1f28;
+      box-shadow: inset 0 0 2px rgba(72, 132, 224, 0.7);
+      z-index: 4;
+    }
+    .notch-idle-eq {
+      position: absolute;
+      top: 11px;
+      right: 16px;
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      transition: opacity 160ms ease;
+    }
+    .notch-anchor.open .notch-idle-eq { opacity: 0; pointer-events: none; }
+    .eq-bar {
+      width: 2.5px;
+      border-radius: 2px;
+      background: var(--accent);
+      height: 100%;
+      transform-origin: bottom;
+      animation: eq 0.9s ease-in-out infinite alternate;
+    }
+    .eq-bar:nth-child(2) { animation-duration: 0.72s; animation-delay: 0.15s; }
+    .eq-bar:nth-child(3) { animation-duration: 1.05s; animation-delay: 0.25s; }
+    .eq-bar:nth-child(4) { animation-duration: 0.8s; animation-delay: 0.08s; }
+    .paused .eq-bar { animation-play-state: paused; transform: scaleY(0.32); }
+    @keyframes eq { from { transform: scaleY(0.28); } to { transform: scaleY(1); } }
+
+    /* Notch Inner Content */
+    .notch-body {
+      position: absolute;
+      inset: 34px 0 0;
+      padding: 12px 20px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
+    }
+    .notch-anchor.open .notch-body {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      transition-delay: 70ms;
+    }
+
+    .panel-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      min-height: 0;
+    }
+    .notch-panel { display: none; width: 100%; }
+    .notch-panel.active { display: block; }
+
+    /* Music panel */
+    .music-layout {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .artwork {
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+      transition: background 260ms ease;
+    }
+    .artwork::after {
+      content: "";
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      top: 22px;
+      left: 28px;
+      background: rgba(255, 255, 255, 0.24);
+      filter: blur(0.5px);
+    }
+    .music-info { flex: 1; min-width: 0; }
+    .track-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .track-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .track-artist {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.56);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+    .music-eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .scrubber-wrap { margin-top: 12px; }
+    .scrubber {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      position: relative;
+      cursor: pointer;
+    }
+    .scrubber-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      width: 62%;
+      transition: background-color 240ms ease;
+    }
+    .time-row {
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    .transport {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .t-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 120ms var(--ease-out), background-color 140ms ease, color 140ms ease;
+    }
+    .t-btn:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+    .t-btn:active { transform: scale(0.88); }
+    .t-btn.play {
+      width: 31px;
+      height: 31px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    .source-lbl {
+      margin-left: auto;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* Shelf panel */
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.58);
+    }
+    .panel-pill {
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.7);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .shelf-tile {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .shelf-ic {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 6px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .shelf-name {
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Calendar panel */
+    .cal-list { display: flex; flex-direction: column; gap: 6px; }
+    .cal-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .cal-row.now {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .cal-bar { width: 3px; height: 22px; border-radius: 2px; flex-shrink: 0; }
+    .cal-title { font-size: 11.5px; font-weight: 600; color: #fff; }
+    .cal-sub { font-size: 9.5px; color: rgba(255, 255, 255, 0.5); }
+    .cal-badge {
+      margin-left: auto;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    /* Shortcuts panel */
+    .short-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .short-tile {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 11px 8px;
+      color: rgba(255, 255, 255, 0.85);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 120ms var(--ease-out), background-color 140ms ease;
+    }
+    .short-tile:hover { background: rgba(255, 255, 255, 0.14); }
+    .short-tile:active { transform: scale(0.95); }
+
+    /* Notch TabBar */
+    .notch-tabs {
+      margin: 10px auto 0;
+      display: inline-flex;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .notch-tab {
+      width: 42px;
+      height: 25px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.46);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: color 150ms ease, background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 120ms var(--ease-out);
+    }
+    .notch-tab:hover { color: rgba(255, 255, 255, 0.82); }
+    .notch-tab:active { transform: scale(0.92); }
+    .notch-tab[aria-selected="true"] {
+      color: #ffffff;
+      background: var(--accent-soft);
+      border-color: var(--accent-ring);
+    }
+
+    /* Draggable desktop icons below */
+    .desktop-files {
+      position: absolute;
+      bottom: 24px;
+      right: 26px;
+      display: flex;
+      gap: 14px;
+      z-index: 4;
+    }
+    .desk-file {
+      width: 78px;
+      padding: 10px 6px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      cursor: grab;
+      transition: transform 140ms var(--ease-out), background-color 150ms ease;
+    }
+    .desk-file:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-2px); }
+    .desk-file:active { cursor: grabbing; transform: scale(0.95); }
+    .desk-file-ic {
+      width: 34px;
+      height: 38px;
+      margin: 0 auto 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #111215;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .desk-file span {
+      display: block;
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.85);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .desktop-prompt {
+      position: absolute;
+      left: 26px;
+      bottom: 28px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.56);
+      max-width: 320px;
+    }
+    .desktop-prompt strong { color: rgba(255, 255, 255, 0.9); font-weight: 600; }
+
+    .toast {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(10px);
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+      z-index: 30;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Sections */
+    section.content-sec {
+      padding: 72px 0;
+      border-top: 1px solid var(--border);
+    }
+    .sec-head { max-width: 600px; margin-bottom: 34px; }
+    h2 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+    .sec-head p { margin: 10px 0 0; color: var(--muted); font-size: 15.5px; }
+
+    .hairline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--border);
+      gap: 1px;
+    }
+    .grid-cell {
+      background: var(--surface);
+      padding: 28px;
+    }
+    .grid-cell h3 {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .grid-cell p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+    .download-band {
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 38px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .download-band h2 { color: #ffffff; font-size: clamp(22px, 2.8vw, 30px); }
+    .download-band p { margin: 8px 0 0; color: rgba(255, 255, 255, 0.65); font-size: 14.5px; max-width: 520px; }
+    .btn-white { background: #ffffff; color: #111215; }
+    .btn-white:hover { background: #eceef2; }
+
+    footer {
+      padding: 32px 0 46px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .foot a { color: var(--ink); text-decoration: none; font-weight: 500; }
+    .foot a:hover { text-decoration: underline; }
+
+    @media (max-width: 700px) {
+      .container { width: calc(100% - 32px); }
+      .nav-links { display: none; }
+      .hero { padding: 44px 0 36px; }
+      .macbook-bezel { padding: 8px 8px 10px; border-radius: 18px; }
+      .mac-screen { height: 390px; }
+      .notch-anchor.open .notch-shell { width: calc(100% - 20px); height: 228px; }
+      .notch-body { padding: 10px 14px 10px; }
+      .artwork { width: 68px; height: 68px; border-radius: 10px; }
+      .hairline-grid { grid-template-columns: 1fr; }
+      .shelf-grid { grid-template-columns: repeat(2, 1fr); }
+      .desktop-prompt { display: none; }
+      .desktop-files { right: 14px; bottom: 14px; gap: 10px; }
+      .download-band { padding: 28px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i></span>
+        <span>Casete</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#demo">Live demo</a>
+        <a href="#features">Four panels</a>
+        <a href="#download">Download</a>
+      </nav>
+      <a class="btn btn-dark btn-sm" href="#download">Download for macOS</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>The MacBook notch, put to work.</h1>
+        <p class="hero-sub">
+          Invisible until you need it. Move your cursor into the notch — or drag a file toward it — for music controls, a temporary file shelf, upcoming events and one-click macOS shortcuts.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="#download">Download for macOS</a>
+          <a class="btn btn-light" href="#demo">Try the live notch</a>
+        </div>
+
+        <div id="demo" class="macbook-stage">
+          <div class="interactive-controls">
+            <span><strong>Interactive MacBook preview</strong> — hover the black notch, switch tabs, skip tracks or drag a file onto it.</span>
+            <div class="hint-pills">
+              <button class="mini-btn" type="button" id="toggle-notch">Close notch</button>
+              <button class="mini-btn" type="button" id="drop-demo">Simulate file drop</button>
+            </div>
+          </div>
+
+          <div class="macbook-bezel">
+            <div class="mac-screen" id="mac-screen">
+              <div class="mac-menubar">
+                <div class="mac-menubar-left">
+                  <span>&#63743;</span>
+                  <strong>Finder</strong>
+                  <span>File</span>
+                  <span>Edit</span>
+                </div>
+                <div class="mac-menubar-right">
+                  <span>100%</span>
+                  <span id="clock">Fri 19:45</span>
+                </div>
+              </div>
+
+              <!-- Real interactive Dynamic Notch -->
+              <div class="notch-anchor open" id="notch">
+                <div class="notch-shell" id="notch-shell">
+                  <div class="camera-dot" aria-hidden="true"></div>
+                  <div class="notch-idle-eq" aria-hidden="true">
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                  </div>
+
+                  <div class="notch-body">
+                    <div class="panel-area">
+                      <!-- 1. Music -->
+                      <div class="notch-panel active" data-panel="music">
+                        <div class="music-layout">
+                          <div class="artwork" id="artwork" style="background: linear-gradient(145deg, #24407a, #5c2e73 55%, #141a2e);"></div>
+                          <div class="music-info">
+                            <div class="track-row">
+                              <div style="min-width: 0;">
+                                <div class="track-title" id="track-title">Midnight City</div>
+                                <div class="track-artist" id="track-artist">M83 — Hurry Up, We're Dreaming</div>
+                              </div>
+                              <div class="music-eq" id="music-eq" aria-hidden="true">
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                                <span class="eq-bar"></span>
+                              </div>
+                            </div>
+                            <div class="scrubber-wrap">
+                              <div class="scrubber" id="scrubber" role="slider" aria-label="Track progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62">
+                                <div class="scrubber-fill" id="scrubber-fill"></div>
+                              </div>
+                              <div class="time-row">
+                                <span id="time-cur">2:29</span>
+                                <span id="time-rem">-1:34</span>
+                              </div>
+                            </div>
+                            <div class="transport">
+                              <button class="t-btn" type="button" id="prev-btn" aria-label="Previous track">&#9198;</button>
+                              <button class="t-btn play" type="button" id="play-btn" aria-label="Pause">&#10074;&#10074;</button>
+                              <button class="t-btn" type="button" id="next-btn" aria-label="Next track">&#9197;</button>
+                              <span class="source-lbl">SPOTIFY</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- 2. File Shelf -->
+                      <div class="notch-panel" data-panel="shelf">
+                        <div class="panel-head">
+                          <span id="shelf-count">3 files in shelf</span>
+                          <button class="panel-pill" type="button" id="clear-shelf">Clear</button>
+                        </div>
+                        <div class="shelf-grid" id="shelf-grid"></div>
+                      </div>
+
+                      <!-- 3. Calendar -->
+                      <div class="notch-panel" data-panel="calendar">
+                        <div class="panel-head">
+                          <span>Friday, 27 November</span>
+                          <span class="panel-pill">EventKit</span>
+                        </div>
+                        <div class="cal-list">
+                          <div class="cal-row now">
+                            <span class="cal-bar" style="background: var(--accent);"></span>
+                            <div>
+                              <div class="cal-title">Design review</div>
+                              <div class="cal-sub">19:30 · Studio</div>
+                            </div>
+                            <span class="cal-badge">NOW</span>
+                          </div>
+                          <div class="cal-row">
+                            <span class="cal-bar" style="background: #34d399;"></span>
+                            <div>
+                              <div class="cal-title">Ship macOS release</div>
+                              <div class="cal-sub">20:30 · GitHub</div>
+                            </div>
+                          </div>
+                          <div class="cal-row">
+                            <span class="cal-bar" style="background: #f59e0b;"></span>
+                            <div>
+                              <div class="cal-title">Product sync</div>
+                              <div class="cal-sub">Tomorrow · 10:00</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- 4. Shortcuts -->
+                      <div class="notch-panel" data-panel="shortcuts">
+                        <div class="short-grid">
+                          <button class="short-tile" type="button" data-action="Opened AirDrop"><span>&#9678;</span>AirDrop</button>
+                          <button class="short-tile" type="button" data-action="Screenshot copied to clipboard"><span>&#9635;</span>Screenshot</button>
+                          <button class="short-tile" type="button" data-action="Opened Downloads"><span>&#8595;</span>Downloads</button>
+                          <button class="short-tile" type="button" data-action="Opened Desktop"><span>&#9645;</span>Desktop</button>
+                          <button class="short-tile" type="button" data-action="Opened Trash"><span>&#9003;</span>Trash</button>
+                          <button class="short-tile" type="button" data-action="Display locked"><span>&#9632;</span>Lock</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="notch-tabs" role="tablist" aria-label="Notch tabs">
+                      <button class="notch-tab" role="tab" aria-selected="true" data-tab="music" title="Music" aria-label="Music">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="14" r="3"/><circle cx="18" cy="14" r="3"/><path d="M6 17h12"/></svg>
+                      </button>
+                      <button class="notch-tab" role="tab" aria-selected="false" data-tab="shelf" title="File Shelf" aria-label="File Shelf">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+                      </button>
+                      <button class="notch-tab" role="tab" aria-selected="false" data-tab="calendar" title="Calendar" aria-label="Calendar">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                      </button>
+                      <button class="notch-tab" role="tab" aria-selected="false" data-tab="shortcuts" title="Shortcuts" aria-label="Shortcuts">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="desktop-prompt">
+                <strong>Try dragging a file into the notch</strong> or hover away to let it fold invisibly back into the bezel.
+              </div>
+
+              <div class="desktop-files">
+                <div class="desk-file" draggable="true" data-file="deck-v4.pdf" data-ext="PDF" data-color="#f87171">
+                  <div class="desk-file-ic">PDF</div>
+                  <span>deck-v4.pdf</span>
+                </div>
+                <div class="desk-file" draggable="true" data-file="shot.png" data-ext="PNG" data-color="#38bdf8">
+                  <div class="desk-file-ic">PNG</div>
+                  <span>shot.png</span>
+                </div>
+              </div>
+
+              <div class="toast" id="toast" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="content-sec">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Four panels, one quiet utility.</h2>
+          <p>Written in pure Swift and SwiftUI. No Electron, no background browser, and no visual clutter on your desktop.</p>
+        </div>
+
+        <div class="hairline-grid">
+          <div class="grid-cell">
+            <h3>Now Playing with artwork-adaptive color</h3>
+            <p>Controls Spotify and Apple Music directly from the bezel, sampling the active album cover to tint the scrubber and tab pill automatically.</p>
+          </div>
+          <div class="grid-cell">
+            <h3>Cross-Space file shelf</h3>
+            <p>Drag any file toward the notch and Casete opens straight onto the shelf. Switch desktops or apps, then drag the file right back out.</p>
+          </div>
+          <div class="grid-cell">
+            <h3>Upcoming calendar at a glance</h3>
+            <p>Reads your macOS calendars locally via EventKit, highlighting the meeting happening now without opening a full calendar window.</p>
+          </div>
+          <div class="grid-cell">
+            <h3>One-click system shortcuts</h3>
+            <p>Launch AirDrop, grab a screenshot to clipboard, open Downloads or Desktop, check Trash, or lock your display in a single click.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="content-sec">
+      <div class="container">
+        <div class="download-band">
+          <div>
+            <h2>Native SwiftUI for macOS 14+</h2>
+            <p>Adapts to the physical MacBook Pro / Air notch automatically — and simulates a clean centered notch on Studio Displays and external monitors.</p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <a class="btn btn-white" href="https://github.com/rogergongas8" target="_blank" rel="noreferrer">Follow releases on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>Casete — designed &amp; built in Barcelona by <a href="https://github.com/rogergongas8" target="_blank" rel="noreferrer">Roger Gonzalbo</a></span>
+      <a href="https://www.linkedin.com/in/rogergongas8" target="_blank" rel="noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script>
+    const notch = document.getElementById("notch");
+    const notchShell = document.getElementById("notch-shell");
+    const toggleBtn = document.getElementById("toggle-notch");
+    const dropDemoBtn = document.getElementById("drop-demo");
+    const toast = document.getElementById("toast");
+
+    let pinnedOpen = true;
+    let closeTimer = null;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.remove("show"), 1900);
+    }
+
+    function setOpen(open) {
+      notch.classList.toggle("open", open);
+      toggleBtn.textContent = open ? "Close notch" : "Open notch";
+    }
+
+    notchShell.addEventListener("mouseenter", () => {
+      clearTimeout(closeTimer);
+      setOpen(true);
+    });
+    notchShell.addEventListener("mouseleave", () => {
+      if (pinnedOpen) return;
+      closeTimer = setTimeout(() => setOpen(false), 260);
+    });
+    toggleBtn.addEventListener("click", () => {
+      const next = !notch.classList.contains("open");
+      pinnedOpen = next;
+      setOpen(next);
+    });
+    // Allow unpinning after user first closes or clicks empty screen
+    document.getElementById("mac-screen").addEventListener("click", (e) => {
+      if (!notchShell.contains(e.target) && !e.target.closest(".desk-file")) {
+        pinnedOpen = false;
+        setOpen(false);
+      }
+    });
+
+    // Tabs
+    const tabBtns = document.querySelectorAll(".notch-tab");
+    const panels = document.querySelectorAll(".notch-panel");
+    function selectTab(name) {
+      tabBtns.forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
+      panels.forEach((p) => p.classList.toggle("active", p.dataset.panel === name));
+    }
+    tabBtns.forEach((b) => b.addEventListener("click", () => selectTab(b.dataset.tab)));
+
+    // Music tracks with live ArtworkColor-style adaptive accents
+    const tracks = [
+      {
+        title: "Midnight City",
+        artist: "M83 — Hurry Up, We're Dreaming",
+        dur: 243,
+        accent: "#38bdf8",
+        soft: "rgba(56, 189, 248, 0.22)",
+        ring: "rgba(56, 189, 248, 0.48)",
+        bg: "linear-gradient(145deg, #24407a, #5c2e73 55%, #141a2e)"
+      },
+      {
+        title: "Instant Crush",
+        artist: "Daft Punk · Random Access Memories",
+        dur: 337,
+        accent: "#f59e0b",
+        soft: "rgba(245, 158, 11, 0.22)",
+        ring: "rgba(245, 158, 11, 0.48)",
+        bg: "linear-gradient(145deg, #7c2d12, #b45309 52%, #1c1917)"
+      },
+      {
+        title: "Breathe Deeper",
+        artist: "Tame Impala — The Slow Rush",
+        dur: 372,
+        accent: "#34d399",
+        soft: "rgba(52, 211, 153, 0.22)",
+        ring: "rgba(52, 211, 153, 0.48)",
+        bg: "linear-gradient(145deg, #065f46, #0f766e 55%, #0a1418)"
+      }
+    ];
+
+    let trackIdx = 0;
+    let playing = true;
+    let progress = 0.61;
+
+    const artworkEl = document.getElementById("artwork");
+    const titleEl = document.getElementById("track-title");
+    const artistEl = document.getElementById("track-artist");
+    const fillEl = document.getElementById("scrubber-fill");
+    const curEl = document.getElementById("time-cur");
+    const remEl = document.getElementById("time-rem");
+    const playBtn = document.getElementById("play-btn");
+    const eqEl = document.getElementById("music-eq");
+
+    function fmt(sec) {
+      const s = Math.max(0, Math.round(sec));
+      return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    }
+
+    function renderTrack() {
+      const tr = tracks[trackIdx];
+      titleEl.textContent = tr.title;
+      artistEl.textContent = tr.artist;
+      artworkEl.style.background = tr.bg;
+      document.documentElement.style.setProperty("--accent", tr.accent);
+      document.documentElement.style.setProperty("--accent-soft", tr.soft);
+      document.documentElement.style.setProperty("--accent-ring", tr.ring);
+      fillEl.style.width = (progress * 100).toFixed(1) + "%";
+      curEl.textContent = fmt(tr.dur * progress);
+      remEl.textContent = "-" + fmt(tr.dur * (1 - progress));
+    }
+
+    document.getElementById("prev-btn").addEventListener("click", () => {
+      trackIdx = (trackIdx - 1 + tracks.length) % tracks.length;
+      progress = 0.22;
+      renderTrack();
+    });
+    document.getElementById("next-btn").addEventListener("click", () => {
+      trackIdx = (trackIdx + 1) % tracks.length;
+      progress = 0.18;
+      renderTrack();
+    });
+    playBtn.addEventListener("click", () => {
+      playing = !playing;
+      playBtn.innerHTML = playing ? "&#10074;&#10074;" : "&#9654;";
+      eqEl.classList.toggle("paused", !playing);
+      notch.classList.toggle("paused", !playing);
+    });
+    document.getElementById("scrubber").addEventListener("click", (e) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      progress = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      renderTrack();
+    });
+    setInterval(() => {
+      if (!playing) return;
+      progress += 1 / tracks[trackIdx].dur;
+      if (progress >= 1) {
+        trackIdx = (trackIdx + 1) % tracks.length;
+        progress = 0;
+      }
+      renderTrack();
+    }, 1000);
+    renderTrack();
+
+    // Shelf state + Drag & Drop onto notch
+    let shelfFiles = [
+      { name: "proposal.pdf", ext: "PDF", color: "#f87171" },
+      { name: "notes.md", ext: "MD", color: "#34d399" },
+      { name: "schema.sql", ext: "SQL", color: "#a78bfa" }
+    ];
+    const shelfGrid = document.getElementById("shelf-grid");
+    const shelfCount = document.getElementById("shelf-count");
+
+    function renderShelf() {
+      shelfCount.textContent = shelfFiles.length === 0 ? "Shelf is empty — drop files here" : shelfFiles.length + (shelfFiles.length === 1 ? " file in shelf" : " files in shelf");
+      shelfGrid.innerHTML = shelfFiles.slice(0, 4).map((f) => `
+        <div class="shelf-tile">
+          <div class="shelf-ic" style="background:${f.color}22;color:${f.color}">${f.ext}</div>
+          <div class="shelf-name">${f.name}</div>
+        </div>
+      `).join("");
+    }
+    renderShelf();
+
+    function addFileToShelf(file) {
+      shelfFiles = [file, ...shelfFiles.filter((x) => x.name !== file.name)].slice(0, 4);
+      pinnedOpen = true;
+      setOpen(true);
+      selectTab("shelf");
+      renderShelf();
+      showToast("Saved " + file.name + " to notch shelf");
+    }
+
+    document.getElementById("clear-shelf").addEventListener("click", () => {
+      shelfFiles = [];
+      renderShelf();
+    });
+
+    dropDemoBtn.addEventListener("click", () => {
+      addFileToShelf({ name: "deck-v4.pdf", ext: "PDF", color: "#f87171" });
+    });
+
+    document.querySelectorAll(".desk-file").forEach((el) => {
+      el.addEventListener("dragstart", (e) => {
+        e.dataTransfer.setData("text/plain", JSON.stringify({
+          name: el.dataset.file, ext: el.dataset.ext, color: el.dataset.color
+        }));
+      });
+      el.addEventListener("click", () => {
+        addFileToShelf({ name: el.dataset.file, ext: el.dataset.ext, color: el.dataset.color });
+      });
+    });
+
+    notchShell.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      notch.classList.add("drop-hot");
+      setOpen(true);
+      selectTab("shelf");
+    });
+    notchShell.addEventListener("dragleave", () => notch.classList.remove("drop-hot"));
+    notchShell.addEventListener("drop", (e) => {
+      e.preventDefault();
+      notch.classList.remove("drop-hot");
+      try {
+        const data = JSON.parse(e.dataTransfer.getData("text/plain"));
+        addFileToShelf(data);
+      } catch {}
+    });
+
+    // Shortcuts feedback
+    document.querySelectorAll(".short-tile").forEach((btn) => {
+      btn.addEventListener("click", () => showToast(btn.dataset.action));
+    });
+  </script>
+</body>
+</html>
