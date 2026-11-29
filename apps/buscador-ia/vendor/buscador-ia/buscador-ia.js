@@ -5,7 +5,7 @@
  *   <div id="buscador-ia"></div>
  *   <script src="/vendor/buscador-ia/buscador-ia.js" defer
  *           data-site="quadis" data-target="#buscador-ia"
- *           data-endpoint="/api/buscador-ia/search" data-accent="#F5A400"></script>
+ *           data-endpoint="/api/buscador-ia/search" data-accent="#19C3A0"></script>
  *
  * Hereda la tipografía de la página; se puede forzar con la variable CSS --buscador-ia-font.
  *
@@ -27,7 +27,7 @@
   ];
 
   var STYLES = `
-    :host { --accent: #F5A400; --ink: #000000; --muted: #5c5c5c; --line: rgba(0,0,0,.12);
+    :host { --accent: #19C3A0; --ink: #000000; --muted: #5c5c5c; --line: rgba(0,0,0,.12);
             --surface: #ffffff; --soft: #f0f0f0; --radius: 38px; --pill: 999px;
             all: initial; display: block; font-family: var(--buscador-ia-font, inherit); color: var(--ink); }
     * { box-sizing: border-box; }
