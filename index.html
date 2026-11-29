@@ -449,7 +449,7 @@
 
     .hero-giant-wrap {
       position: relative;
-      z-index: 3;
+      z-index: 12;
       width: 100%;
       text-align: center;
       margin-top: clamp(6px, 1.8vh, 22px);
@@ -479,9 +479,9 @@
     .hero-3d-stage {
       position: absolute;
       left: 50%;
-      bottom: -18px;
+      bottom: -7vh;
       transform: translateX(-50%);
-      width: clamp(460px, min(58vw, 84vh), 790px);
+      width: clamp(520px, min(70vw, 108vh), 1060px);
       aspect-ratio: 1 / 1;
       z-index: 10;
       cursor: pointer;
@@ -823,7 +823,7 @@
        ===================================================== */
     .stage-track {
       position: relative;
-      height: 340vh;
+      height: 230vh;
     }
 
     .stage-sticky {
@@ -1287,6 +1287,13 @@
 
     .mac-win-body { flex: 1; min-height: 0; position: relative; background: #0B0E16; }
     .mac-real-iframe { width: 100%; height: 100%; border: 0; display: block; background: #FFF; }
+    .mac-real-media { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; background: #0B0E16; }
+    .macos-desktop.has-window .notch-coachmark { opacity: 0 !important; pointer-events: none; }
+    .mac-caption { position: absolute; left: 14px; bottom: 16px; display: flex; flex-direction: column; gap: 2px; padding: 9px 14px; border-radius: 12px; background: rgba(8, 11, 18, 0.62); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.16); color: #fff; pointer-events: none; }
+    .mac-caption strong { font-size: 14px; letter-spacing: -0.01em; }
+    .mac-caption span { font-family: var(--font-mono); font-size: 10.5px; color: #BFDBFE; }
+    .mac-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,0.14); }
+    .mac-progress i { display: block; height: 100%; width: 0; background: #60A5FA; }
 
     .macos-dock {
       position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 70;
@@ -1719,7 +1726,7 @@
       .nav-cta { height: 30px; padding: 0 10px; font-size: 11px; gap: 3px; }
       .hero-studio { padding: 70px 16px 20px; min-height: 100svh; }
       .hero-giant-title { font-size: clamp(2.5rem, 12.2vw, 4rem); white-space: normal; }
-      .hero-3d-stage { width: min(370px, 88vw); bottom: auto; top: 51%; transform: translate(-50%, -46%); }
+      .hero-3d-stage { width: min(460px, 118vw); bottom: auto; top: 50%; transform: translate(-50%, -46%); }
       .pixar-lamp-rig { top: 54px; right: 2px; transform: scale(0.68); transform-origin: top right; }
       .lamp-cord-badge { right: 34px; }
       .hero-bottom-bar { flex-direction: column; align-items: stretch; gap: 10px; }
@@ -1727,7 +1734,7 @@
       .hero-cta-cluster { flex-direction: row; flex-wrap: wrap; }
       .btn-primary-pill, .btn-secondary-pill { width: 100%; justify-content: center; }
       .telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-      .stage-track { height: 260vh; }
+      .stage-track { height: 200vh; }
       .stage-readout { display: none; }
       .menubar-muted { display: none; }
       .desktop-apps-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
@@ -2206,9 +2213,9 @@
                         <div style="font-family:var(--font-mono);font-size:9.5px;color:#93C5FD;margin-bottom:5px;">APPS REALES · CERO COPIAS</div>
                         <div style="font-size:13.5px;font-weight:700;margin-bottom:5px;" data-es="Abre cualquier proyecto del escritorio" data-en="Launch any real app from the desktop">Abre cualquier proyecto del escritorio</div>
                         <p style="margin:0;font-size:11.5px;line-height:1.5;color:rgba(226,232,240,0.85);"
-                           data-es="BcnMap y SignCraft cargan sus webs reales en producción; Buscador IA ejecuta el paquete real de Laravel; Casete y AgentWorld replican sus vistas nativas SwiftUI 1:1."
-                           data-en="BcnMap and SignCraft load their live production deployments; Buscador IA runs the actual Laravel web component; Casete and AgentWorld run 1:1 SwiftUI views.">
-                          BcnMap y SignCraft cargan sus webs reales en producción; Buscador IA ejecuta el paquete real de Laravel; Casete y AgentWorld replican sus vistas nativas SwiftUI 1:1.
+                           data-es="Grabaciones reales de cada proyecto funcionando. «Abrir en vivo» te lleva a la web o a la demo."
+                           data-en="Real recordings of each project running. “Open live” takes you to the site or demo.">
+                          Grabaciones reales de cada proyecto funcionando. «Abrir en vivo» te lleva a la web o a la demo.
                         </p>
                       </div>
                     </div>
@@ -2223,7 +2230,7 @@
                         </div>
                         <div class="mac-win-pillbar">
                           <span id="macWinUrlText">https://bcnmap.vercel.app</span>
-                          <a href="https://bcnmap.vercel.app" target="_blank" rel="noopener noreferrer" id="macWinExtLink">Abrir pestaña ↗</a>
+                          <a href="https://bcnmap.vercel.app" target="_blank" rel="noopener noreferrer" id="macWinExtLink">Abrir en vivo ↗</a>
                         </div>
                         <button type="button" class="menubar-pill-btn" id="macFoldBackBtn">Plegar ↙</button>
                       </div>
@@ -2906,7 +2913,7 @@
           if (window.THREE) {
             try {
               const renderer = new THREE.WebGLRenderer({ canvas: webglCanvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-              renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.5));
+              renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
               renderer.setSize(hero3dStage.clientWidth || 720, hero3dStage.clientHeight || 720, false);
 
               const scene = new THREE.Scene();
@@ -3406,14 +3413,16 @@
          4. REAL MACBOOK APPS (100% REAL IFRAMES, ZERO COPIES!)
          ===================================================== */
       const realMacApps = {
-        bcnmap:     { menu: 'BcnMap',     bar: 'https://bcnmap.vercel.app — Live Production App',       src: 'https://bcnmap.vercel.app',       ext: 'https://bcnmap.vercel.app' },
-        signcraft:  { menu: 'SignCraft',  bar: 'https://signcraft-mu.vercel.app — Live Production App', src: 'https://signcraft-mu.vercel.app', ext: 'https://signcraft-mu.vercel.app' },
-        aisearch:   { menu: 'Buscador IA',bar: 'RUMBO · Buscador IA (Laravel + buscador-ia.js)', src: './apps/buscador-ia/index.html',  ext: './apps/buscador-ia/index.html' },
-        agentworld: { menu: 'AgentWorld', bar: 'AgentWorld.app — macOS SwiftUI Control Room (1:1)',     src: './apps/agentworld/index.html',   ext: './agentworld/index.html' },
-        casete:     { menu: 'Casete',     bar: 'Casete — The MacBook Notch, Put to Work',               src: './casete/index.html',            ext: './casete/index.html' },
-        miaustico:  { menu: 'Miaustico',  bar: 'https://www.miaustico.com — Zas · Mimo · Javi Tostado', src: './apps/miaustico/index.html',    ext: 'https://www.miaustico.com' },
-        kpg:        { menu: 'KPG Race',   bar: 'https://kpgraceparts.es — Shopify Horizon Storefront',  src: './apps/kpg/index.html',          ext: 'https://kpgraceparts.es' }
+        aisearch:   { menu: 'Buscador IA', bar: 'Rumbo · Buscador con IA',            tag: 'Laravel · Claude · Ollama',          video: './assets/projects/aisearch.mp4',   poster: './assets/projects/aisearch.webp',   ext: './apps/buscador-ia/index.html' },
+        agentworld: { menu: 'AgentWorld',  bar: 'AgentWorld.app · macOS',             tag: 'Swift 6 · SwiftUI · MCP',            video: './assets/projects/agentworld.mp4', poster: './assets/projects/agentworld.webp', ext: './agentworld/index.html' },
+        bcnmap:     { menu: 'BcnMap',      bar: 'bcnmap.vercel.app',                  tag: 'React · MapLibre · Laravel · Groq',  video: './assets/projects/bcn.mp4',        poster: './assets/projects/bcn.webp',        ext: 'https://bcnmap.vercel.app' },
+        signcraft:  { menu: 'SignCraft',   bar: 'signcraft-mu.vercel.app',            tag: 'Nuxt · Neon · Stripe · Gemini',      video: './assets/projects/sign.mp4',       poster: './assets/projects/sign.webp',       ext: 'https://signcraft-mu.vercel.app' },
+        miaustico:  { menu: 'Miaustico',   bar: 'miaustico.com',                      tag: 'Next.js 16 · Supabase · Zustand',    video: './assets/projects/mia.mp4',        poster: './assets/projects/mia.webp',        ext: 'https://www.miaustico.com' },
+        kpg:        { menu: 'KPG Race',    bar: 'kpgraceparts.es',                    tag: 'Shopify Horizon · Liquid',           video: './assets/projects/kpg.mp4',        poster: './assets/projects/kpg.webp',        ext: 'https://kpgraceparts.es' },
+        casete:     { menu: 'Casete',      bar: 'Casete · el notch del MacBook',      tag: 'SwiftUI · AppKit · EventKit',        video: './assets/projects/casete.mp4',     poster: './assets/projects/casete.webp',     ext: './casete/index.html' }
       };
+      const showcaseOrder = ['aisearch', 'agentworld', 'bcnmap', 'signcraft', 'miaustico', 'kpg', 'casete'];
+      let autoShowcase = false, showcaseStarted = false, stageVisible = true;
 
       const macActiveWindow = document.getElementById('macActiveWindow');
       const macWinBody = document.getElementById('macWinBody');
@@ -3436,6 +3445,7 @@
       }
 
       function closeMacWindowToIcon() {
+        autoShowcase = false;
         if (!activeMacKey || macActiveWindow.classList.contains('closed')) return;
         const owner = activeMacTrigger || getIconEl(activeMacKey);
         flyGhostToRect(macActiveWindow, owner, mbScreen);
@@ -3470,7 +3480,16 @@
         menubarAppName.textContent = app.menu;
         macWinUrlText.textContent = app.bar;
         macWinExtLink.href = app.ext;
-        macWinBody.innerHTML = `<iframe class="mac-real-iframe" src="${app.src}" title="${app.menu}"></iframe>`;
+        macWinBody.innerHTML = `<video class="mac-real-media" src="${app.video}" poster="${app.poster}" muted playsinline preload="auto"${autoShowcase ? '' : ' loop'} aria-label="${app.menu}"></video>
+          <div class="mac-caption"><strong>${app.menu}</strong><span>${app.tag}</span></div>
+          <div class="mac-progress"><i></i></div>`;
+        const mediaEl = macWinBody.querySelector('video');
+        const barEl = macWinBody.querySelector('.mac-progress i');
+        mediaEl.addEventListener('timeupdate', () => { if (mediaEl.duration) barEl.style.width = (mediaEl.currentTime / mediaEl.duration * 100) + '%'; });
+        mediaEl.addEventListener('ended', () => { if (autoShowcase) nextShowcase(); });
+        if (stageVisible) mediaEl.play().catch(() => {});
+        macActiveWindow.classList.add('maximized');
+        const coach = document.getElementById('notchCoachmark'); if (coach) coach.style.display = 'none';
         macActiveWindow.classList.remove('closed');
         macosDesktopArea?.classList.add('has-window');
         syncMacIcons(key);
@@ -3479,8 +3498,30 @@
         unfoldFromRect(macActiveWindow, trigger, wasOpen ? 0.05 : 0);
       }
 
-      document.querySelectorAll('.desktop-app-tile[data-mac-launch]').forEach(el => el.addEventListener('click', () => openMacApp(el.dataset.macLaunch, el)));
-      document.querySelectorAll('.dock-app-btn[data-dock-launch]').forEach(el => el.addEventListener('click', () => openMacApp(el.dataset.dockLaunch, el)));
+      const userOpen = (key, el) => { autoShowcase = false; showcaseStarted = true; macWinBody.querySelector('video')?.setAttribute('loop', ''); openMacApp(key, el); };
+      document.querySelectorAll('.desktop-app-tile[data-mac-launch]').forEach(el => el.addEventListener('click', () => userOpen(el.dataset.macLaunch, el)));
+      document.querySelectorAll('.dock-app-btn[data-dock-launch]').forEach(el => el.addEventListener('click', () => userOpen(el.dataset.dockLaunch, el)));
+
+      /* Pase automático por los proyectos al abrir el MacBook */
+      let showcaseIdx = 0;
+      function nextShowcase() {
+        showcaseIdx = (showcaseIdx + 1) % showcaseOrder.length;
+        const k = showcaseOrder[showcaseIdx];
+        activeMacKey = null; macActiveWindow.classList.add('closed');
+        openMacApp(k, getIconEl(k));
+      }
+      window.__macShowcase = () => {
+        if (showcaseStarted) return;
+        showcaseStarted = true; autoShowcase = true; showcaseIdx = 0;
+        openMacApp(showcaseOrder[0], getIconEl(showcaseOrder[0]));
+      };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((en) => {
+          stageVisible = en[0].isIntersecting;
+          const v = macWinBody.querySelector('video');
+          if (v) { stageVisible ? v.play().catch(() => {}) : v.pause(); }
+        }, { threshold: 0.15 }).observe(document.getElementById('stage'));
+      }
       document.getElementById('macCloseBtn')?.addEventListener('click', closeMacWindowToIcon);
       document.getElementById('macMinBtn')?.addEventListener('click', closeMacWindowToIcon);
       document.getElementById('macFoldBackBtn')?.addEventListener('click', closeMacWindowToIcon);
@@ -3497,7 +3538,7 @@
         btn.addEventListener('click', () => {
           const k = btn.dataset.jumpMacbook;
           scrollToZoomedMacbook();
-          setTimeout(() => openMacApp(k, getIconEl(k)), 560);
+          setTimeout(() => userOpen(k, getIconEl(k)), 560);
         });
       });
 
@@ -3836,7 +3877,7 @@
 
       if (window.THREE && mbCanvas && mb3dViewport && mbScreenHomography) {
         const mbRenderer = new THREE.WebGLRenderer({ canvas: mbCanvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-        mbRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        mbRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         mbRenderer.toneMapping = THREE.ACESFilmicToneMapping;
         mbRenderer.toneMappingExposure = 1.18;
 
@@ -4383,6 +4424,7 @@
             }
           }
           stageSticky?.classList.toggle('zoomed-max', degOpen >= 56 || inspectMode);
+          if (zoomT > 0.45 && degOpen >= 56) window.__macShowcase?.();
 
           const stillSettling = Math.abs(scrollProg - smoothProg) > 0.0006 || draggingOrbit;
           mbRAF = stillSettling ? requestAnimationFrame(renderMbFrame) : 0;
