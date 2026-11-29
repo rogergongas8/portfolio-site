@@ -16,8 +16,8 @@
     agentworld: { url: './apps/agentworld/index.html', host: 'agentworld.app', frame: true },
     bcnmap:     { url: 'https://bcnmap.vercel.app', host: 'bcnmap.vercel.app', frame: true },
     signcraft:  { url: 'https://signcraft-mu.vercel.app', host: 'signcraft-mu.vercel.app', frame: true },
-    miaustico:  { url: 'https://www.miaustico.com', host: 'miaustico.com', frame: false },
-    kpg:        { url: 'https://kpgraceparts.es', host: 'kpgraceparts.es', frame: false },
+    miaustico:  { url: 'https://www.miaustico.com', host: 'miaustico.com', frame: false, scroll: './assets/projects/mia_full.webp' },
+    kpg:        { url: 'https://kpgraceparts.es', host: 'kpgraceparts.es', frame: false, scroll: './assets/projects/kpg_full.webp' },
     casete:     { url: './casete/index.html', host: 'casete.app', frame: true }
   };
 
@@ -80,7 +80,10 @@
           renderTabs();
           view.textContent = '';
           if (mode === 'live' && live) {
-            if (live.frame) {
+            if (live.scroll) {
+              view.append(h('div', { class: 'br-scroll' }, h('img', { src: live.scroll, alt: p.menu })),
+                h('a', { class: 'br-float', href: live.url, target: '_blank', rel: 'noopener noreferrer', text: 'Abrir ↗' }));
+            } else if (live.frame) {
               view.append(h('iframe', { src: live.url, title: p.menu, referrerpolicy: 'no-referrer', loading: 'eager' }),
                 h('a', { class: 'br-float', href: live.url, target: '_blank', rel: 'noopener noreferrer', text: 'Abrir ↗' }));
             } else {

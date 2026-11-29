@@ -724,6 +724,11 @@
       text-underline-offset: 6px;
     }
 
+    .stack-rows { display: grid; gap: 14px; margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--border, rgba(255,255,255,.1)); }
+    .stack-row { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: center; }
+    .stack-label { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #a09a8e); }
+    .stack-row .tag-row { margin: 0; }
+    @media (max-width: 720px) { .stack-row { grid-template-columns: 1fr; gap: 8px; } }
     .editorial-sub-deck {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1957,57 +1962,21 @@
               En mi día a día como <strong>Software Engineer en Quadis</strong> mantengo y evoluciono <strong>quadis.es, quadisdream.es y mercedesocasion.com</strong>, diseñando componentes de conversión, sistemas de filtrado sobre catálogos masivos e integraciones con <strong>modelos de lenguaje (LLMs)</strong> para búsqueda semántica y captación de leads.
             </p>
             <p class="editorial-prose"
-               data-es-html="Fuera de Quadis exploro otros ecosistemas de principio a fin: utilidades nativas para macOS con <strong>Swift 6, SwiftUI y AppKit</strong>, coordinación multi-agente con <strong>Claude y MCP</strong>, cartografía 3D en vivo, plataformas SaaS con pagos reales y e-commerce para clientes."
-               data-en-html="Outside Quadis I explore distinct ecosystems end-to-end: native macOS apps in <strong>Swift 6, SwiftUI, and AppKit</strong>, multi-agent orchestration with <strong>Claude and MCP</strong>, live 3D transit cartography, Stripe-backed SaaS products, and e-commerce for clients.">
-              Fuera de Quadis exploro otros ecosistemas de principio a fin: utilidades nativas para macOS con <strong>Swift 6, SwiftUI y AppKit</strong>, coordinación multi-agente con <strong>Claude y MCP</strong>, cartografía 3D en vivo, plataformas SaaS con pagos reales y e-commerce para clientes.
+               data-es-html="Fuera de Quadis programo por gusto y me pongo al día con IA y agentes. Mis proyectos propios cubren todo el camino: estudio <strong>Figma y UX/UI</strong> y lo aplico al diseño de cada interfaz; las construyo en <strong>React, Next.js y TypeScript</strong>, <strong>Vue y Nuxt</strong> o <strong>Laravel</strong>, y llevo algunas a macOS nativo con <strong>Swift y SwiftUI</strong>."
+               data-en-html="Outside Quadis I code for the love of it and keep up with AI and agents. My own projects cover the whole path: I study <strong>Figma and UX/UI</strong> and apply it to every interface I design; I build them in <strong>React, Next.js and TypeScript</strong>, <strong>Vue and Nuxt</strong> or <strong>Laravel</strong>, and take some native on macOS with <strong>Swift and SwiftUI</strong>.">
+              Fuera de Quadis programo por gusto y me pongo al día con IA y agentes. Mis proyectos propios cubren todo el camino: estudio <strong>Figma y UX/UI</strong> y lo aplico al diseño de cada interfaz; las construyo en <strong>React, Next.js y TypeScript</strong>, <strong>Vue y Nuxt</strong> o <strong>Laravel</strong>, y llevo algunas a macOS nativo con <strong>Swift y SwiftUI</strong>.
             </p>
           </div>
 
-          <div class="telemetry-strip reveal-up">
-            <div class="telemetry-cell spotlight-card">
-              <div class="telemetry-val tabular">0,49<span>s</span></div>
-              <div class="telemetry-lbl" data-es="Latencia de búsqueda IA sobre 50.000 vehículos en Laravel/PHP" data-en="AI search latency across 50,000 cars in Laravel/PHP">Latencia de búsqueda IA sobre 50.000 vehículos en Laravel/PHP</div>
-            </div>
-            <div class="telemetry-cell spotlight-card">
-              <div class="telemetry-val tabular">4<span>×</span></div>
-              <div class="telemetry-lbl" data-es="Certificaciones oficiales de Anthropic (Bedrock, MCP, Claude Code, Cowork)" data-en="Official Anthropic certifications (Bedrock, MCP, Claude Code, Cowork)">Certificaciones oficiales de Anthropic (Bedrock, MCP, Claude Code, Cowork)</div>
-            </div>
-            <div class="telemetry-cell spotlight-card">
-              <div class="telemetry-val tabular">9<span> agentes</span></div>
-              <div class="telemetry-lbl" data-es="Coordinados en paralelo sobre git worktrees aislados en AgentWorld" data-en="Orchestrated in parallel across isolated git worktrees in AgentWorld">Coordinados en paralelo sobre git worktrees aislados en AgentWorld</div>
-            </div>
-            <div class="telemetry-cell spotlight-card">
-              <div class="telemetry-val tabular">6<span> años</span></div>
-              <div class="telemetry-lbl" data-es="Mecánico de competición en el Mundial FIM MotoGP JuniorGP" data-en="Competition mechanic in the FIM MotoGP JuniorGP World Championship">Mecánico de competición en el Mundial FIM MotoGP JuniorGP</div>
-            </div>
+          <div class="stack-rows reveal-up">
+            <div class="stack-row"><span class="stack-label" data-es="Diseño" data-en="Design">Diseño</span><div class="tag-row"><span class="tech-pill">Figma</span><span class="tech-pill">UX/UI</span></div></div>
+            <div class="stack-row"><span class="stack-label" data-es="Frontend" data-en="Frontend">Frontend</span><div class="tag-row"><span class="tech-pill">React</span><span class="tech-pill">Next.js</span><span class="tech-pill">TypeScript</span><span class="tech-pill">Vue</span><span class="tech-pill">Nuxt</span></div></div>
+            <div class="stack-row"><span class="stack-label" data-es="Backend y datos" data-en="Backend & data">Backend y datos</span><div class="tag-row"><span class="tech-pill">Laravel</span><span class="tech-pill">PHP</span><span class="tech-pill">Python</span><span class="tech-pill">Postgres</span><span class="tech-pill">Supabase</span></div></div>
+            <div class="stack-row"><span class="stack-label" data-es="macOS nativo" data-en="Native macOS">macOS nativo</span><div class="tag-row"><span class="tech-pill">Swift 6</span><span class="tech-pill">SwiftUI</span><span class="tech-pill">AppKit</span></div></div>
+            <div class="stack-row"><span class="stack-label" data-es="IA" data-en="AI">IA</span><div class="tag-row"><span class="tech-pill">Claude</span><span class="tech-pill">MCP</span><span class="tech-pill">Ollama</span><span class="tech-pill">Groq</span></div></div>
           </div>
         </div>
 
-        <div class="editorial-three-streams reveal-up">
-          <div class="stream-col">
-            <h3><span class="status-dot"></span>Quadis · Full-Stack &amp; Datos</h3>
-            <p data-es="PHP, Laravel, JavaScript y Vue.js en las tres plataformas principales del grupo; pipelines con Kestra, Python, SQL, Oracle y Snowflake; monitorización con Streamlit y Docker en Azure."
-               data-en="PHP, Laravel, JavaScript, and Vue.js across the group's three core platforms; Kestra, Python, SQL, Oracle, and Snowflake pipelines; Streamlit + Docker monitoring on Azure.">
-              PHP, Laravel, JavaScript y Vue.js en las tres plataformas principales del grupo; pipelines con Kestra, Python, SQL, Oracle y Snowflake; monitorización con Streamlit y Docker en Azure.
-            </p>
-          </div>
-
-          <div class="stream-col">
-            <h3><span class="status-dot" style="background:var(--accent);"></span>IA Aplicada · 4× Anthropic</h3>
-            <p data-es="Certificado oficial en Claude con Amazon Bedrock, Model Context Protocol (MCP) avanzado, Claude Code 101 y Cowork. Integraciones reales con Ollama, Groq, Gemini y OpenRouter."
-               data-en="Officially certified in Claude with Amazon Bedrock, Advanced Model Context Protocol (MCP), Claude Code 101, and Cowork. Shipped with Ollama, Groq, Gemini, and OpenRouter.">
-              Certificado oficial en Claude con Amazon Bedrock, Model Context Protocol (MCP) avanzado, Claude Code 101 y Cowork. Integraciones reales con Ollama, Groq, Gemini y OpenRouter.
-            </p>
-          </div>
-
-          <div class="stream-col">
-            <h3><span class="status-dot" style="background:var(--warm-lamp);"></span>Fuera de Quadis · Labs &amp; Clientes</h3>
-            <p data-es="Swift 6, SwiftUI y AppKit en macOS (AgentWorld, Casete); React, Next.js 16, Nuxt, Neon, Supabase y Stripe en web; Shopify Liquid para clientes."
-               data-en="Swift 6, SwiftUI, and AppKit on macOS (AgentWorld, Casete); React, Next.js 16, Nuxt, Neon, Supabase, and Stripe on the web; Shopify Liquid for clients.">
-              Swift 6, SwiftUI y AppKit en macOS (AgentWorld, Casete); React, Next.js 16, Nuxt, Neon, Supabase y Stripe en web; Shopify Liquid para clientes.
-            </p>
-          </div>
-        </div>
       </div>
     </section>
 
