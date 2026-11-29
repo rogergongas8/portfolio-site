@@ -3461,11 +3461,13 @@
         menubarAppName.textContent = app.menu;
         macWinUrlText.textContent = app.bar;
         macWinExtLink.href = app.ext || '#';
-        macActiveWindow.dataset.kind = native ? 'native' : 'media';
+        macActiveWindow.dataset.kind = (native || !autoShowcase) ? 'native' : 'media';
         macWinBody.textContent = '';
-        if (native) {
-          native.build(macWinBody, macCtx);
-          macActiveWindow.classList.toggle('maximized', key === 'safari' || key === 'chrome');
+        const asBrowser = !native && !autoShowcase && window.MacNative && showcaseOrder.includes(key);
+        if (native || asBrowser) {
+          macCtx.start = asBrowser ? key : null;
+          (asBrowser ? window.MacNative.safari : native).build(macWinBody, macCtx);
+          macActiveWindow.classList.toggle('maximized', asBrowser || key === 'safari' || key === 'chrome');
         } else {
         macWinBody.innerHTML = `<video class="mac-real-media" src="${app.video}" poster="${app.poster}" muted playsinline preload="auto"${autoShowcase ? '' : ' loop'} aria-label="${app.menu}"></video>
           <div class="mac-caption"><strong>${app.menu}</strong><span>${app.tag}</span></div>

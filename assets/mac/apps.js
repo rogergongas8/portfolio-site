@@ -41,7 +41,8 @@
       bar: kind === 'safari' ? 'Safari' : 'Google Chrome',
       build(el, ctx) {
         const keys = ctx.order;
-        let cur = keys[0], mode = 'video';
+        let cur = (ctx.start && keys.includes(ctx.start)) ? ctx.start : keys[0];
+        let mode = (ctx.start && LIVE[cur] && (LIVE[cur].frame || LIVE[cur].scroll)) ? 'live' : 'video';
         const hist = [], fwd = [];
         const root = h('div', { class: `br br-${kind}` });
         const tabs = h('div', { class: 'br-tabs', role: 'tablist' });
