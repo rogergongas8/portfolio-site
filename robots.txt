@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://roger-portfolio-three.vercel.app/sitemap.xml
