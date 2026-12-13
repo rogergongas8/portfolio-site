@@ -25,8 +25,11 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D0C0A'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23D9B36C' stroke-opacity='0.65' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F5F0E6' font-family='system-ui,-apple-system,sans-serif' font-weight='800' font-size='24' letter-spacing='-1'%3ERG%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 
   <link rel="stylesheet" href="./assets/css/site.css?v=9c481577" />
   <link rel="stylesheet" href="./assets/mac/apps.css" />
@@ -518,7 +521,7 @@
 
           <article class="river-stop reveal-up">
             <div class="river-visual" data-jump-macbook="aisearch">
-              <video src="./assets/videos/buscador-ia.mp4" poster="./assets/shots/buscador-ia.webp" autoplay muted loop playsinline preload="none" aria-label="Buscador de vehículos con IA: escribir una frase y obtener filtros reales (demo)" data-es-aria-label="Buscador de vehículos con IA: escribir una frase y obtener filtros reales (demo)" data-en-aria-label="AI vehicle search: type a sentence and get real catalogue filters (demo)" style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+              <video data-src="./assets/videos/buscador-ia.mp4" data-lazy-autoplay poster="./assets/shots/buscador-ia.webp" muted loop playsinline preload="none" aria-label="Buscador de vehículos con IA: escribir una frase y obtener filtros reales (demo)" data-es-aria-label="Buscador de vehículos con IA: escribir una frase y obtener filtros reales (demo)" data-en-aria-label="AI vehicle search: type a sentence and get real catalogue filters (demo)" style="width:100%;height:100%;object-fit:cover;display:block;"></video>
               <button type="button" class="media-toggle" data-media-toggle aria-pressed="false" aria-label="Pausar vídeo" data-label-pause-es="Pausar vídeo" data-label-pause-en="Pause video" data-label-play-es="Reproducir vídeo" data-label-play-en="Play video">
                 <svg class="ico-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
                 <svg class="ico-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -852,10 +855,11 @@
 
   <!-- Three.js r160 + GSAP 3.12.5 + ScrollTrigger -->
   <script src="./assets/mac/apps.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 
-  <script src="./assets/js/site.js?v=b32b2f15"></script>
+  <script src="./assets/js/site.js?v=b32b2f15" defer></script>
+  <script src="./assets/js/lazy-media.js" defer></script>
 </body>
 </html>
