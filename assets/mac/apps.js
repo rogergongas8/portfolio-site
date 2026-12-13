@@ -183,7 +183,7 @@
       const names = ctx.order;
       const find = q => names.find(k => k === q || (ctx.projects[k].menu.toLowerCase().replace(/\s+/g, '') === q.replace(/\s+/g, '')));
       const cmds = {
-        help: () => ['Comandos: help, whoami, about, stack, projects, open <proyecto>, contact, cv, ls, date, clear', 'Prueba: open bcnmap'].forEach(t => line(t)),
+        help: () => ['Comandos: help, whoami, about, stack, projects, open <proyecto>, contact, cv, neofetch, ls, date, clear, exit', 'Prueba: open bcnmap · hay alguno más escondido'].forEach(t => line(t)),
         whoami: () => line('roger — ingeniero de software, Barcelona'),
         about: () => ['Roger Gonzalbo. Laravel, Vue y LLMs en Quadis.', 'Fuera de horas: agentes de IA y utilidades nativas para macOS.', 'Seis temporadas de mecánico en el Mundial JuniorGP.'].forEach(t => line(t)),
         stack: () => ['Swift 6 · SwiftUI · Laravel · PHP · Vue · Nuxt · React · Next.js', 'TypeScript · Python · Postgres · Docker · Vercel', 'Claude · MCP · Ollama · Groq · OpenRouter'].forEach(t => line(t)),
@@ -194,7 +194,25 @@
         contact: () => { line('Correo:'); link(EMAIL, 'mailto:' + EMAIL); line('LinkedIn:'); link(LINKEDIN, LINKEDIN); },
         cv: () => CVS.forEach(([f, n]) => link('↓ ' + n, './assets/cv/' + f)),
         open: a => { const k = find((a || '').toLowerCase()); if (k) { line('Abriendo ' + ctx.projects[k].menu + '…'); setTimeout(() => ctx.open(k), 350); } else line('open: no encuentro «' + (a || '') + '». Prueba: ' + names.join(', ')); },
-        sudo: () => line('Buen intento. Aquí no hay permisos de administrador.')
+        sudo: a => {
+          if (/^hire\s+roger/i.test(a || '')) { ['[sudo] contraseña para recruiter: ••••••••', '✓ Permisos concedidos.', 'Preparando correo para Roger…'].forEach((t, i) => setTimeout(() => line(t, i === 1 ? 'tm-ok' : ''), i * 420)); setTimeout(() => ctx.open('mail'), 1400); }
+          else line('Buen intento. Aquí no hay permisos de administrador. (¿Has probado sudo hire roger?)');
+        },
+        neofetch: () => [
+          ['  ██████   ██████    ', 'roger@macbook'],
+          ['  ██   ██ ██         ', '-------------'],
+          ['  ██████  ██   ███   ', 'OS: macOS Sequoia (edición portfolio)'],
+          ['  ██   ██ ██    ██   ', 'Host: Barcelona'],
+          ['  ██   ██  ██████    ', 'Uptime: 6 temporadas en JuniorGP + Quadis'],
+          ['                     ', 'Shell: zsh + mucho café'],
+          ['                     ', 'Stack: Laravel · PHP · Vue · Swift · TypeScript'],
+          ['                     ', 'IA: Claude · MCP · Ollama · Groq'],
+          ['                     ', 'Contacto: ' + EMAIL]
+        ].forEach(([a, b]) => line(a + b, 'tm-neo')),
+        brew: a => line(/install\s+roger/i.test(a || '') ? '🍺  roger ya está instalado y actualizado. Ejecuta: sudo hire roger' : 'Uso: brew install roger'),
+        exit: () => { line('Cerrando sesión…'); setTimeout(() => window.MacWM?.close('terminal'), 400); },
+        rm: a => line(/-rf\s+\/?$/.test((a || '').trim()) ? 'Ni se te ocurra. 😅' : 'rm: aquí no se borra nada'),
+        coffee: () => line('☕  Rellenando… listo. Productividad +20 %.')
       };
       line('Último acceso: hoy · escribe help para ver los comandos', 'tm-dim');
       input.addEventListener('keydown', e => {
