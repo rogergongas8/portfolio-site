@@ -863,133 +863,202 @@
          4. REAL MACBOOK APPS (100% REAL IFRAMES, ZERO COPIES!)
          ===================================================== */
       const realMacApps = {
-        aisearch:   { menu: 'Buscador IA', bar: 'Rumbo · Buscador con IA',            tag: 'Laravel · Claude · Ollama',          video: './assets/projects/aisearch.mp4',   poster: './assets/projects/aisearch.webp',   ext: './apps/buscador-ia/index.html' },
-        agentworld: { menu: 'AgentWorld',  bar: 'AgentWorld.app · macOS',             tag: 'Swift 6 · SwiftUI · MCP',            video: './assets/projects/agentworld.mp4', poster: './assets/projects/agentworld.webp', ext: './agentworld/index.html' },
-        bcnmap:     { menu: 'BcnMap',      bar: 'bcnmap.vercel.app',                  tag: 'React · MapLibre · Laravel · Groq',  video: './assets/projects/bcn.mp4',        poster: './assets/projects/bcn.webp',        ext: 'https://bcnmap.vercel.app' },
-        signcraft:  { menu: 'SignCraft',   bar: 'signcraft-mu.vercel.app',            tag: 'Nuxt · Neon · Stripe · Gemini',      video: './assets/projects/sign.mp4',       poster: './assets/projects/sign.webp',       ext: 'https://signcraft-mu.vercel.app' },
-        miaustico:  { menu: 'Miaustico',   bar: 'miaustico.com',                      tag: 'Next.js 16 · Supabase · Zustand',    video: './assets/projects/mia.mp4',        poster: './assets/projects/mia.webp',        ext: 'https://www.miaustico.com' },
-        kpg:        { menu: 'KPG Race',    bar: 'kpgraceparts.es',                    tag: 'Shopify Horizon · Liquid',           video: './assets/projects/kpg.mp4',        poster: './assets/projects/kpg.webp',        ext: 'https://kpgraceparts.es' },
-        casete:     { menu: 'Casete',      bar: 'Casete · el notch del MacBook',      tag: 'SwiftUI · AppKit · EventKit',        video: './assets/projects/casete.mp4',     poster: './assets/projects/casete.webp',     ext: './casete/index.html' }
+        aisearch:   { menu: 'Buscador IA', tag: 'Laravel · Claude · Ollama',          poster: './assets/projects/aisearch.webp' },
+        agentworld: { menu: 'AgentWorld',  tag: 'Swift 6 · SwiftUI · MCP',            poster: './assets/projects/agentworld.webp' },
+        bcnmap:     { menu: 'BcnMap',      tag: 'React · MapLibre · Laravel · Groq',  poster: './assets/projects/bcn.webp' },
+        signcraft:  { menu: 'SignCraft',   tag: 'Nuxt · Neon · Stripe · Gemini',      poster: './assets/projects/sign.webp' },
+        miaustico:  { menu: 'Miaustico',   tag: 'Next.js 16 · Supabase · Zustand',    poster: './assets/projects/mia.webp' },
+        kpg:        { menu: 'KPG Race',    tag: 'Shopify Horizon · Liquid',           poster: './assets/projects/kpg.webp' },
+        casete:     { menu: 'Casete',      tag: 'SwiftUI · AppKit · EventKit',        poster: './assets/projects/casete.webp' }
       };
       const showcaseOrder = ['aisearch', 'agentworld', 'bcnmap', 'signcraft', 'miaustico', 'kpg', 'casete'];
-      let autoShowcase = false, showcaseStarted = false, stageVisible = true;
+      let showcaseStarted = false;
 
-      const macActiveWindow = document.getElementById('macActiveWindow');
-      const macWinBody = document.getElementById('macWinBody');
-      const macWinUrlText = document.getElementById('macWinUrlText');
-      const macWinExtLink = document.getElementById('macWinExtLink');
+      /* Gestor de ventanas del MacBook: cada app abre su propia ventana, en vivo (iframe o app nativa en JS).
+         Se pueden tener varias abiertas, moverlas por la barra de título, redimensionarlas por la esquina,
+         minimizarlas al Dock y traerlas al frente. */
+      const winTemplate = document.getElementById('macActiveWindow');
       const menubarAppName = document.getElementById('menubarAppName');
       const macosDesktopArea = document.getElementById('macosDesktopArea');
-
-      let activeMacKey = null;
-      let activeMacTrigger = null;
+      const wins = new Map();
+      const MAX_WINDOWS = 4;
+      let zTop = 43, focusedKey = null, cascade = 0;
 
       function getIconEl(key) {
-        return document.querySelector(`.desktop-app-tile[data-mac-launch="${key}"]`)
-          || document.querySelector(`.dock-app-btn[data-dock-launch="${key}"]`);
+        return document.querySelector(`.dock-app-btn[data-dock-launch="${key}"]`)
+          || document.querySelector(`.desktop-app-tile[data-mac-launch="${key}"]`);
+      }
+      const isWebProject = key => realMacApps[key] && !window.MacProjects?.LIVE[key]?.native;
+      const menuName = key => isWebProject(key) ? 'Safari' : (realMacApps[key]?.menu || window.MacNative?.[key]?.menu || key);
+      function syncMacIcons() {
+        const open = new Set(wins.keys());
+        if ([...open].some(k => isWebProject(k))) open.add('safari');
+        document.querySelectorAll('.desktop-app-tile[data-mac-launch]').forEach(t => t.classList.toggle('window-open', open.has(t.dataset.macLaunch)));
+        document.querySelectorAll('.dock-app-btn[data-dock-launch]').forEach(d => d.classList.toggle('active', open.has(d.dataset.dockLaunch)));
+        macosDesktopArea?.classList.toggle('has-window', [...wins.values()].some(w => !w.min));
+      }
+      function focusWin(key) {
+        const w = wins.get(key);
+        if (!w) return;
+        focusedKey = key;
+        if (zTop >= 66) { zTop = 43; [...wins.values()].sort((a, b) => a.el.style.zIndex - b.el.style.zIndex).forEach(o => { o.el.style.zIndex = ++zTop; }); }
+        w.el.style.zIndex = ++zTop; /* siempre por debajo del Dock (z-index 70) */
+        wins.forEach((o, k) => o.el.classList.toggle('wm-focused', k === key));
+        menubarAppName.textContent = menuName(key);
+      }
+      function focusTopmost() {
+        const top = [...wins.entries()].filter(([, w]) => !w.min).sort((a, b) => b[1].el.style.zIndex - a[1].el.style.zIndex)[0];
+        if (top) focusWin(top[0]); else { focusedKey = null; menubarAppName.textContent = 'Finder'; }
+      }
+      function closeWin(key) {
+        const w = wins.get(key);
+        if (!w) return;
+        if (!w.min) flyGhostToRect(w.el, getIconEl(key), mbScreen);
+        w.el.remove();
+        wins.delete(key);
+        syncMacIcons(); focusTopmost();
+      }
+      function minimizeWin(key) {
+        const w = wins.get(key);
+        if (!w || w.min) return;
+        flyGhostToRect(w.el, getIconEl(key), mbScreen);
+        w.min = true; w.el.classList.add('closed');
+        syncMacIcons(); focusTopmost();
+      }
+      function restoreWin(key, trigger) {
+        const w = wins.get(key);
+        w.min = false; w.el.classList.remove('closed');
+        syncMacIcons(); focusWin(key);
+        unfoldFromRect(w.el, trigger || getIconEl(key));
       }
 
-      function syncMacIcons(key) {
-        document.querySelectorAll('.desktop-app-tile[data-mac-launch]').forEach(t => t.classList.toggle('window-open', t.dataset.macLaunch === key));
-        document.querySelectorAll('.dock-app-btn[data-dock-launch]').forEach(d => d.classList.toggle('active', d.dataset.dockLaunch === key));
+      /* Posición inicial en cascada; el tamaño deja ver el escritorio detrás si hay más de una ventana */
+      function placeWin(el) {
+        const dw = macosDesktopArea.clientWidth, dh = macosDesktopArea.clientHeight;
+        const first = wins.size === 0;
+        const w = first ? dw - 24 : Math.round(dw * 0.82), hgt = first ? dh - 84 : Math.round((dh - 84) * 0.88);
+        const off = first ? 0 : (cascade++ % 5) * 26;
+        Object.assign(el.style, { left: `${12 + off + (first ? 0 : 40)}px`, top: `${8 + off}px`, width: `${w}px`, height: `${hgt}px`, right: 'auto', bottom: 'auto' });
+      }
+      const screenScale = el => (el.getBoundingClientRect().width / el.offsetWidth) || 1;
+
+      function makeDraggable(el, key) {
+        const bar = el.querySelector('.mac-titlebar');
+        bar.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 || e.target.closest('button, a') || el.classList.contains('maximized')) return;
+          const s = screenScale(el), sx = e.clientX, sy = e.clientY, l0 = el.offsetLeft, t0 = el.offsetTop;
+          const maxL = macosDesktopArea.clientWidth - 80, maxT = macosDesktopArea.clientHeight - 70;
+          bar.setPointerCapture(e.pointerId);
+          macosDesktopArea.classList.add('wm-dragging');
+          const move = (ev) => {
+            el.style.left = `${Math.min(maxL, Math.max(-el.offsetWidth + 120, l0 + (ev.clientX - sx) / s))}px`;
+            el.style.top = `${Math.min(maxT, Math.max(0, t0 + (ev.clientY - sy) / s))}px`;
+          };
+          const up = () => { bar.removeEventListener('pointermove', move); macosDesktopArea.classList.remove('wm-dragging'); };
+          bar.addEventListener('pointermove', move);
+          bar.addEventListener('pointerup', up, { once: true });
+          bar.addEventListener('pointercancel', up, { once: true });
+        });
+        bar.addEventListener('dblclick', (e) => { if (!e.target.closest('button, a')) toggleMax(key); });
+        const grip = document.createElement('div');
+        grip.className = 'wm-resize'; grip.setAttribute('aria-hidden', 'true');
+        el.append(grip);
+        grip.addEventListener('pointerdown', (e) => {
+          if (el.classList.contains('maximized')) return;
+          e.preventDefault();
+          const s = screenScale(el), sx = e.clientX, sy = e.clientY, w0 = el.offsetWidth, h0 = el.offsetHeight;
+          grip.setPointerCapture(e.pointerId);
+          macosDesktopArea.classList.add('wm-dragging');
+          const move = (ev) => {
+            el.style.width = `${Math.max(360, w0 + (ev.clientX - sx) / s)}px`;
+            el.style.height = `${Math.max(240, h0 + (ev.clientY - sy) / s)}px`;
+          };
+          const up = () => { grip.removeEventListener('pointermove', move); macosDesktopArea.classList.remove('wm-dragging'); };
+          grip.addEventListener('pointermove', move);
+          grip.addEventListener('pointerup', up, { once: true });
+          grip.addEventListener('pointercancel', up, { once: true });
+        });
+      }
+      function toggleMax(key) {
+        const w = wins.get(key);
+        if (!w) return;
+        const el = w.el;
+        if (el.classList.toggle('maximized')) { w.rect = el.getAttribute('style'); Object.assign(el.style, { left: '', top: '', width: '', height: '', right: '', bottom: '' }); }
+        else if (w.rect) { const z = el.style.zIndex; el.setAttribute('style', w.rect); el.style.zIndex = z; }
       }
 
-      function closeMacWindowToIcon() {
-        autoShowcase = false;
-        if (!activeMacKey || macActiveWindow.classList.contains('closed')) return;
-        const owner = activeMacTrigger || getIconEl(activeMacKey);
-        flyGhostToRect(macActiveWindow, owner, mbScreen);
-        macActiveWindow.classList.add('closed');
-        macActiveWindow.classList.remove('maximized');
-        macosDesktopArea?.classList.remove('has-window');
-        macWinBody.innerHTML = '';
-        activeMacKey = null;
-        activeMacTrigger = null;
-        menubarAppName.textContent = 'Finder';
-        syncMacIcons(null);
+      function buildWin(key, body, setTitle) {
+        const native = window.MacNative || {};
+        const ctx = { open: (k) => openMacApp(k), projects: realMacApps, order: showcaseOrder, onTitle: setTitle };
+        if (native[key]) { native[key].build(body, ctx); setTitle(native[key].bar); return; }
+        if (!isWebProject(key)) { window.MacProjects.app(key).build(body, ctx); setTitle(`${realMacApps[key].menu} · réplica web`); return; }
+        native.safari.build(body, { ...ctx, start: key });
       }
 
       function openMacApp(key, clickedEl) {
-        const native = window.MacNative && window.MacNative[key];
-        const app = realMacApps[key] || native;
-        if (!app) return;
+        if (!realMacApps[key] && !window.MacNative?.[key]) return;
         const trigger = clickedEl || getIconEl(key);
-
-        if (activeMacKey === key && !macActiveWindow.classList.contains('closed')) {
-          closeMacWindowToIcon();
+        const coach = document.getElementById('notchCoachmark'); if (coach) coach.style.display = 'none';
+        if (key === 'casete') openCasete();
+        const existing = wins.get(key);
+        if (existing) {
+          if (existing.min) restoreWin(key, trigger);
+          else if (focusedKey === key) minimizeWin(key);
+          else focusWin(key);
           return;
         }
-
-        const wasOpen = activeMacKey && !macActiveWindow.classList.contains('closed');
-        if (wasOpen) {
-          const prevOwner = activeMacTrigger || getIconEl(activeMacKey);
-          flyGhostToRect(macActiveWindow, prevOwner, mbScreen);
+        if (wins.size >= MAX_WINDOWS) {
+          const oldest = [...wins.entries()].sort((a, b) => a[1].el.style.zIndex - b[1].el.style.zIndex)[0][0];
+          closeWin(oldest);
         }
-
-        activeMacKey = key;
-        activeMacTrigger = trigger;
-        menubarAppName.textContent = app.menu;
-        macWinUrlText.textContent = app.bar;
-        macWinExtLink.href = app.ext || '#';
-        macActiveWindow.dataset.kind = (native || !autoShowcase) ? 'native' : 'media';
-        macWinBody.textContent = '';
-        const asBrowser = !native && !autoShowcase && window.MacNative && showcaseOrder.includes(key);
-        if (native || asBrowser) {
-          macCtx.start = asBrowser ? key : null;
-          (asBrowser ? window.MacNative.safari : native).build(macWinBody, macCtx);
-          macActiveWindow.classList.toggle('maximized', asBrowser || key === 'safari' || key === 'chrome');
-        } else {
-        macWinBody.innerHTML = `<video class="mac-real-media" src="${app.video}" poster="${app.poster}" muted playsinline preload="auto"${autoShowcase ? '' : ' loop'} aria-label="${app.menu}"></video>
-          <div class="mac-caption"><strong>${app.menu}</strong><span>${app.tag}</span></div>
-          <div class="mac-progress"><i></i></div>`;
-        const mediaEl = macWinBody.querySelector('video');
-        const barEl = macWinBody.querySelector('.mac-progress i');
-        mediaEl.addEventListener('timeupdate', () => { if (mediaEl.duration) barEl.style.width = (mediaEl.currentTime / mediaEl.duration * 100) + '%'; });
-        mediaEl.addEventListener('ended', () => { if (autoShowcase) nextShowcase(); });
-        if (stageVisible) mediaEl.play().catch(() => {});
-        macActiveWindow.classList.add('maximized');
-        }
-        const coach = document.getElementById('notchCoachmark'); if (coach) coach.style.display = 'none';
-        macActiveWindow.classList.remove('closed');
-        macosDesktopArea?.classList.add('has-window');
-        syncMacIcons(key);
-        if (key === 'casete') openCasete();
-
-        unfoldFromRect(macActiveWindow, trigger, wasOpen ? 0.05 : 0);
+        const el = winTemplate.cloneNode(true);
+        el.removeAttribute('id');
+        el.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+        el.classList.remove('closed', 'maximized');
+        el.classList.add('wm-win');
+        el.dataset.kind = 'native';
+        el.dataset.app = key;
+        const body = el.querySelector('.mac-win-body');
+        body.textContent = '';
+        const title = document.createElement('span');
+        title.className = 'wm-title';
+        el.querySelector('.mac-win-pillbar')?.replaceWith(title);
+        el.querySelector('.menubar-pill-btn')?.remove();
+        el.setAttribute('aria-label', realMacApps[key]?.menu || window.MacNative[key].menu);
+        el.querySelector('.tl-red').addEventListener('click', () => closeWin(key));
+        el.querySelector('.tl-yellow').addEventListener('click', () => minimizeWin(key));
+        el.querySelector('.tl-green').addEventListener('click', () => toggleMax(key));
+        el.addEventListener('pointerdown', () => { if (focusedKey !== key) focusWin(key); }, true);
+        placeWin(el);
+        winTemplate.parentNode.insertBefore(el, winTemplate);
+        wins.set(key, { el, min: false });
+        makeDraggable(el, key);
+        buildWin(key, body, (t) => { title.textContent = t; });
+        syncMacIcons(); focusWin(key);
+        unfoldFromRect(el, trigger);
       }
 
-      const macCtx = { open: (k) => userOpen(k, getIconEl(k)), projects: realMacApps, order: showcaseOrder };
-      const userOpen = (key, el) => { autoShowcase = false; showcaseStarted = true; macWinBody.querySelector('video')?.setAttribute('loop', ''); openMacApp(key, el); };
+      /* Al hacer clic dentro de un iframe la página pierde el foco: así sabemos qué ventana traer al frente */
+      window.addEventListener('blur', () => setTimeout(() => {
+        const f = document.activeElement;
+        const w = f && f.tagName === 'IFRAME' && f.closest('.wm-win');
+        if (w && w.dataset.app !== focusedKey) focusWin(w.dataset.app);
+      }, 0));
+
+      const userOpen = (key, el) => { showcaseStarted = true; openMacApp(key, el); };
       document.querySelectorAll('.desktop-app-tile[data-mac-launch]').forEach(el => el.addEventListener('click', () => userOpen(el.dataset.macLaunch, el)));
       document.querySelectorAll('.dock-app-btn[data-dock-launch]').forEach(el => el.addEventListener('click', () => userOpen(el.dataset.dockLaunch, el)));
 
-      /* Pase automático por los proyectos al abrir el MacBook */
-      let showcaseIdx = 0;
-      function nextShowcase() {
-        showcaseIdx = (showcaseIdx + 1) % showcaseOrder.length;
-        const k = showcaseOrder[showcaseIdx];
-        activeMacKey = null; macActiveWindow.classList.add('closed');
-        openMacApp(k, getIconEl(k));
-      }
+      /* La primera vez que se abre el MacBook arranca el Buscador IA en vivo */
       window.__macShowcase = () => {
-        if (showcaseStarted) return;
-        showcaseStarted = true; autoShowcase = true; showcaseIdx = 0;
-        openMacApp(showcaseOrder[0], getIconEl(showcaseOrder[0]));
+        if (showcaseStarted || wins.size) return;
+        showcaseStarted = true;
+        openMacApp('aisearch', getIconEl('aisearch'));
       };
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver((en) => {
-          stageVisible = en[0].isIntersecting;
-          const v = macWinBody.querySelector('video');
-          if (v) { stageVisible ? v.play().catch(() => {}) : v.pause(); }
-        }, { threshold: 0.15 }).observe(document.getElementById('stage'));
-      }
-      document.getElementById('macCloseBtn')?.addEventListener('click', closeMacWindowToIcon);
-      document.getElementById('macMinBtn')?.addEventListener('click', closeMacWindowToIcon);
-      document.getElementById('macFoldBackBtn')?.addEventListener('click', closeMacWindowToIcon);
-      document.getElementById('showDesktopBtn')?.addEventListener('click', closeMacWindowToIcon);
-      document.getElementById('macMaxBtn')?.addEventListener('click', () => macActiveWindow.classList.toggle('maximized'));
+      document.getElementById('showDesktopBtn')?.addEventListener('click', () => [...wins.keys()].forEach(minimizeWin));
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && macActiveWindow && !macActiveWindow.classList.contains('closed')) closeMacWindowToIcon();
+        if (e.key !== 'Escape' || !focusedKey || e.target.closest?.('input, textarea')) return;
+        minimizeWin(focusedKey);
       });
 
       function scrollToZoomedMacbook() {

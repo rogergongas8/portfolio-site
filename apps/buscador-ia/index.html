@@ -100,7 +100,7 @@
 
   <header>
     <span style="font:800 28px/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:.12em;color:#0B1B2E">RUMBO<span style="color:#19C3A0">.</span></span>
-    <span class="badge">Con IA · 0.49s Classifier</span>
+    <span class="badge">Demo en vivo</span>
   </header>
 
   <div class="inner">
@@ -117,139 +117,63 @@
 
     <p class="demo-note">
       <strong>Paquete Composer (`buscador-ia`) en Laravel + PHP + LLM.</strong>
-      Escribe cualquier búsqueda arriba o pulsa un ejemplo para ver los filtros traducidos y el stock coincidente en vivo.
+      En producción la frase la traduce un LLM sobre el stock real. En esta demo lo hace un motor que corre en tu navegador sobre un catálogo de ejemplo de 48 coches: escribe lo que quieras o pulsa un ejemplo.
     </p>
 
     <div class="live-results" id="liveResults">
       <div class="live-res-head">
         <span id="liveResTitle">Vehículos coincidentes en stock Rumbo</span>
-        <span id="liveResTime" style="color:#B45309;">0.49 s · 50.000 vehículos indexados</span>
+        <span id="liveResTime" style="color:#B45309;">Catálogo de ejemplo</span>
       </div>
       <div class="live-res-grid" id="liveResGrid"></div>
     </div>
   </div>
 </main>
 
+<script src="/apps/buscador-ia/engine.js"></script>
 <script>
-  /* Local Interceptor emulating the exact Laravel BuscadorIA endpoint in 490ms + live matching stock cards! */
+  /* El widget es el mismo que en producción y llama a /api/buscador-ia/search.
+     En el portfolio esa llamada la responde el motor del navegador (engine.js): sin servidor ni API key. */
   (function () {
-    const stockCatalog = [
-      { model: 'Mercedes-Benz GLA 250 e AMG Line', body: 'suv', fuel: 'hibrido', auto: true, awd: false, eco: 'CERO', price: 36900, quota: 339, km: '18.400 km · 2024', city: 'Barcelona' },
-      { model: 'Kia Niro 1.6 HEV Drive', body: 'suv', fuel: 'hibrido', auto: true, awd: false, eco: 'ECO', price: 24500, quota: 245, km: '14.200 km · 2024', city: 'Barcelona' },
-      { model: 'Hyundai Tucson 1.6 TGDI HEV 4x4 Tecno', body: 'suv', fuel: 'hibrido', auto: true, awd: true, eco: 'ECO', price: 34800, quota: 325, km: '11.900 km · 2025', city: 'Sant Boi' },
-      { model: 'Volkswagen Golf 1.5 eTSI DSG', body: 'compacto', fuel: 'hibrido', auto: true, awd: false, eco: 'ECO', price: 21400, quota: 218, km: '26.100 km · 2023', city: 'Barcelona' },
-      { model: 'Toyota Yaris 120H Active Tech Automático', body: 'compacto', fuel: 'hibrido', auto: true, awd: false, eco: 'ECO', price: 18900, quota: 189, km: '22.500 km · 2023', city: 'Badalona' },
-      { model: 'Audi Q3 Sportback 45 TFSIe S line', body: 'suv', fuel: 'hibrido', auto: true, awd: false, eco: 'CERO', price: 41200, quota: 389, km: '15.800 km · 2024', city: 'Barcelona' },
-      { model: 'Volvo XC60 T6 Recharge AWD', body: 'suv', fuel: 'hibrido', auto: true, awd: true, eco: 'CERO', price: 46900, quota: 430, km: '19.300 km · 2024', city: 'Barcelona' },
-      { model: 'MG4 Electric Luxury 64 kWh', body: 'compacto', fuel: 'electrico', auto: true, awd: false, eco: 'CERO', price: 20900, quota: 205, km: '9.800 km · 2024', city: 'Mataró' },
-      { model: 'Peugeot 3008 Hybrid 136 e-DCS6 Allure', body: 'suv', fuel: 'hibrido', auto: true, awd: false, eco: 'ECO', price: 31200, quota: 299, km: '8.400 km · 2025', city: 'Sabadell' }
-    ];
-
-    function renderLiveMatches(t, filters) {
-      const box = document.getElementById('liveResults');
-      const grid = document.getElementById('liveResGrid');
-      const title = document.getElementById('liveResTitle');
-      if (!box || !grid) return;
-
-      const scored = stockCatalog.map(c => {
-        let s = 1;
-        if (/suv|todocamino|familia|esquiar|perro/.test(t) && c.body === 'suv') s += 3;
-        if (/compacto|primer coche|urbano|ciudad/.test(t) && c.body === 'compacto') s += 3;
-        if (/el[eé]ctrico/.test(t) && c.fuel === 'electrico') s += 4;
-        if (/h[ií]brido|eco/.test(t) && c.fuel === 'hibrido') s += 3;
-        if (/4x4|esquiar|nieve/.test(t) && c.awd) s += 5;
-        const mCuota = t.match(/(\d{2,4})\s*€?\s*(al mes|\/mes|mensual|cuota)/);
-        if (mCuota && c.quota <= Number(mCuota[1])) s += 3;
-        const mPrecio = t.match(/(\d{1,2})[.,]?(\d{3})\s*€|(\d{2})\s*k/);
-        if (mPrecio) {
-          const maxP = mPrecio[3] ? Number(mPrecio[3]) * 1000 : Number(mPrecio[1] + mPrecio[2]);
-          if (c.price <= maxP) s += 4;
-        }
-        return { ...c, s };
-      }).sort((a, b) => b.s - a.s).slice(0, 3);
-
-      title.textContent = `Top ${scored.length} coincidencias en stock (${filters.length} filtros activos)`;
-      grid.innerHTML = scored.map(c => `
-        <div class="car-card">
-          <div class="car-top">
-            <span>${c.city} · ${c.km}</span>
-            <span class="car-eco">${c.eco}</span>
-          </div>
-          <div class="car-title">${c.model}</div>
-          <div class="car-specs">${c.auto ? 'Automático' : 'Manual'} · ${c.awd ? '4x4 AWD' : '4x2'} · Entrega inmediata</div>
-          <div class="car-foot">
-            <div>
-              <div class="car-price">${c.price.toLocaleString('es-ES')} €</div>
-              <div class="car-quota">desde ${c.quota} €/mes</div>
-            </div>
-            <a class="car-link" href="#" target="_blank" rel="noopener noreferrer">Ver coche ↗</a>
-          </div>
-        </div>
-      `).join('');
-      box.classList.add('show');
-    }
-
     const origFetch = window.fetch;
     window.fetch = function (url, opts) {
-      if (typeof url === 'string' && url.includes('/api/buscador-ia/search')) {
-        return new Promise((resolve) => {
-          let q = '';
-          try { q = JSON.parse(opts.body || '{}').q || ''; } catch (_) {}
-          const t = q.toLowerCase();
-          const filters = [];
-
-          if (/suv|todocamino/.test(t)) filters.push({ label: 'Carrocería', value: 'SUV / Todocamino' });
-          else if (/familiar|ranchera/.test(t)) filters.push({ label: 'Carrocería', value: 'Familiar' });
-          else if (/compacto|primer coche|urbano|ciudad/.test(t)) filters.push({ label: 'Carrocería', value: 'Compacto / Urbano' });
-          else if (/deportivo|cabrio|descapotable/.test(t)) filters.push({ label: 'Carrocería', value: 'Deportivo / Cabrio' });
-
-          if (/el[eé]ctrico/.test(t)) filters.push({ label: 'Combustible', value: 'Eléctrico' });
-          else if (/enchufable|phev/.test(t)) filters.push({ label: 'Combustible', value: 'Híbrido enchufable' });
-          else if (/h[ií]brido/.test(t)) filters.push({ label: 'Combustible', value: 'Híbrido' });
-          else if (/no.*di[eé]sel|sin.*di[eé]sel/.test(t)) filters.push({ label: 'Combustible', value: 'Gasolina o Híbrido (sin Diésel)' });
-          else if (/gasolina/.test(t)) filters.push({ label: 'Combustible', value: 'Gasolina' });
-
-          if (/autom[aá]tico/.test(t)) filters.push({ label: 'Cambio', value: 'Automático' });
-          if (/4x4|esquiar|nieve/.test(t)) filters.push({ label: 'Tracción', value: '4x4 Total' });
-          if (/barcelona|madrid|zbe|eco/.test(t)) filters.push({ label: 'Distintivo', value: 'ECO / CERO' });
-          if (/familia|ni[ñn]os/.test(t)) filters.push({ label: 'Plazas / Equipamiento', value: '5–7 plazas · ISOFIX' });
-          if (/perro|maletero/.test(t)) filters.push({ label: 'Maletero', value: '≥ 450 L' });
-
-          const mCuota = t.match(/(\d{2,4})\s*€?\s*(al mes|\/mes|mensual|cuota)/);
-          const mPrecio = t.match(/(\d{1,2})[.,]?(\d{3})\s*€|(\d{2})\s*k/);
-          if (mCuota) filters.push({ label: 'Cuota máxima', value: mCuota[1] + ' €/mes' });
-          else if (mPrecio) {
-            const p = mPrecio[3] ? Number(mPrecio[3]) * 1000 : Number(mPrecio[1] + mPrecio[2]);
-            filters.push({ label: 'Precio máximo', value: p.toLocaleString('es-ES') + ' €' });
-          }
-
-          if (!filters.length) {
-            filters.push({ label: 'Selección', value: 'Ocasión garantizada' });
-            filters.push({ label: 'Entrega', value: 'Inmediata en Barcelona' });
-          }
-
-          const count = Math.max(14, 420 - filters.length * 63);
-          const summary = `He traducido tu búsqueda en ${filters.length} filtros exactos en 0.49 s sobre el stock de Rumbo.`;
-
-          setTimeout(() => {
-            renderLiveMatches(t, filters);
-            resolve({
-              ok: true,
-              status: 200,
-              json: () => Promise.resolve({
-                summary,
-                filters,
-                relaxed: [],
-                unsupported: [],
-                count,
-                url: '#'
-              })
-            });
-          }, 490);
-        });
+      if (typeof url === 'string' && url.includes('/api/buscador-ia/search') && window.BuscadorEngine) {
+        let q = '';
+        try { q = JSON.parse((opts && opts.body) || '{}').q || ''; } catch (_) {}
+        const data = window.BuscadorEngine.search(q);
+        return new Promise((resolve) => setTimeout(() => {
+          renderMatches(data);
+          resolve({ ok: true, status: 200, json: () => Promise.resolve(data) });
+        }, 380));
       }
       return origFetch.apply(this, arguments);
     };
+
+    function renderMatches(data) {
+      const box = document.getElementById('liveResults');
+      const grid = document.getElementById('liveResGrid');
+      if (!box || !grid || !data) return;
+      const list = data.matches || [];
+      document.getElementById('liveResTitle').textContent = !list.length ? 'Ningún coche del catálogo encaja'
+        : data.count > list.length ? `${data.count} coches encajan · te enseño los ${list.length} más baratos`
+        : (data.count === 1 ? 'Encaja 1 coche' : `Encajan ${data.count} coches`);
+      document.getElementById('liveResTime').textContent = `Catálogo de ejemplo · ${window.BuscadorEngine.catalog.length} coches`;
+      grid.textContent = '';
+      const row = (cls, text) => { const d = document.createElement('div'); d.className = cls; d.textContent = text; return d; };
+      const span = (cls, text) => { const s = document.createElement('span'); if (cls) s.className = cls; s.textContent = text; return s; };
+      list.forEach((c) => {
+        const card = row('car-card', '');
+        const top = row('car-top', '');
+        top.append(span('', `${c.city} · ${c.km.toLocaleString('es-ES')} km · ${c.year}`), span('car-eco', c.label));
+        const price = document.createElement('div');
+        price.append(row('car-price', `${c.price.toLocaleString('es-ES')} €`), row('car-quota', `desde ${c.quota} €/mes`));
+        const foot = row('car-foot', ''); foot.append(price);
+        card.append(top, row('car-title', `${c.make} ${c.model}`),
+          row('car-specs', `${c.gearbox === 'automatico' ? 'Automático' : 'Manual'} · ${c.awd ? '4x4' : '4x2'} · ${c.seats} plazas · ${c.trunk} L`), foot);
+        grid.append(card);
+      });
+      box.classList.add('show');
+    }
 
     window.addEventListener('pointermove', function (event) {
       var x = event.clientX / window.innerWidth - .5;
