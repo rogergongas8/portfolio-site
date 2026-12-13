@@ -933,8 +933,13 @@
       }
 
       /* Posición inicial en cascada; el tamaño deja ver el escritorio detrás si hay más de una ventana */
-      function placeWin(el) {
+      function placeWin(el, size) {
         const dw = macosDesktopArea.clientWidth, dh = macosDesktopArea.clientHeight;
+        if (size) {
+          const w = Math.min(size.w, dw - 24), hgt = Math.min(size.h, dh - 90);
+          Object.assign(el.style, { left: `${Math.round((dw - w) / 2)}px`, top: `${Math.max(8, Math.round((dh - 70 - hgt) / 2.6))}px`, width: `${w}px`, height: `${hgt}px`, right: 'auto', bottom: 'auto' });
+          return;
+        }
         const first = wins.size === 0;
         const w = first ? dw - 24 : Math.round(dw * 0.82), hgt = first ? dh - 84 : Math.round((dh - 84) * 0.88);
         const off = first ? 0 : (cascade++ % 5) * 26;
@@ -983,6 +988,7 @@
         const w = wins.get(key);
         if (!w) return;
         const el = w.el;
+        if (el.classList.contains('wm-fixed')) return;
         if (el.classList.toggle('maximized')) { w.rect = el.getAttribute('style'); Object.assign(el.style, { left: '', top: '', width: '', height: '', right: '', bottom: '' }); }
         else if (w.rect) { const z = el.style.zIndex; el.setAttribute('style', w.rect); el.style.zIndex = z; }
       }
@@ -1029,13 +1035,18 @@
         el.querySelector('.tl-yellow').addEventListener('click', () => minimizeWin(key));
         el.querySelector('.tl-green').addEventListener('click', () => toggleMax(key));
         el.addEventListener('pointerdown', () => { if (focusedKey !== key) focusWin(key); }, true);
-        placeWin(el);
+        const spec = window.MacNative?.[key];
+        placeWin(el, spec?.size);
+        if (spec?.fixed) el.classList.add('wm-fixed');
         winTemplate.parentNode.insertBefore(el, winTemplate);
         wins.set(key, { el, min: false });
         makeDraggable(el, key);
         buildWin(key, body, (t) => { title.textContent = t; });
         syncMacIcons(); focusWin(key);
         unfoldFromRect(el, trigger);
+        const dockIcon = document.querySelector(`.dock-app-btn[data-dock-launch="${key}"]`);
+        if (dockIcon && !prefersReduced) { dockIcon.classList.remove('bouncing'); void dockIcon.offsetWidth; dockIcon.classList.add('bouncing'); setTimeout(() => dockIcon.classList.remove('bouncing'), 1300); }
+        window.dispatchEvent(new CustomEvent('mac:open', { detail: key }));
       }
 
       /* Al hacer clic dentro de un iframe la página pierde el foco: así sabemos qué ventana traer al frente */
@@ -1046,6 +1057,18 @@
       }, 0));
 
       const userOpen = (key, el) => { showcaseStarted = true; openMacApp(key, el); };
+      /* API para el sistema (menú de la manzana, Spotlight, Forzar salida…): assets/mac/system.js */
+      window.MacWM = {
+        open: (key) => userOpen(key, getIconEl(key)),
+        focus: (key) => { const w = wins.get(key); if (!w) return; if (w.min) restoreWin(key); else focusWin(key); },
+        close: closeWin, minimize: minimizeWin, toggleMax,
+        closeAll: () => [...wins.keys()].forEach(closeWin),
+        minimizeAll: () => [...wins.keys()].forEach(minimizeWin),
+        focused: () => focusedKey,
+        list: () => [...wins.entries()].map(([key, w]) => ({ key, min: w.min, name: realMacApps[key]?.menu || window.MacNative?.[key]?.menu || key })),
+        projects: realMacApps, order: showcaseOrder,
+        name: (key) => realMacApps[key]?.menu || window.MacNative?.[key]?.menu || key
+      };
       document.querySelectorAll('.desktop-app-tile[data-mac-launch]').forEach(el => el.addEventListener('click', () => userOpen(el.dataset.macLaunch, el)));
       document.querySelectorAll('.dock-app-btn[data-dock-launch]').forEach(el => el.addEventListener('click', () => userOpen(el.dataset.dockLaunch, el)));
 
