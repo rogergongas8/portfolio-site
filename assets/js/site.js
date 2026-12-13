@@ -664,7 +664,7 @@
       function refreshNavSlider() {
         if (!navSlider || !navLinksBar || window.innerWidth <= 720) return;
         const active = navLinksBar.querySelector('.nav-link.active');
-        if (!active) return;
+        if (!active || !active.offsetWidth) { navSlider.style.width = '0px'; return; }
         const pRect = navLinksBar.getBoundingClientRect();
         const bRect = active.getBoundingClientRect();
         navSlider.style.width = `${bRect.width}px`;
@@ -674,18 +674,31 @@
       document.fonts?.ready.then(refreshNavSlider);
       setTimeout(refreshNavSlider, 120);
 
-      const cvMenuBtn = document.getElementById('cvMenuBtn');
-      const cvPopover = document.getElementById('cvPopover');
-      cvMenuBtn?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const open = cvPopover.classList.toggle('open');
-        cvMenuBtn.setAttribute('aria-expanded', String(open));
-      });
-      document.addEventListener('click', (e) => {
-        if (cvPopover && !cvPopover.contains(e.target) && e.target !== cvMenuBtn) {
-          cvPopover.classList.remove('open');
-          cvMenuBtn?.setAttribute('aria-expanded', 'false');
-        }
+      /* Project video: visible pause/play control (WCAG 2.2.2). A manual pause sets
+         data-user-paused so the lazy-media observer does not resume it. */
+      document.querySelectorAll('[data-media-toggle]').forEach(btn => {
+        const video = btn.parentElement.querySelector('video');
+        if (!video) return;
+        const sync = () => {
+          const paused = video.dataset.userPaused === '1';
+          btn.setAttribute('aria-pressed', String(paused));
+          btn.classList.toggle('is-paused', paused);
+          btn.setAttribute('aria-label', btn.dataset[`label${paused ? 'Play' : 'Pause'}${currentLang === 'en' ? 'En' : 'Es'}`]);
+        };
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (video.dataset.userPaused === '1') {
+            delete video.dataset.userPaused;
+            video.play().catch(() => {});
+          } else {
+            video.dataset.userPaused = '1';
+            video.pause();
+          }
+          sync();
+        });
+        if (prefersReduced) { video.dataset.userPaused = '1'; video.removeAttribute('autoplay'); video.pause(); }
+        btn.__sync = sync;
+        sync();
       });
 
       const copyToast = document.getElementById('copyToast');
@@ -975,6 +988,9 @@
       document.getElementById('macFoldBackBtn')?.addEventListener('click', closeMacWindowToIcon);
       document.getElementById('showDesktopBtn')?.addEventListener('click', closeMacWindowToIcon);
       document.getElementById('macMaxBtn')?.addEventListener('click', () => macActiveWindow.classList.toggle('maximized'));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && macActiveWindow && !macActiveWindow.classList.contains('closed')) closeMacWindowToIcon();
+      });
 
       function scrollToZoomedMacbook() {
         const st = document.getElementById('stage');
@@ -982,8 +998,10 @@
         window.scrollTo({ top: st.offsetTop + (st.offsetHeight - window.innerHeight) * 0.80, behavior: prefersReduced ? 'auto' : 'smooth' });
       }
       document.getElementById('enterMacCta')?.addEventListener('click', (e) => { e.preventDefault(); scrollToZoomedMacbook(); });
+      const macbookHidden = () => window.matchMedia('(max-width: 720px)').matches;
       document.querySelectorAll('[data-jump-macbook]').forEach(btn => {
         btn.addEventListener('click', () => {
+          if (macbookHidden()) return;
           const k = btn.dataset.jumpMacbook;
           scrollToZoomedMacbook();
           setTimeout(() => userOpen(k, getIconEl(k)), 560);
@@ -1048,24 +1066,24 @@
         },
         'ai-arch': {
           es: {
-            kicker: 'ESTACIÓN 03 · 4× CERTIFICADO POR ANTHROPIC (2026)',
+            kicker: 'ESTACIÓN 03 · IA APLICADA (2026)',
             title: 'Inteligencia Artificial Aplicada & MCP',
             period: 'Claude · Amazon Bedrock · MCP · Ollama · Groq · Gemini',
             summary: 'Diseño sistemas con IA centrados en latencia medida, coste predecible y coordinación real entre herramientas.',
             bullets: [
-              '4 certificaciones oficiales de Anthropic (2026): Claude with Amazon Bedrock, Model Context Protocol: Advanced Topics, Claude Code 101 e Introduction to Claude Cowork.',
+              'Cursos de Anthropic (2026): Claude with Amazon Bedrock, Model Context Protocol: Advanced Topics, Claude Code 101 e Introduction to Claude Cowork.',
               'Buscador de vehículos con IA (paquete Composer en PHP/Laravel): benchmark sobre 50.000 coches reduciendo el tiempo de respuesta de 1,2 s (Claude Haiku) a 0,49 s a menos de la mitad de coste.',
               'Memoria compartida vía servidores MCP en AgentWorld, planificación multimodal con Groq en BcnMap y generación de propuestas con Gemini en SignCraft.'
             ],
             tags: ['Claude', 'Amazon Bedrock', 'MCP', 'Claude Code', 'Ollama', 'OpenRouter', 'Groq', 'Gemini']
           },
           en: {
-            kicker: 'STATION 03 · 4× ANTHROPIC CERTIFIED (2026)',
+            kicker: 'STATION 03 · APPLIED AI (2026)',
             title: 'Applied Artificial Intelligence & MCP',
             period: 'Claude · Amazon Bedrock · MCP · Ollama · Groq · Gemini',
             summary: 'Shipping pragmatic LLM systems built around low latency, predictable cost, and agentic tool use.',
             bullets: [
-              '4× Official Anthropic Certifications (2026): Claude with Amazon Bedrock, Model Context Protocol: Advanced Topics, Claude Code 101, and Introduction to Claude Cowork.',
+              'Anthropic courses (2026): Claude with Amazon Bedrock, Model Context Protocol: Advanced Topics, Claude Code 101, and Introduction to Claude Cowork.',
               'AI Car Search (Laravel/PHP Composer plugin): benchmarked on 50,000 cars cutting latency from 1.2 s (Claude Haiku) to 0.49 s at less than half the cost.',
               'Shared MCP memory in AgentWorld, real-time Groq routing in BcnMap, and interactive Gemini proposals in SignCraft.'
             ],
@@ -1129,7 +1147,7 @@
             bullets: [
               'CFGS Desarrollo de Aplicaciones Multiplataforma (DAM) — Monlau Formación Profesional (2024 – 2026).',
               'CFGM Mecánica y Técnico en Mecánica de Competición — Monlau Formación Profesional y Motorsport (2016 – 2019).',
-              'Certificaciones adicionales: Figma UX/UI Design Advanced (Udemy, 2026) · English for IT B2 (OpenEDG, 2025).',
+              'Otros cursos: Figma UX/UI Design Advanced (Udemy, 2026) · English for IT B2 (OpenEDG, 2025).',
               'Idiomas: Español (nativo) · Catalán (nativo) · Inglés (B2 profesional).'
             ],
             tags: ['CFGS DAM', 'Figma UX/UI Advanced', 'Español Nativo', 'Català Natiu', 'English B2 IT']
@@ -1137,12 +1155,12 @@
           en: {
             kicker: 'STATION 06 · EDUCATION, UX/UI & LANGUAGES',
             title: 'Monlau FP, UX/UI Design & Languages',
-            period: 'Barcelona · Formal degrees & certifications',
+            period: 'Barcelona · Formal education & courses',
             summary: 'Multiplatform software engineering degree paired with advanced Figma UX/UI training.',
             bullets: [
               'Higher Technical Degree (CFGS) in Multiplatform App Development — Monlau Formación Profesional (2024 – 2026).',
               'Technical Degree in Mechanics & Competition Mechanics — Monlau Motorsport (2016 – 2019).',
-              'Additional credentials: Figma UX/UI Design Advanced (Udemy, 2026) · English for IT B2 (OpenEDG, 2025).',
+              'Other courses: Figma UX/UI Design Advanced (Udemy, 2026) · English for IT B2 (OpenEDG, 2025).',
               'Languages: Spanish (native) · Catalan (native) · English (B2 working proficiency).'
             ],
             tags: ['CFGS DAM', 'Figma UX/UI Advanced', 'Spanish Native', 'Catalan Native', 'English B2 IT']
@@ -1167,13 +1185,32 @@
         `;
       }
 
-      function syncStationNodes(key) {
+      function syncStationNodes(key, focusKey) {
+        const tabKey = key || focusKey;
         document.querySelectorAll('.station-node').forEach(btn => {
           const on = btn.dataset.cvBox === key;
           btn.classList.toggle('active', on);
           btn.setAttribute('aria-selected', String(on));
+          btn.tabIndex = btn.dataset.cvBox === tabKey ? 0 : -1;
         });
+        if (key && cvStageCard) cvStageCard.setAttribute('aria-labelledby', `tab-${key}`);
       }
+
+      const stationNodes = [...document.querySelectorAll('.station-node')];
+      stationNodes.forEach((btn, i) => {
+        btn.addEventListener('keydown', (e) => {
+          let j = null;
+          if (e.key === 'ArrowDown' || e.key === 'ArrowRight') j = (i + 1) % stationNodes.length;
+          else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') j = (i - 1 + stationNodes.length) % stationNodes.length;
+          else if (e.key === 'Home') j = 0;
+          else if (e.key === 'End') j = stationNodes.length - 1;
+          if (j === null) return;
+          e.preventDefault();
+          const target = stationNodes[j];
+          target.focus();
+          if (activeCvKey !== target.dataset.cvBox) target.click();
+        });
+      });
 
       document.querySelectorAll('.station-node').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1184,7 +1221,7 @@
             flyGhostToRect(cvStageCard, btn, document.body);
             cvStageCard.classList.add('collapsed');
             activeCvKey = null;
-            syncStationNodes(null);
+            syncStationNodes(null, newKey);
             return;
           }
 
@@ -1266,7 +1303,16 @@
       function applyLanguage(lang) {
         currentLang = lang;
         document.documentElement.lang = lang;
-        langBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.setLang === lang));
+        langBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.setLang === lang);
+          btn.setAttribute('aria-pressed', String(btn.dataset.setLang === lang));
+        });
+        ['aria-label', 'title', 'alt', 'href'].forEach(attr => {
+          document.querySelectorAll(`[data-${lang}-${attr}]`).forEach(el => {
+            el.setAttribute(attr, el.getAttribute(`data-${lang}-${attr}`));
+          });
+        });
+        document.querySelectorAll('[data-media-toggle]').forEach(btn => btn.__sync?.());
         document.querySelectorAll('[data-es][data-en]').forEach(el => {
           el.textContent = lang === 'es' ? el.dataset.es : el.dataset.en;
         });
@@ -1939,11 +1985,11 @@
           });
         });
 
-        ['top', 'stage', 'work', 'cv'].forEach(id => {
+        ['top', 'stage', 'work', 'cv', 'contact'].forEach(id => {
           const sec = document.getElementById(id);
           if (!sec) return;
           ScrollTrigger.create({
-            trigger: sec, start: 'top 45%', end: 'bottom 45%',
+            trigger: sec, start: id === 'contact' ? 'top 85%' : 'top 45%', end: 'bottom 45%',
             onToggle: (self) => {
               if (self.isActive) {
                 document.querySelectorAll('[data-nav]').forEach(l => l.classList.toggle('active', l.dataset.nav === id));
