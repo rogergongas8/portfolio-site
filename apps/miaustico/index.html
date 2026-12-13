@@ -170,11 +170,11 @@
       const s = (raw || '').trim();
       if (!s) return;
       const t = s.toLowerCase();
-      let cat = { img: './img/zas.webp', title: 'Indefinido · Zas', color: '#4A5BB5', msg: 'Detecto una acción puntual cerrada en el pasado. ¡Perfecto para Zas!' };
+      let cat = { img: '/apps/miaustico/img/zas.webp', title: 'Indefinido · Zas', color: '#4A5BB5', msg: 'Detecto una acción puntual cerrada en el pasado. ¡Perfecto para Zas!' };
       if (/\b(he|has|ha|hemos|hab[eé]is|han)\s+\w+(ado|ido|to|so|cho)\b|\bhoy\b|\besta (mañana|tarde|semana)\b|\btodav[ií]a\b/.test(t)) {
-        cat = { img: './img/javi.webp', title: 'Pretérito perfecto · Javi Tostado', color: '#C85C6E', msg: 'Usas un pasado conectado con el presente (“he/has/ha + participio” o marcador abierto).' };
+        cat = { img: '/apps/miaustico/img/javi.webp', title: 'Pretérito perfecto · Javi Tostado', color: '#C85C6E', msg: 'Usas un pasado conectado con el presente (“he/has/ha + participio” o marcador abierto).' };
       } else if (/\w+(aba|abas|[aá]bamos|aban|[ií]a|[ií]as|[ií]amos|[ií]an)\b|\bantes\b|\bsiempre\b|\bcuando era\b|\bmientras\b/.test(t)) {
-        cat = { img: './img/mimo.webp', title: 'Imperfecto · Mimo', color: '#E8922A', msg: 'Detecto hábito, descripción o contexto continuo en el pasado. ¡Turno de Mimo!' };
+        cat = { img: '/apps/miaustico/img/mimo.webp', title: 'Imperfecto · Mimo', color: '#E8922A', msg: 'Detecto hábito, descripción o contexto continuo en el pasado. ¡Turno de Mimo!' };
       }
       const out = document.getElementById('analyzeOut');
       out.style.display = 'flex';
