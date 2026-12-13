@@ -11,15 +11,19 @@
     ['Roger_Gonzalbo_CV_es_ATS.pdf', 'CV ATS (ES)'],
     ['Roger_Gonzalbo_CV_en_ATS.pdf', 'CV ATS (EN)']
   ];
+  /* Dónde vive cada proyecto. Todo se carga en vivo en un iframe: no hay grabaciones.
+     demo: true = réplica web interactiva (la app real es nativa o la web no deja incrustarse). */
   const LIVE = {
-    aisearch:   { url: './apps/buscador-ia/index.html', host: 'rumbo.local/buscador', frame: true },
-    agentworld: { url: './apps/agentworld/index.html', host: 'agentworld.app', frame: true },
-    bcnmap:     { url: 'https://bcnmap.vercel.app', host: 'bcnmap.vercel.app', frame: true },
-    signcraft:  { url: 'https://signcraft-mu.vercel.app', host: 'signcraft-mu.vercel.app', frame: true },
-    miaustico:  { url: 'https://www.miaustico.com', host: 'miaustico.com', frame: false, scroll: './assets/projects/mia_full.webp' },
-    kpg:        { url: 'https://kpgraceparts.es', host: 'kpgraceparts.es', frame: false, scroll: './assets/projects/kpg_full.webp' },
-    casete:     { url: './casete/index.html', host: 'casete.app', frame: true }
+    aisearch:   { url: './apps/buscador-ia/index.html', host: 'rumbo.demo/buscador-ia' },
+    agentworld: { url: './apps/agentworld/index.html', host: 'agentworld.app', native: true, demo: true },
+    bcnmap:     { url: 'https://bcnmap.vercel.app', host: 'bcnmap.vercel.app' },
+    signcraft:  { url: 'https://signcraft-mu.vercel.app', host: 'signcraft-mu.vercel.app' },
+    miaustico:  { url: 'https://www.miaustico.com', host: 'miaustico.com' },
+    kpg:        { url: './apps/kpg/index.html', host: 'kpgraceparts.es', demo: true, real: 'https://kpgraceparts.es' },
+    casete:     { url: './casete/index.html', host: 'casete.app' }
   };
+  const IFRAME_ALLOW = 'clipboard-write; fullscreen; geolocation';
+  const frame = (live, title) => h('iframe', { src: live.url, title, allow: IFRAME_ALLOW, referrerpolicy: 'strict-origin-when-cross-origin' });
 
   function h(tag, attrs, ...kids) {
     const e = document.createElement(tag);
@@ -34,91 +38,101 @@
   }
   const icon = (name, alt) => h('img', { src: `./assets/macos/${name}.webp`, alt: alt || '', width: 22, height: 22, draggable: 'false' });
 
-  /* ---------- Safari y Chrome ---------- */
+  /* ---------- Safari y Chrome ----------
+     Favoritos con todos los proyectos, barra de dirección e historial. Cada web se carga una vez
+     y se conserva al cambiar de favorito, así no pierdes lo que estabas haciendo en ella. */
   function browser(kind) {
     return {
       menu: kind === 'safari' ? 'Safari' : 'Chrome',
       bar: kind === 'safari' ? 'Safari' : 'Google Chrome',
       build(el, ctx) {
-        const keys = ctx.order;
-        let cur = (ctx.start && keys.includes(ctx.start)) ? ctx.start : keys[0];
-        let mode = (ctx.start && LIVE[cur] && (LIVE[cur].frame || LIVE[cur].scroll)) ? 'live' : 'video';
-        const hist = [], fwd = [];
+        const keys = ctx.order.filter(k => LIVE[k] && !LIVE[k].native);
+        let cur = keys.includes(ctx.start) ? ctx.start : null;
+        const hist = [], fwd = [], frames = new Map();
         const root = h('div', { class: `br br-${kind}` });
-        const tabs = h('div', { class: 'br-tabs', role: 'tablist' });
-        const input = h('input', { class: 'br-input', spellcheck: 'false', 'aria-label': 'Dirección' });
-        const btnVideo = h('button', { type: 'button', class: 'on', text: 'Grabación' });
-        const btnLive = h('button', { type: 'button', text: 'En vivo' });
+        const favs = h('div', { class: 'br-tabs', role: 'toolbar', 'aria-label': 'Favoritos' });
+        const input = h('input', { class: 'br-input', spellcheck: 'false', 'aria-label': 'Dirección', placeholder: 'Busca o escribe una dirección' });
         const view = h('div', { class: 'br-view' });
         const back = h('button', { type: 'button', class: 'br-nb', 'aria-label': 'Atrás', text: '‹' });
         const next = h('button', { type: 'button', class: 'br-nb', 'aria-label': 'Adelante', text: '›' });
         const reload = h('button', { type: 'button', class: 'br-nb', 'aria-label': 'Recargar', text: '↻' });
+        const ext = h('a', { class: 'br-ext', target: '_blank', rel: 'noopener noreferrer', 'aria-label': 'Abrir en una pestaña nueva', text: '↗' });
         const bar = h('div', { class: 'br-bar' },
           h('div', { class: 'br-nav' }, back, next, reload),
-          h('label', { class: 'br-url' }, h('span', { class: 'br-lock', 'aria-hidden': 'true' }), input),
-          h('div', { class: 'br-mode', role: 'group', 'aria-label': 'Modo' }, btnVideo, btnLive));
-        if (kind === 'chrome') root.append(tabs, bar, view); else root.append(bar, tabs, view);
+          h('label', { class: 'br-url' }, h('span', { class: 'br-lock', 'aria-hidden': 'true' }), input), ext);
+        root.append(bar, favs, view);
         el.append(root);
 
         const label = k => ctx.projects[k]?.menu || k;
-        function renderTabs() {
-          tabs.textContent = '';
-          keys.forEach(k => tabs.append(h('button', {
-            type: 'button', role: 'tab', class: 'br-tab' + (k === cur ? ' on' : ''), 'aria-selected': k === cur ? 'true' : 'false',
-            onclick: () => go(k, 'video')
+        function renderFavs() {
+          favs.textContent = '';
+          keys.forEach(k => favs.append(h('button', {
+            type: 'button', class: 'br-tab' + (k === cur ? ' on' : ''), 'aria-pressed': k === cur ? 'true' : 'false',
+            onclick: () => go(k)
           }, h('span', { class: 'br-fav' }), h('span', { text: label(k) }))));
         }
         function showCard(title, text, href) {
-          view.textContent = '';
+          view.querySelector('.br-card')?.remove();
           view.append(h('div', { class: 'br-card' }, h('h3', { text: title }), h('p', { text }),
             href ? h('a', { href, target: '_blank', rel: 'noopener noreferrer', class: 'br-open', text: 'Abrir en una pestaña nueva ↗' }) : null));
         }
+        function startPage() {
+          const grid = h('div', { class: 'br-start' }, h('h3', { text: 'Favoritos' }),
+            h('div', { class: 'br-start-grid' }, keys.map(k => h('button', { type: 'button', class: 'br-start-item', onclick: () => go(k) },
+              h('img', { src: ctx.projects[k].poster, alt: '', loading: 'lazy' }), h('span', { text: label(k) })))));
+          view.append(grid);
+        }
         function render() {
-          const p = ctx.projects[cur], live = LIVE[cur];
-          input.value = live ? live.host : cur;
-          btnVideo.classList.toggle('on', mode === 'video'); btnLive.classList.toggle('on', mode === 'live');
+          const live = cur && LIVE[cur];
+          input.value = live ? live.host : '';
           back.disabled = !hist.length; next.disabled = !fwd.length;
-          renderTabs();
-          view.textContent = '';
-          if (mode === 'live' && live) {
-            if (live.scroll) {
-              view.append(h('div', { class: 'br-scroll' }, h('img', { src: live.scroll, alt: p.menu })),
-                h('a', { class: 'br-float', href: live.url, target: '_blank', rel: 'noopener noreferrer', text: 'Abrir ↗' }));
-            } else if (live.frame) {
-              view.append(h('iframe', { src: live.url, title: p.menu, referrerpolicy: 'no-referrer', loading: 'eager' }),
-                h('a', { class: 'br-float', href: live.url, target: '_blank', rel: 'noopener noreferrer', text: 'Abrir ↗' }));
-            } else {
-              showCard('Esta web no se puede ver dentro de otra página', `${live.host} bloquea la incrustación por seguridad (X-Frame-Options). Puedes verla en una pestaña nueva o ver la grabación.`, live.url);
-            }
-          } else {
-            view.append(h('video', { src: p.video, poster: p.poster, muted: true, loop: true, autoplay: true, playsinline: true, 'aria-label': p.menu }),
-              h('div', { class: 'mac-caption' }, h('strong', { text: p.menu }), h('span', { text: p.tag })));
-            view.querySelector('video').muted = true;
-            view.querySelector('video').play().catch(() => {});
+          ext.href = live ? (live.real || live.url) : '#';
+          ext.hidden = !live;
+          renderFavs();
+          view.querySelector('.br-card')?.remove();
+          view.querySelector('.br-start')?.remove();
+          frames.forEach((f, k) => { f.hidden = k !== cur; });
+          if (!live) { startPage(); return; }
+          if (!frames.has(cur)) {
+            const f = frame(live, label(cur));
+            frames.set(cur, f); view.append(f);
+            if (frames.size > 3) { const [old] = frames.keys(); frames.get(old).remove(); frames.delete(old); }
           }
+          view.querySelector('.br-demo')?.remove();
+          if (live.demo) view.append(h('span', { class: 'br-demo', text: 'Réplica interactiva' }));
+          ctx.onTitle?.(label(cur));
         }
-        function go(k, m, silent) {
-          if (!silent) { hist.push([cur, mode]); fwd.length = 0; }
-          cur = k; mode = m; render();
+        function go(k, silent) {
+          if (k === cur) return;
+          if (!silent) { hist.push(cur); fwd.length = 0; }
+          cur = k; render();
         }
-        back.addEventListener('click', () => { if (!hist.length) return; fwd.push([cur, mode]); [cur, mode] = hist.pop(); render(); });
-        next.addEventListener('click', () => { if (!fwd.length) return; hist.push([cur, mode]); [cur, mode] = fwd.pop(); render(); });
-        reload.addEventListener('click', render);
-        btnVideo.addEventListener('click', () => go(cur, 'video'));
-        btnLive.addEventListener('click', () => go(cur, 'live'));
+        back.addEventListener('click', () => { if (!hist.length) return; fwd.push(cur); cur = hist.pop(); render(); });
+        next.addEventListener('click', () => { if (!fwd.length) return; hist.push(cur); cur = fwd.pop(); render(); });
+        reload.addEventListener('click', () => { const f = frames.get(cur); if (f) f.src = f.src; });
         input.addEventListener('keydown', e => {
           if (e.key !== 'Enter') return;
           const q = input.value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '');
           const hit = keys.find(k => q.includes(LIVE[k].host.replace(/^www\./, '')) || q === k || q === label(k).toLowerCase());
-          if (hit) go(hit, LIVE[hit].frame ? 'live' : 'video');
-          else {
-            view.textContent = '';
-            const url = /^[\w.-]+\.[a-z]{2,}/i.test(q) ? 'https://' + q : 'https://www.google.com/search?q=' + encodeURIComponent(q);
-            showCard('Solo puedo abrir mis proyectos aquí dentro', 'Internet entero no se puede incrustar en una página. Prueba con bcnmap.vercel.app o signcraft-mu.vercel.app, o ábrelo fuera.', url);
-          }
+          if (hit) { go(hit); input.blur(); return; }
+          const url = /^[\w.-]+\.[a-z]{2,}/i.test(q) ? 'https://' + q : 'https://www.google.com/search?q=' + encodeURIComponent(q);
+          frames.forEach(f => { f.hidden = true; });
+          showCard('Aquí dentro solo se abren mis proyectos', 'La mayoría de webs no dejan que otra página las muestre dentro. Prueba con un favorito o ábrelo fuera.', url);
         });
         input.addEventListener('focus', () => input.select());
         render();
+      }
+    };
+  }
+
+  /* ---------- Apps nativas de proyecto (AgentWorld) ----------
+     La app real es Swift y no corre en un navegador: se abre su réplica web en su propia ventana. */
+  function projectApp(key) {
+    return {
+      build(el, ctx) {
+        const live = LIVE[key];
+        el.append(h('div', { class: 'pa' }, frame(live, ctx.projects[key]?.menu || key),
+          live.demo ? h('span', { class: 'br-demo', text: 'Réplica web de la app nativa' }) : null));
       }
     };
   }
@@ -233,4 +247,5 @@
   };
 
   window.MacNative = { safari: browser('safari'), chrome: browser('chrome'), notes, terminal, finder, mail };
+  window.MacProjects = { LIVE, app: projectApp };
 })();
