@@ -1739,3 +1739,151 @@ html[data-theme="light"] .lamp-bulb-glow {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* =====================================================
+   CONTENT & ACCESSIBILITY PASS (role line, case points,
+   CV download, media toggle, skip link, mobile MacBook)
+   ===================================================== */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+  transition: top 160ms var(--ease-out);
+}
+.skip-link:focus { top: 12px; }
+
+.hero-role {
+  margin: 14px 0 0;
+  font-family: var(--font-mono);
+  font-size: clamp(12px, 1.25vw, 17px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
+}
+
+.hero-text-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 6px 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border-strong);
+}
+
+.case-points {
+  margin: 0 0 20px;
+  display: grid;
+  gap: 12px;
+}
+.case-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+}
+.case-row dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.case-row dd {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--body);
+}
+.river-stop.reverse .case-points { text-align: left; }
+
+.media-toggle {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(13, 12, 10, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.media-toggle .ico-play { display: none; }
+.media-toggle.is-paused .ico-play { display: block; }
+.media-toggle.is-paused .ico-pause { display: none; }
+
+.cv-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px;
+}
+.cv-more { position: relative; }
+.cv-more summary {
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+.cv-more summary::-webkit-details-marker { display: none; }
+.cv-more summary::after { content: '▾'; margin-left: 8px; font-size: 11px; }
+.cv-more[open] summary::after { content: '▴'; }
+.cv-more ul {
+  margin: 8px 0 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--surface);
+  min-width: 240px;
+}
+.cv-more li a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.footer-mail { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .cv-more li a:hover { background: var(--accent-soft); }
+  .hero-text-link:hover { color: var(--ink); }
+}
+
+@media (max-width: 720px) {
+  /* Phones: skip the pinned 3D MacBook and go straight to the project list */
+  #stage, .mb-only { display: none !important; }
+  .river-visual { cursor: default; }
+  .case-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .hero-role { font-size: 11.5px; letter-spacing: 0.05em; }
+  .nav-links { gap: 0; }
+  .nav-link { padding: 5px 5px; font-size: 10.5px; }
+}
+@media (max-width: 420px) {
+  .nav-pill > .brand { display: none; }
+}

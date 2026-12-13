@@ -28,15 +28,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./assets/css/site.css?v=d45049e0" />
+  <link rel="stylesheet" href="./assets/css/site.css?v=9c481577" />
   <link rel="stylesheet" href="./assets/mac/apps.css" />
 </head>
 <body>
+  <a class="skip-link" href="#work" data-es="Saltar a los proyectos" data-en="Skip to projects">Saltar a los proyectos</a>
   <!-- =====================================================
        FLOATING NAVIGATION PILL
        ===================================================== -->
   <header class="site-header">
-    <nav class="nav-pill" aria-label="Navegación principal">
+    <nav class="nav-pill" aria-label="Navegación principal" data-es-aria-label="Navegación principal" data-en-aria-label="Main navigation">
       <a href="#top" class="brand">
         <span class="brand-mark">RG</span>
         <span class="brand-meta">
@@ -45,46 +46,27 @@
         </span>
       </a>
 
-      <div class="nav-links" id="navLinksBar" role="navigation">
+      <div class="nav-links" id="navLinksBar">
         <span class="nav-slider" id="navSlider" aria-hidden="true"></span>
-        <a href="#top" class="nav-link active hide-mobile" data-nav="top" data-es="Estudio 3D" data-en="3D Studio">Estudio 3D</a>
-        <a href="#stage" class="nav-link" data-nav="stage"><span>MacBook</span><span class="hide-mobile">&nbsp;Real</span></a>
-        <a href="#work" class="nav-link" data-nav="work" data-es="Recorrido" data-en="Work Path">Recorrido</a>
-        <a href="#cv" class="nav-link" data-nav="cv"><span class="hide-mobile">Trayectoria &amp;&nbsp;</span><span>CV</span></a>
+        <a href="#stage" class="nav-link hide-mobile" data-nav="stage" data-es="Demo 3D" data-en="3D demo">Demo 3D</a>
+        <a href="#work" class="nav-link" data-nav="work" data-es="Proyectos" data-en="Projects">Proyectos</a>
+        <a href="#cv" class="nav-link" data-nav="cv" data-es="Experiencia" data-en="Experience">Experiencia</a>
+        <a href="#contact" class="nav-link" data-nav="contact" data-es="Contacto" data-en="Contact">Contacto</a>
       </div>
 
       <div class="nav-actions">
-        <div class="lang-toggle" role="group" aria-label="Selector de idioma">
-          <button type="button" class="lang-btn active" data-set-lang="es">ES</button>
-          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        <div class="lang-toggle" role="group" aria-label="Selector de idioma" data-es-aria-label="Selector de idioma" data-en-aria-label="Language">
+          <button type="button" class="lang-btn active" data-set-lang="es" aria-pressed="true" lang="es" aria-label="Español">ES</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
         </div>
 
-        <div class="cv-menu-wrap">
-          <button type="button" class="nav-cta" id="cvMenuBtn" aria-expanded="false" aria-controls="cvPopover">
-            <span>CV</span>
-            <span class="hide-mobile">PDF</span>
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-          </button>
-          <div class="cv-popover" id="cvPopover" role="menu">
-            <div class="cv-pop-label" data-es="Descargar CV Oficial" data-en="Download Official CV">Descargar CV Oficial</div>
-            <a class="cv-pop-item" href="./assets/cv/Roger_Gonzalbo_CV_es_Design.pdf" download role="menuitem">
-              <span data-es="CV Diseño Editorial" data-en="Editorial Design CV">CV Diseño Editorial</span>
-              <span class="tag">ES · PDF</span>
-            </a>
-            <a class="cv-pop-item" href="./assets/cv/Roger_Gonzalbo_CV_en_Design.pdf" download role="menuitem">
-              <span data-es="CV Diseño Editorial" data-en="Editorial Design CV">CV Diseño Editorial</span>
-              <span class="tag">EN · PDF</span>
-            </a>
-            <a class="cv-pop-item" href="./assets/cv/Roger_Gonzalbo_CV_es_ATS.pdf" download role="menuitem">
-              <span data-es="Formato ATS Estándar" data-en="Standard ATS Format">Formato ATS Estándar</span>
-              <span class="tag">ES · ATS</span>
-            </a>
-            <a class="cv-pop-item" href="./assets/cv/Roger_Gonzalbo_CV_en_ATS.pdf" download role="menuitem">
-              <span data-es="Formato ATS Estándar" data-en="Standard ATS Format">Formato ATS Estándar</span>
-              <span class="tag">EN · ATS</span>
-            </a>
-          </div>
-        </div>
+        <a class="nav-cta" id="cvNavLink" href="./assets/cv/Roger_Gonzalbo_CV_es_Design.pdf" download
+           data-es-href="./assets/cv/Roger_Gonzalbo_CV_es_Design.pdf" data-en-href="./assets/cv/Roger_Gonzalbo_CV_en_Design.pdf"
+           aria-label="Descargar CV en PDF" data-es-aria-label="Descargar CV en PDF" data-en-aria-label="Download CV as PDF">
+          <span>CV</span>
+          <span class="hide-mobile">PDF</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        </a>
       </div>
     </nav>
   </header>
@@ -103,10 +85,11 @@
             data-en-html="<span class='muted-word'>HI, I’M</span> ROGER">
           <span class="muted-word">HOLA, SOY</span> ROGER
         </h1>
+        <p class="hero-role" data-es="Software Engineer · Full Stack + IA · Barcelona" data-en="Software Engineer · Full Stack + AI · Barcelona">Software Engineer · Full Stack + IA · Barcelona</p>
       </div>
 
       <!-- 3D PIXAR / DISNEY LUXO ARTICULATED STUDIO LAMP + PHYSICS PULL-CORD -->
-      <div class="pixar-lamp-rig hero-anim" id="pixarLampRig" aria-label="Lámpara interactiva: tira del cordón para encender o apagar la luz de la web">
+      <div class="pixar-lamp-rig hero-anim" id="pixarLampRig" aria-label="Lámpara interactiva: tira del cordón para encender o apagar la luz de la web" data-es-aria-label="Lámpara interactiva: tira del cordón para encender o apagar la luz de la web" data-en-aria-label="Interactive lamp: pull the cord to switch the page light on or off">
         <svg class="pixar-lamp-svg" viewBox="0 0 240 410" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="lampMetal" x1="0" y1="0" x2="1" y2="1">
@@ -183,8 +166,8 @@
       </div>
 
       <!-- FULL-BODY ANIMATED 3D WEBGL CHARACTER STAGE -->
-      <div class="hero-3d-stage hero-anim" id="hero3dStage" title="Mueve el ratón: cuerpo, cabeza y ojos reaccionan en 3D · Haz clic para parpadear">
-        <canvas id="rogerWebglCanvas" width="1024" height="1024" aria-label="Personaje 3D animado de Roger Gonzalbo"></canvas>
+      <div class="hero-3d-stage hero-anim" id="hero3dStage" title="Mueve el ratón: cuerpo, cabeza y ojos reaccionan en 3D · Haz clic para parpadear" data-es-title="Mueve el ratón: cuerpo, cabeza y ojos reaccionan en 3D · Haz clic para parpadear" data-en-title="Move your mouse: body, head and eyes react in 3D · Click to blink">
+        <canvas id="rogerWebglCanvas" width="1024" height="1024" aria-label="Personaje 3D animado de Roger Gonzalbo" data-es-aria-label="Personaje 3D animado de Roger Gonzalbo" data-en-aria-label="Animated 3D character of Roger Gonzalbo"></canvas>
       </div>
 
       <!-- Bottom Left & Right Framing -->
@@ -202,12 +185,15 @@
         </div>
 
         <div class="hero-cta-cluster">
-          <a href="#stage" class="btn-primary-pill" id="enterMacCta">
-            <span data-es="Abrir mi MacBook Pro 3D" data-en="Open my 3D MacBook Pro">Abrir mi MacBook Pro 3D</span>
+          <a href="#work" class="btn-primary-pill">
+            <span data-es="Ver proyectos" data-en="See projects">Ver proyectos</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
           </a>
-          <a href="#work" class="btn-secondary-pill">
-            <span data-es="Ver proyectos reales" data-en="Explore live projects">Ver proyectos reales</span>
+          <a href="mailto:roger.gonzalbo8@gmail.com" class="btn-secondary-pill">
+            <span data-es="Escríbeme" data-en="Email me">Escríbeme</span>
+          </a>
+          <a href="#stage" class="hero-text-link hide-mobile" id="enterMacCta">
+            <span data-es="o abre mi MacBook 3D ↓" data-en="or open my 3D MacBook ↓">o abre mi MacBook 3D ↓</span>
           </a>
         </div>
       </div>
@@ -263,18 +249,18 @@
           <div>
             <div class="chapter-tag" style="margin-bottom:6px;" data-es="Hardware 3D interactivo · macOS Sequoia" data-en="Interactive 3D hardware · macOS Sequoia">Hardware 3D interactivo · macOS Sequoia</div>
             <h2 class="stage-title" id="stageHeading"
-                data-es="Mi MacBook Pro en 3D real, con todas las aplicaciones corriendo dentro."
-                data-en="My MacBook Pro in true 3D, running the actual applications inside.">
-              Mi MacBook Pro en 3D real, con todas las aplicaciones corriendo dentro.
+                data-es="Un MacBook en 3D con mis proyectos dentro: ábrelos desde el escritorio o el Dock."
+                data-en="A 3D MacBook with my projects inside: open them from the desktop or the Dock.">
+              Un MacBook en 3D con mis proyectos dentro: ábrelos desde el escritorio o el Dock.
             </h2>
           </div>
 
           <div class="stage-controls">
-            <button type="button" class="hw-chip-btn" id="mbFinishBtn" title="Cambiar acabado de aluminio anodizado en 3D">
+            <button type="button" class="hw-chip-btn" id="mbFinishBtn" title="Cambiar acabado de aluminio anodizado en 3D" data-es-title="Cambiar acabado de aluminio anodizado en 3D" data-en-title="Change the 3D aluminium finish">
               <span class="hw-swatch" id="mbFinishSwatch"></span>
               <span id="mbFinishLabel">Space Black</span>
             </button>
-            <button type="button" class="hw-chip-btn" id="mbOrbitToggleBtn" title="Inclinar e inspeccionar el chasis unibody 3D con el ratón">
+            <button type="button" class="hw-chip-btn" id="mbOrbitToggleBtn" title="Inclinar e inspeccionar el chasis unibody 3D con el ratón" data-es-title="Inclinar e inspeccionar el chasis unibody 3D con el ratón" data-en-title="Tilt and inspect the 3D chassis with your mouse">
               <span data-es="Vista 3D · Chasis" data-en="3D Chassis View">Vista 3D · Chasis</span>
             </button>
             <div class="stage-readout tabular" id="lidAngleReadout">UNIBODY 3D · SCROLL PARA ABRIR</div>
@@ -282,7 +268,7 @@
         </div>
 
         <div class="mb-3d-viewport" id="mb3dViewport">
-          <canvas id="macbook3dCanvas" aria-label="MacBook Pro 16 pulgadas en 3D real"></canvas>
+          <canvas id="macbook3dCanvas" aria-label="Modelo 3D de un MacBook Pro" data-es-aria-label="Modelo 3D de un MacBook Pro" data-en-aria-label="3D model of a MacBook Pro"></canvas>
 
           <div class="mb-screen-homography" id="mbScreenHomography">
             <div class="mb-screen" id="mbScreen">
@@ -294,13 +280,13 @@
                     <div class="menubar-left">
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.78-.96 2.84 1.04.08 2.08-.52 2.72-1.3Z"/></svg>
                       <span class="menubar-app-name" id="menubarAppName">Finder</span>
-                      <span class="menubar-muted">Archivo</span>
-                      <span class="menubar-muted">Edición</span>
-                      <span class="menubar-muted">Visualización</span>
+                      <span class="menubar-muted" data-es="Archivo" data-en="File">Archivo</span>
+                      <span class="menubar-muted" data-es="Edición" data-en="Edit">Edición</span>
+                      <span class="menubar-muted" data-es="Visualización" data-en="View">Visualización</span>
                     </div>
 
-                    <!-- 1:1 CASETE NOTCH (Exact port of CaseteNotchView.swift, MusicPanel.swift, ShelfPanel.swift, CalendarPanel.swift, ShortcutsPanel.swift, TabBar.swift!) -->
-                    <div class="casete-notch-real" id="caseteNotch" role="region" aria-label="Casete Notch">
+                    <!-- Web recreation of the Casete notch (CaseteNotchView, MusicPanel, ShelfPanel, CalendarPanel, ShortcutsPanel, TabBar) -->
+                    <div class="casete-notch-real" id="caseteNotch" role="region" aria-label="Casete (recreación web)" data-es-aria-label="Casete (recreación web)" data-en-aria-label="Casete (web recreation)">
                       <span class="casete-camera-dot" aria-hidden="true"></span>
                       <div class="casete-inner">
                         <!-- Panel 0: MusicPanel.swift -->
@@ -316,16 +302,16 @@
                               </div>
                               <div class="c-scrubber"><div class="c-scrubber-fill" id="cScrubberFill"></div></div>
                               <div class="c-transport">
-                                <button type="button" class="c-tbtn" id="cPrevBtn" aria-label="Anterior">
+                                <button type="button" class="c-tbtn" id="cPrevBtn" aria-label="Anterior" data-es-aria-label="Anterior" data-en-aria-label="Previous">
                                   <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
                                 </button>
-                                <button type="button" class="c-tbtn prominent" id="cPlayBtn" aria-label="Reproducir">
+                                <button type="button" class="c-tbtn prominent" id="cPlayBtn" aria-label="Reproducir" data-es-aria-label="Reproducir" data-en-aria-label="Play">
                                   <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" id="cPlayIcon"><path d="M8 5v14l11-7z"/></svg>
                                 </button>
-                                <button type="button" class="c-tbtn" id="cNextBtn" aria-label="Siguiente">
+                                <button type="button" class="c-tbtn" id="cNextBtn" aria-label="Siguiente" data-es-aria-label="Siguiente" data-en-aria-label="Next">
                                   <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
                                 </button>
-                                <span class="c-source-tag">SPOTIFY</span>
+                                <span class="c-source-tag">DEMO</span>
                               </div>
                             </div>
                           </div>
@@ -335,7 +321,7 @@
                         <div class="casete-panel" data-cpanel="1">
                           <div class="c-shelf-head">
                             <span id="cShelfCountLbl">2 archivos</span>
-                            <button type="button" id="cShelfClearBtn" style="font-size:10px;color:rgba(255,255,255,0.5);">Vaciar</button>
+                            <button type="button" id="cShelfClearBtn" style="font-size:10px;color:rgba(255,255,255,0.5);" data-es="Vaciar" data-en="Clear">Vaciar</button>
                           </div>
                           <div class="c-shelf-row" id="cShelfRow">
                             <div class="c-shelf-tile"><div class="c-shelf-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><span class="c-shelf-name">Roger_CV.pdf</span></div>
@@ -345,16 +331,16 @@
 
                         <!-- Panel 2: CalendarPanel.swift -->
                         <div class="casete-panel" data-cpanel="2">
-                          <div class="c-shelf-head"><span>Sábado, 28 de noviembre</span><span style="color:#38BDF8;">Calendario ↗</span></div>
+                          <div class="c-shelf-head"><span data-es="Calendario de ejemplo" data-en="Sample calendar">Calendario de ejemplo</span><span style="color:#38BDF8;" data-es="Hoy" data-en="Today">Hoy</span></div>
                           <div style="display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.06);margin-bottom:5px;">
                             <span style="width:3px;height:26px;border-radius:2px;background:#3B82F6;"></span>
-                            <div style="flex:1;min-width:0;"><div style="font-size:12px;font-weight:500;">Quadis · Sprint Laravel &amp; Vue</div><div style="font-size:10px;color:rgba(255,255,255,0.5);">10:30 · Barcelona</div></div>
-                            <span style="font-size:8px;font-weight:700;padding:2px 6px;border-radius:999px;background:rgba(255,255,255,0.86);color:#111;">AHORA</span>
+                            <div style="flex:1;min-width:0;"><div style="font-size:12px;font-weight:500;" data-es="Revisión de código" data-en="Code review">Revisión de código</div><div style="font-size:10px;color:rgba(255,255,255,0.5);">10:30 · Barcelona</div></div>
+                            <span style="font-size:8px;font-weight:700;padding:2px 6px;border-radius:999px;background:rgba(255,255,255,0.86);color:#111;" data-es="AHORA" data-en="NOW">AHORA</span>
                           </div>
                           <div style="display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.04);">
                             <span style="width:3px;height:26px;border-radius:2px;background:#10B981;"></span>
-                            <div style="flex:1;min-width:0;"><div style="font-size:12px;font-weight:500;">AgentWorld · Release v2.4</div><div style="font-size:10px;color:rgba(255,255,255,0.5);">17:30 · Remoto</div></div>
-                            <span style="font-size:9.5px;color:rgba(255,255,255,0.42);">en 3 h</span>
+                            <div style="flex:1;min-width:0;"><div style="font-size:12px;font-weight:500;" data-es="Demo de producto" data-en="Product demo">Demo de producto</div><div style="font-size:10px;color:rgba(255,255,255,0.5);" data-es="17:30 · Remoto" data-en="17:30 · Remote">17:30 · Remoto</div></div>
+                            <span style="font-size:9.5px;color:rgba(255,255,255,0.42);" data-es="en 3 h" data-en="in 3 h">en 3 h</span>
                           </div>
                         </div>
 
@@ -362,27 +348,27 @@
                         <div class="casete-panel" data-cpanel="3">
                           <div class="c-shortcuts-grid">
                             <button type="button" class="c-sc-tile" data-cshort="AirDrop"><span>AirDrop</span></button>
-                            <button type="button" class="c-sc-tile" data-cshort="Captura"><span>Captura</span></button>
-                            <button type="button" class="c-sc-tile" data-cshort="Descargas"><span>Descargas</span></button>
-                            <button type="button" class="c-sc-tile" data-cshort="Escritorio"><span>Escritorio</span></button>
-                            <button type="button" class="c-sc-tile" data-cshort="Papelera"><span>Papelera</span></button>
-                            <button type="button" class="c-sc-tile" data-cshort="Bloquear"><span>Bloquear</span></button>
+                            <button type="button" class="c-sc-tile" data-cshort="Captura"><span data-es="Captura" data-en="Screenshot">Captura</span></button>
+                            <button type="button" class="c-sc-tile" data-cshort="Descargas"><span data-es="Descargas" data-en="Downloads">Descargas</span></button>
+                            <button type="button" class="c-sc-tile" data-cshort="Escritorio"><span data-es="Escritorio" data-en="Desktop">Escritorio</span></button>
+                            <button type="button" class="c-sc-tile" data-cshort="Papelera"><span data-es="Papelera" data-en="Trash">Papelera</span></button>
+                            <button type="button" class="c-sc-tile" data-cshort="Bloquear"><span data-es="Bloquear" data-en="Lock">Bloquear</span></button>
                           </div>
                         </div>
 
                         <!-- TabBar.swift 1:1 (recordingtape · tray.full · calendar · square.grid.2x2) -->
                         <div class="c-tabbar" role="tablist">
                           <span class="c-tab-indicator" id="cTabIndicator" aria-hidden="true"></span>
-                          <button type="button" class="c-tab-btn active" data-ctab="0" title="Música" aria-label="Música">
+                          <button type="button" class="c-tab-btn active" data-ctab="0" title="Música" aria-label="Música" data-es-title="Música" data-en-title="Music" data-es-aria-label="Música" data-en-aria-label="Music">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/><path d="M10 12h4"/></svg>
                           </button>
-                          <button type="button" class="c-tab-btn" data-ctab="1" title="Bandeja" aria-label="Bandeja">
+                          <button type="button" class="c-tab-btn" data-ctab="1" title="Bandeja" aria-label="Bandeja" data-es-title="Bandeja" data-en-title="Shelf" data-es-aria-label="Bandeja" data-en-aria-label="Shelf">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
                           </button>
-                          <button type="button" class="c-tab-btn" data-ctab="2" title="Calendario" aria-label="Calendario">
+                          <button type="button" class="c-tab-btn" data-ctab="2" title="Calendario" aria-label="Calendario" data-es-title="Calendario" data-en-title="Calendar" data-es-aria-label="Calendario" data-en-aria-label="Calendar">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                           </button>
-                          <button type="button" class="c-tab-btn" data-ctab="3" title="Atajos" aria-label="Atajos">
+                          <button type="button" class="c-tab-btn" data-ctab="3" title="Atajos" aria-label="Atajos" data-es-title="Atajos" data-en-title="Shortcuts" data-es-aria-label="Atajos" data-en-aria-label="Shortcuts">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
                           </button>
                         </div>
@@ -399,12 +385,12 @@
                   <!-- Notch Coachmark -->
                   <div class="notch-coachmark" id="notchCoachmark">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg>
-                    <span data-es="Acerca el ratón al Notch negro — es Casete real (SwiftUI 1:1)" data-en="Hover the black Notch — exact 1:1 Casete SwiftUI HUD">Acerca el ratón al Notch negro — es Casete real (SwiftUI 1:1)</span>
+                    <span data-es="Acerca el ratón al notch: es una recreación web de Casete, mi app de macOS" data-en="Hover the notch: a web recreation of Casete, my macOS app">Acerca el ratón al notch: es una recreación web de Casete, mi app de macOS</span>
                   </div>
 
                   <!-- REAL macOS SEQUOIA DESKTOP WITH ACTUAL PROJECT APPS -->
                   <div class="macos-desktop" id="macosDesktopArea">
-                    <div class="desktop-apps-grid" role="list" aria-label="Aplicaciones reales en el escritorio">
+                    <div class="desktop-apps-grid" role="list" aria-label="Proyectos en el escritorio" data-es-aria-label="Proyectos en el escritorio" data-en-aria-label="Projects on the desktop">
                       <button type="button" class="desktop-app-tile" data-mac-launch="bcnmap" role="listitem">
                         <span class="app-squircle sq-bcnmap"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/></svg></span>
                         <span class="desktop-app-name">BcnMap</span>
@@ -420,13 +406,13 @@
                       <button type="button" class="desktop-app-tile" data-mac-launch="aisearch" role="listitem">
                         <span class="app-squircle sq-aisearch"><span style="font-weight:900;font-size:18px;color:#fff;">R</span></span>
                         <span class="desktop-app-name">Buscador IA</span>
-                        <span class="desktop-app-sub">Rumbo · Buscador IA</span>
+                        <span class="desktop-app-sub" data-es="Demo · Buscador IA" data-en="Demo · AI search">Demo · Buscador IA</span>
                       </button>
 
                       <button type="button" class="desktop-app-tile" data-mac-launch="agentworld" role="listitem">
                         <span class="app-squircle sq-agentworld"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
                         <span class="desktop-app-name">AgentWorld.app</span>
-                        <span class="desktop-app-sub">macOS UI 1:1</span>
+                        <span class="desktop-app-sub" data-es="App de macOS" data-en="macOS app">App de macOS</span>
                       </button>
 
                       <button type="button" class="desktop-app-tile" data-mac-launch="miaustico" role="listitem">
@@ -444,19 +430,19 @@
                       <button type="button" class="desktop-app-tile" data-mac-launch="casete" role="listitem">
                         <span class="app-squircle sq-casete"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/></svg></span>
                         <span class="desktop-app-name">Casete Web</span>
-                        <span class="desktop-app-sub">Landing Oficial</span>
+                        <span class="desktop-app-sub" data-es="Web del producto" data-en="Product site">Web del producto</span>
                       </button>
 
                       <button type="button" class="desktop-app-tile" draggable="true" data-drop-file="quadis-snowflake.py" role="listitem">
                         <span class="app-squircle sq-file"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
                         <span class="desktop-app-name">snowflake.py</span>
-                        <span class="desktop-app-sub">↗ Suelta en Notch</span>
+                        <span class="desktop-app-sub" data-es="↗ Suelta en el notch" data-en="↗ Drop on the notch">↗ Suelta en el notch</span>
                       </button>
                     </div>
 
                     <div class="desktop-widgets-col">
                       <div class="macos-widget">
-                        <div style="font-family:var(--font-mono);font-size:9.5px;color:#93C5FD;margin-bottom:5px;">APPS REALES · CERO COPIAS</div>
+                        <div style="font-family:var(--font-mono);font-size:9.5px;color:#93C5FD;margin-bottom:5px;" data-es="PROYECTOS" data-en="PROJECTS">PROYECTOS</div>
                         <div style="font-size:13.5px;font-weight:700;margin-bottom:5px;" data-es="Abre cualquier proyecto del escritorio" data-en="Launch any real app from the desktop">Abre cualquier proyecto del escritorio</div>
                         <p style="margin:0;font-size:11.5px;line-height:1.5;color:rgba(226,232,240,0.85);"
                            data-es="Grabaciones reales de cada proyecto funcionando. «Abrir en vivo» te lleva a la web o a la demo."
@@ -467,18 +453,18 @@
                     </div>
 
                     <!-- FLOATING REAL macOS APP WINDOW (Dual-Origin Genie Fold Back to Own Icon!) -->
-                    <div class="macos-active-window closed" id="macActiveWindow" role="dialog" aria-label="Ventana de aplicación en macOS">
+                    <div class="macos-active-window closed" id="macActiveWindow" role="dialog" aria-label="Ventana de aplicación en macOS" data-es-aria-label="Ventana de aplicación en macOS" data-en-aria-label="macOS app window">
                       <div class="mac-titlebar">
                         <div class="traffic-lights">
-                          <button type="button" class="tl-btn tl-red" id="macCloseBtn" aria-label="Cerrar ventana">×</button>
-                          <button type="button" class="tl-btn tl-yellow" id="macMinBtn" aria-label="Minimizar">–</button>
-                          <button type="button" class="tl-btn tl-green" id="macMaxBtn" aria-label="Maximizar">+</button>
+                          <button type="button" class="tl-btn tl-red" id="macCloseBtn" aria-label="Cerrar ventana" data-es-aria-label="Cerrar ventana" data-en-aria-label="Close window">×</button>
+                          <button type="button" class="tl-btn tl-yellow" id="macMinBtn" aria-label="Minimizar" data-es-aria-label="Minimizar" data-en-aria-label="Minimise">–</button>
+                          <button type="button" class="tl-btn tl-green" id="macMaxBtn" aria-label="Maximizar" data-es-aria-label="Maximizar" data-en-aria-label="Maximise">+</button>
                         </div>
                         <div class="mac-win-pillbar">
                           <span id="macWinUrlText">https://bcnmap.vercel.app</span>
                           <a href="https://bcnmap.vercel.app" target="_blank" rel="noopener noreferrer" id="macWinExtLink">Abrir en vivo ↗</a>
                         </div>
-                        <button type="button" class="menubar-pill-btn" id="macFoldBackBtn">Plegar ↙</button>
+                        <button type="button" class="menubar-pill-btn" id="macFoldBackBtn" data-es="Plegar ↙" data-en="Fold back ↙">Plegar ↙</button>
                       </div>
                       <div class="mac-win-body" id="macWinBody"></div>
                     </div>
@@ -488,7 +474,7 @@
                       <button type="button" class="dock-app-btn" data-dock-launch="finder" title="Finder"><img class="dock-real-ico" src="./assets/macos/finder.webp" alt="" width="44" height="44" draggable="false"><span class="dock-dot"></span></button>
                       <button type="button" class="dock-app-btn" data-dock-launch="safari" title="Safari"><img class="dock-real-ico" src="./assets/macos/safari.webp" alt="" width="44" height="44" draggable="false"><span class="dock-dot"></span></button>
                       <button type="button" class="dock-app-btn" data-dock-launch="chrome" title="Google Chrome"><img class="dock-real-ico" src="./assets/macos/chrome.webp" alt="" width="44" height="44" draggable="false"><span class="dock-dot"></span></button>
-                      <button type="button" class="dock-app-btn" data-dock-launch="notes" title="Notas"><img class="dock-real-ico" src="./assets/macos/notes.webp" alt="" width="44" height="44" draggable="false"><span class="dock-dot"></span></button>
+                      <button type="button" class="dock-app-btn" data-dock-launch="notes" title="Notas" data-es-title="Notas" data-en-title="Notes"><img class="dock-real-ico" src="./assets/macos/notes.webp" alt="" width="44" height="44" draggable="false"><span class="dock-dot"></span></button>
                       <button type="button" class="dock-app-btn" data-dock-launch="terminal" title="Terminal"><img class="dock-real-ico" src="./assets/macos/terminal.webp" alt="" width="44" height="44" draggable="false"><span class="dock-dot"></span></button>
                       <button type="button" class="dock-app-btn" data-dock-launch="mail" title="Mail"><img class="dock-real-ico" src="./assets/macos/mail.webp" alt="" width="44" height="44" draggable="false"><span class="dock-dot"></span></button>
                       <span class="dock-sep" aria-hidden="true"></span>
@@ -520,131 +506,177 @@
             Cada proyecto resuelve un problema concreto de principio a fin.
           </h2>
           <p class="editorial-prose" style="margin-bottom:0;"
-             data-es="Sigue el recorrido para ver qué resuelve cada herramienta, con qué arquitectura está construida y abrirla directamente dentro del MacBook o en su dominio oficial."
-             data-en="Follow the path to read what each system solves, how it is architected, and launch it inside the 3D MacBook or on its live domain.">
-            Sigue el recorrido para ver qué resuelve cada herramienta, con qué arquitectura está construida y abrirla directamente dentro del MacBook o en su dominio oficial.
+             data-es="De cada uno: el problema, lo que hice yo y el resultado, con enlace a la web o a la demo."
+             data-en="For each one: the problem, what I did and the result, with a link to the live site or demo.">
+            De cada uno: el problema, lo que hice yo y el resultado, con enlace a la web o a la demo.
           </p>
         </div>
 
         <div class="river-wrap">
           <div class="river-spine-line" aria-hidden="true"></div>
 
-          <!-- Stop 01: Buscador IA -->
+
           <article class="river-stop reveal-up">
             <div class="river-visual" data-jump-macbook="aisearch">
-              <video src="./assets/videos/buscador-ia.mp4" poster="./assets/shots/buscador-ia.webp" autoplay muted loop playsinline preload="none" aria-label="Buscador de vehículos con IA: escribir una frase y obtener filtros reales (demo Rumbo)" style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+              <video src="./assets/videos/buscador-ia.mp4" poster="./assets/shots/buscador-ia.webp" autoplay muted loop playsinline preload="none" aria-label="Buscador de vehículos con IA: escribir una frase y obtener filtros reales (demo)" data-es-aria-label="Buscador de vehículos con IA: escribir una frase y obtener filtros reales (demo)" data-en-aria-label="AI vehicle search: type a sentence and get real catalogue filters (demo)" style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+              <button type="button" class="media-toggle" data-media-toggle aria-pressed="false" aria-label="Pausar vídeo" data-label-pause-es="Pausar vídeo" data-label-pause-en="Pause video" data-label-play-es="Reproducir vídeo" data-label-play-en="Play video">
+                <svg class="ico-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+                <svg class="ico-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </button>
             </div>
             <div class="river-node-col"><span class="river-node-dot tabular">01</span></div>
             <div class="river-copy">
-              <div class="river-context">CONCESIONARIOS · LARAVEL COMPOSER + WEB COMPONENT</div>
-              <h3 class="river-title" data-es="Buscador de vehículos con IA (0,49 s sobre 50.000 coches)" data-en="AI Vehicle Search (0.49 s across 50,000 cars)">Buscador de vehículos con IA (0,49 s sobre 50.000 coches)</h3>
-              <p class="river-desc"
-                 data-es="Paquete Composer en Laravel y PHP con componente Shadow DOM encapsulado (buscador-ia.js) pensado como plugin para webs de concesionarios: convierte frases reales del comprador («un SUV híbrido para la familia por menos de 350 €/mes, que pueda entrar en Barcelona») en filtros exactos del catálogo, relajando criterios si el stock da cero resultados. En un inventario de 50.000 vehículos comparé Claude Haiku (1,2 s detectando precio y cuota mensual juntos) frente a un clasificador dedicado que responde en 0,49 s por menos de la mitad de coste."
-                 data-en="Laravel & PHP Composer package with an encapsulated Shadow DOM widget (buscador-ia.js) designed as a plugin for dealership websites: turns free-form buyer sentences into catalogue filters with automatic filter relaxation on zero-match queries. Benchmarked on a 50,000-car inventory comparing Claude Haiku (1.2 s) against a classifier answering in 0.49 s for less than half the cost.">
-                Paquete Composer en Laravel y PHP con componente Shadow DOM encapsulado (buscador-ia.js) pensado como plugin para webs de concesionarios: convierte frases reales del comprador («un SUV híbrido para la familia por menos de 350 €/mes, que pueda entrar en Barcelona») en filtros exactos del catálogo, relajando criterios si el stock da cero resultados. En un inventario de 50.000 vehículos comparé Claude Haiku (1,2 s detectando precio y cuota mensual juntos) frente a un clasificador dedicado que responde en 0,49 s por menos de la mitad de coste.
-              </p>
+              <div class="river-context" data-es="CONCESIONARIOS · LARAVEL + WEB COMPONENT" data-en="CAR DEALERS · LARAVEL + WEB COMPONENT">CONCESIONARIOS · LARAVEL + WEB COMPONENT</div>
+              <h3 class="river-title" data-es="Buscador de coches con IA" data-en="AI car search">Buscador de coches con IA</h3>
+              <dl class="case-points">
+                <div class="case-row"><dt data-es="Problema" data-en="Problem">Problema</dt><dd data-es="Los compradores buscan coche con frases («un SUV híbrido para la familia por menos de 350 €/mes»), pero los catálogos solo entienden filtros." data-en="Buyers describe the car they want in plain words (&quot;a family hybrid SUV under €350/month&quot;), but catalogues only understand filters.">Los compradores buscan coche con frases («un SUV híbrido para la familia por menos de 350 €/mes»), pero los catálogos solo entienden filtros.</dd></div>
+                <div class="case-row"><dt data-es="Qué hice" data-en="What I did">Qué hice</dt><dd data-es="Un paquete Composer para Laravel con un widget Shadow DOM que se instala en cualquier web de concesionario. Convierte la frase en filtros exactos del catálogo y relaja criterios si no hay stock." data-en="A Laravel Composer package with a Shadow DOM widget that drops into any dealer website. It turns the sentence into exact catalogue filters and relaxes them when nothing matches.">Un paquete Composer para Laravel con un widget Shadow DOM que se instala en cualquier web de concesionario. Convierte la frase en filtros exactos del catálogo y relaja criterios si no hay stock.</dd></div>
+                <div class="case-row"><dt data-es="Resultado" data-en="Result">Resultado</dt><dd data-es="Sobre 50.000 coches, un clasificador dedicado responde en 0,49 s frente a 1,2 s de Claude Haiku, por menos de la mitad de coste." data-en="On 50,000 cars, a dedicated classifier answers in 0.49 s versus 1.2 s for Claude Haiku, at less than half the cost.">Sobre 50.000 coches, un clasificador dedicado responde en 0,49 s frente a 1,2 s de Claude Haiku, por menos de la mitad de coste.</dd></div>
+              </dl>
               <div class="tag-row">
                 <span class="tech-pill">Laravel · PHP</span><span class="tech-pill">Composer</span><span class="tech-pill">Shadow DOM JS</span><span class="tech-pill">Claude</span><span class="tech-pill">Ollama</span><span class="tech-pill">OpenRouter</span>
               </div>
               <div class="action-row">
-                <button type="button" class="pill-action solid" data-jump-macbook="aisearch">Probar interfaz oficial en MacBook ↑</button>
+                <a href="./apps/buscador-ia/index.html" target="_blank" rel="noopener noreferrer" class="pill-action solid" data-es="Probar la demo ↗" data-en="Try the demo ↗">Probar la demo ↗</a>
+                <button type="button" class="pill-action mb-only" data-jump-macbook="aisearch" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</button>
               </div>
             </div>
           </article>
 
-          <!-- Stop 02: AgentWorld -->
           <article class="river-stop reverse reveal-up">
-            <div class="river-visual" data-jump-macbook="agentworld">
-              <img src="./apps/agentworld/shots/launcher.webp" alt="AgentWorld Studio Pro en macOS" loading="lazy" />
+            <div class="river-visual" data-jump-macbook="miaustico">
+              <img src="./assets/shots/miaustico.webp" alt="Miaustico: práctica de verbos en clase" data-es-alt="Miaustico: práctica de verbos en clase" data-en-alt="Miaustico: verb practice in class" loading="lazy" />
             </div>
             <div class="river-node-col"><span class="river-node-dot tabular">02</span></div>
             <div class="river-copy">
-              <div class="river-context">OPEN SOURCE MIT · MACOS 13+ · CERO TELEMETRÍA</div>
-              <h3 class="river-title">AgentWorld — Hasta 9 agentes CLI en paralelo</h3>
-              <p class="river-desc"
-                 data-es="Sala de control nativa en macOS (Swift 6 + SwiftUI + SwiftTerm) para ejecutar Claude Code, Codex, Gemini CLI, Kiro, Cursor Agent, Ollama o Aider en cuadrícula. Incluye aislamiento en un clic mediante git worktrees para que dos agentes nunca pisen el mismo archivo, memoria compartida en Markdown plano (~/AgentWorld/Memory) expuesta por MCP y CLI, inspector del peso en tokens de tus skills (≈4,8k tokens/chat) y mapa 2D/3D de dependencias (124 archivos y 532 enlaces)."
-                 data-en="Native macOS control room (Swift 6 + SwiftUI + SwiftTerm, MIT, zero telemetry) running up to 9 real agent CLIs in tiled terminals. Features one-click git worktree isolation, shared plain-Markdown memory exposed via MCP & CLI, skill token-overhead inspector (≈4.8k tokens/chat), and an interactive 2D/3D dependency map.">
-                Sala de control nativa en macOS (Swift 6 + SwiftUI + SwiftTerm) para ejecutar Claude Code, Codex, Gemini CLI, Kiro, Cursor Agent, Ollama o Aider en cuadrícula. Incluye aislamiento en un clic mediante git worktrees para que dos agentes nunca pisen el mismo archivo, memoria compartida en Markdown plano (~/AgentWorld/Memory) expuesta por MCP y CLI, inspector del peso en tokens de tus skills (≈4,8k tokens/chat) y mapa 2D/3D de dependencias (124 archivos y 532 enlaces).
-              </p>
+              <div class="river-context" data-es="EN USO · 2 PROGRAMAS UNIVERSITARIOS" data-en="IN USE · 2 UNIVERSITY PROGRAMMES">EN USO · 2 PROGRAMAS UNIVERSITARIOS</div>
+              <h3 class="river-title" data-es="Miaustico — Práctica de idiomas en clase" data-en="Miaustico — Language practice in class">Miaustico — Práctica de idiomas en clase</h3>
+              <dl class="case-points">
+                <div class="case-row"><dt data-es="Problema" data-en="Problem">Problema</dt><dd data-es="Practicar gramática en clase de idiomas suele ser repetitivo, y pedir cuentas con email a los alumnos frena que lo usen." data-en="Grammar drills in language classes tend to be repetitive, and asking students to sign up with an email puts them off.">Practicar gramática en clase de idiomas suele ser repetitivo, y pedir cuentas con email a los alumnos frena que lo usen.</dd></div>
+                <div class="case-row"><dt data-es="Qué hice" data-en="What I did">Qué hice</dt><dd data-es="Una web app en Next.js 16, React 19 y Supabase Realtime, diseñada junto a una diseñadora instruccional: acceso con usuario y PIN, 1.250 ejercicios de contraste verbal y salas Battle en directo de hasta 10 alumnos." data-en="A web app in Next.js 16, React 19 and Supabase Realtime, built with a learning-experience designer: username + PIN login, 1,250 verb-contrast drills and live Battle rooms for up to 10 students.">Una web app en Next.js 16, React 19 y Supabase Realtime, diseñada junto a una diseñadora instruccional: acceso con usuario y PIN, 1.250 ejercicios de contraste verbal y salas Battle en directo de hasta 10 alumnos.</dd></div>
+                <div class="case-row"><dt data-es="Resultado" data-en="Result">Resultado</dt><dd data-es="Se usa ya en dos programas universitarios de idiomas." data-en="Already in use in two university language programmes.">Se usa ya en dos programas universitarios de idiomas.</dd></div>
+              </dl>
+              <div class="tag-row">
+                <span class="tech-pill">Next.js 16 · React 19</span><span class="tech-pill">TypeScript · Zustand</span><span class="tech-pill">Supabase Realtime</span>
+              </div>
+              <div class="action-row">
+                <a href="https://www.miaustico.com" target="_blank" rel="noopener noreferrer" class="pill-action solid" data-es="miaustico.com ↗" data-en="miaustico.com ↗">miaustico.com ↗</a>
+                <button type="button" class="pill-action mb-only" data-jump-macbook="miaustico" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="river-stop reveal-up">
+            <div class="river-visual" data-jump-macbook="agentworld">
+              <img src="./apps/agentworld/shots/launcher.webp" alt="AgentWorld en macOS" data-es-alt="AgentWorld en macOS" data-en-alt="AgentWorld on macOS" loading="lazy" />
+            </div>
+            <div class="river-node-col"><span class="river-node-dot tabular">03</span></div>
+            <div class="river-copy">
+              <div class="river-context" data-es="OPEN SOURCE MIT · MACOS 13+" data-en="OPEN SOURCE MIT · MACOS 13+">OPEN SOURCE MIT · MACOS 13+</div>
+              <h3 class="river-title" data-es="AgentWorld — Varios agentes de código en paralelo" data-en="AgentWorld — Coding agents side by side">AgentWorld — Varios agentes de código en paralelo</h3>
+              <dl class="case-points">
+                <div class="case-row"><dt data-es="Problema" data-en="Problem">Problema</dt><dd data-es="Trabajar con varios agentes de código a la vez (Claude Code, Codex, Gemini CLI…) acaba en terminales sueltas y agentes que pisan los mismos archivos." data-en="Running several coding agents at once (Claude Code, Codex, Gemini CLI…) means scattered terminals and agents editing the same files.">Trabajar con varios agentes de código a la vez (Claude Code, Codex, Gemini CLI…) acaba en terminales sueltas y agentes que pisan los mismos archivos.</dd></div>
+                <div class="case-row"><dt data-es="Qué hice" data-en="What I did">Qué hice</dt><dd data-es="Una app nativa de macOS en Swift 6 y SwiftUI que ejecuta hasta 9 agentes en cuadrícula, aísla cada uno en un git worktree con un clic y comparte memoria en Markdown a través de MCP." data-en="A native macOS app in Swift 6 and SwiftUI that runs up to 9 agents in a grid, isolates each one in a git worktree with one click and shares Markdown memory over MCP.">Una app nativa de macOS en Swift 6 y SwiftUI que ejecuta hasta 9 agentes en cuadrícula, aísla cada uno en un git worktree con un clic y comparte memoria en Markdown a través de MCP.</dd></div>
+                <div class="case-row"><dt data-es="Resultado" data-en="Result">Resultado</dt><dd data-es="Publicada como open source (MIT), sin telemetría, con inspector del coste en tokens de las skills y mapa de dependencias del repositorio." data-en="Released as open source (MIT), no telemetry, with a token-cost inspector for skills and a repository dependency map.">Publicada como open source (MIT), sin telemetría, con inspector del coste en tokens de las skills y mapa de dependencias del repositorio.</dd></div>
+              </dl>
               <div class="tag-row">
                 <span class="tech-pill">Swift 6</span><span class="tech-pill">SwiftUI</span><span class="tech-pill">SwiftTerm</span><span class="tech-pill">git worktrees</span><span class="tech-pill">MCP</span>
               </div>
               <div class="action-row">
-                <button type="button" class="pill-action solid" data-jump-macbook="agentworld">Abrir en MacBook ↑</button>
-                <a href="./agentworld/index.html" class="pill-action">Web del producto ↗</a>
-                <a href="https://github.com/rogergongas8/AgentWorld" target="_blank" rel="noopener noreferrer" class="pill-action">GitHub ↗</a>
+                <a href="https://github.com/rogergongas8/AgentWorld" target="_blank" rel="noopener noreferrer" class="pill-action solid" data-es="GitHub ↗" data-en="GitHub ↗">GitHub ↗</a>
+                <a href="./agentworld/index.html" class="pill-action" data-es="Web del producto" data-en="Product site">Web del producto</a>
+                <button type="button" class="pill-action mb-only" data-jump-macbook="agentworld" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</button>
               </div>
             </div>
           </article>
 
-          <!-- Stop 03: BcnMap -->
-          <article class="river-stop reveal-up">
+          <article class="river-stop reverse reveal-up">
             <div class="river-visual" data-jump-macbook="bcnmap">
-              <img src="./assets/shots/bcnmap.webp" alt="BcnMap Barcelona Live" loading="lazy" />
+              <img src="./assets/shots/bcnmap.webp" alt="BcnMap: mapa de movilidad de Barcelona" data-es-alt="BcnMap: mapa de movilidad de Barcelona" data-en-alt="BcnMap: Barcelona mobility map" loading="lazy" />
             </div>
-            <div class="river-node-col"><span class="river-node-dot tabular">03</span></div>
+            <div class="river-node-col"><span class="river-node-dot tabular">04</span></div>
             <div class="river-copy">
-              <div class="river-context">TMB · BICING · 2.674 PARADAS Y 226 LÍNEAS DE BUS</div>
-              <h3 class="river-title">BcnMap — Movilidad real de Barcelona + IA</h3>
-              <p class="river-desc"
-                 data-es="Mapa nocturno («Ciutat de nit») en catalán, castellano e inglés con React 18, MapLibre GL, deck.gl y backend en Laravel 11 + Reverb WebSockets + PostgreSQL + Redis. Con cada consulta («tengo que estar en el Park Güell en 20 min y odio el calor»), Groq recibe incidencias del metro, salidas cada 30 s, bicis/anclajes libres de Bicing, clima OpenWeather y calidad del aire AQICN, y puntúa 5 modos en paralelo con Valhalla y routers propios de metro y bus."
-                 data-en="Trilingual night map of Barcelona built with React 18, MapLibre GL, deck.gl, and Laravel 11 + Reverb WebSockets + PostgreSQL + Redis. Feeds live TMB metro disruptions, 30s train departures, Bicing bikes/docks, weather, and air quality into Groq + Valhalla + custom metro & bus routers (2,674 stops, 226 lines).">
-                Mapa nocturno («Ciutat de nit») en catalán, castellano e inglés con React 18, MapLibre GL, deck.gl y backend en Laravel 11 + Reverb WebSockets + PostgreSQL + Redis. Con cada consulta («tengo que estar en el Park Güell en 20 min y odio el calor»), Groq recibe incidencias del metro, salidas cada 30 s, bicis/anclajes libres de Bicing, clima OpenWeather y calidad del aire AQICN, y puntúa 5 modos en paralelo con Valhalla y routers propios de metro y bus.
-              </p>
+              <div class="river-context" data-es="TMB · BICING · TIEMPO REAL" data-en="TMB · BICING · REAL TIME">TMB · BICING · TIEMPO REAL</div>
+              <h3 class="river-title" data-es="BcnMap — Cómo moverse por Barcelona ahora" data-en="BcnMap — Getting around Barcelona right now">BcnMap — Cómo moverse por Barcelona ahora</h3>
+              <dl class="case-points">
+                <div class="case-row"><dt data-es="Problema" data-en="Problem">Problema</dt><dd data-es="Para moverte por Barcelona tienes que mirar varias apps: metro, bus, Bicing y el tiempo." data-en="Getting around Barcelona means checking several apps: metro, bus, Bicing and the weather.">Para moverte por Barcelona tienes que mirar varias apps: metro, bus, Bicing y el tiempo.</dd></div>
+                <div class="case-row"><dt data-es="Qué hice" data-en="What I did">Qué hice</dt><dd data-es="Un mapa en tiempo real (React 18, MapLibre, deck.gl; Laravel 11 + Reverb) que junta incidencias del metro, salidas cada 30 s, Bicing, clima y calidad del aire. A partir de una frase, Groq puntúa 5 formas de llegar." data-en="A real-time map (React 18, MapLibre, deck.gl; Laravel 11 + Reverb) that combines metro disruptions, departures every 30 s, Bicing, weather and air quality. From one sentence, Groq scores 5 ways to get there.">Un mapa en tiempo real (React 18, MapLibre, deck.gl; Laravel 11 + Reverb) que junta incidencias del metro, salidas cada 30 s, Bicing, clima y calidad del aire. A partir de una frase, Groq puntúa 5 formas de llegar.</dd></div>
+                <div class="case-row"><dt data-es="Resultado" data-en="Result">Resultado</dt><dd data-es="En producción, en catalán, castellano e inglés, con 2.674 paradas y 226 líneas de bus." data-en="Live in Catalan, Spanish and English, covering 2,674 stops and 226 bus lines.">En producción, en catalán, castellano e inglés, con 2.674 paradas y 226 líneas de bus.</dd></div>
+              </dl>
               <div class="tag-row">
                 <span class="tech-pill">React 18</span><span class="tech-pill">MapLibre · deck.gl</span><span class="tech-pill">Laravel 11 · Reverb</span><span class="tech-pill">Valhalla</span><span class="tech-pill">Groq</span><span class="tech-pill">PostgreSQL · Redis</span>
               </div>
               <div class="action-row">
-                <a href="https://bcnmap.vercel.app" target="_blank" rel="noopener noreferrer" class="pill-action solid">bcnmap.vercel.app ↗</a>
-                <button type="button" class="pill-action" data-jump-macbook="bcnmap">Usar dentro del MacBook ↑</button>
+                <a href="https://bcnmap.vercel.app" target="_blank" rel="noopener noreferrer" class="pill-action solid" data-es="bcnmap.vercel.app ↗" data-en="bcnmap.vercel.app ↗">bcnmap.vercel.app ↗</a>
+                <button type="button" class="pill-action mb-only" data-jump-macbook="bcnmap" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</button>
               </div>
             </div>
           </article>
 
-          <!-- Stop 04: Casete + SignCraft -->
-          <article class="river-stop reverse reveal-up">
-            <div class="river-visual" data-jump-macbook="signcraft">
-              <img src="./assets/shots/signcraft.webp" alt="SignCraft Interactive Proposals" loading="lazy" />
-            </div>
-            <div class="river-node-col"><span class="river-node-dot tabular">04</span></div>
-            <div class="river-copy">
-              <div class="river-context">SAAS CON STRIPE &amp; UTILIDAD MACOS 14+</div>
-              <h3 class="river-title">SignCraft &amp; Casete Dynamic Notch</h3>
-              <p class="river-desc"
-                 data-es="SignCraft (Nuxt 3, Vue 3, Tailwind v4, Neon Serverless Postgres, Drizzle ORM, Stripe y Gemini) convierte tus notas de reunión en propuestas web interactivas donde el cliente activa o desactiva alcance, ve recalcular el precio al instante y firma desde el móvil. Casete (SwiftUI + AppKit NSPanel + EventKit, cero Electron) vive oculto en el notch del MacBook controlando Spotify/Music vía AppleScript con color extraído de la carátula, bandeja de archivos entre todos los escritorios (Spaces), calendario local y atajos."
-                 data-en="SignCraft (Nuxt 3, Vue 3, Neon Serverless Postgres, Drizzle ORM, Stripe, Gemini) turns raw project notes into interactive web proposals with live package toggling and mobile signing. Casete (SwiftUI + AppKit NSPanel + EventKit, zero Electron) turns the physical MacBook notch into off-main-thread Spotify/Music controls, a cross-Space File Shelf, EventKit calendar, and system shortcuts.">
-                SignCraft (Nuxt 3, Vue 3, Tailwind v4, Neon Serverless Postgres, Drizzle ORM, Stripe y Gemini) convierte tus notas de reunión en propuestas web interactivas donde el cliente activa o desactiva alcance, ve recalcular el precio al instante y firma desde el móvil. Casete (SwiftUI + AppKit NSPanel + EventKit, cero Electron) vive oculto en el notch del MacBook controlando Spotify/Music vía AppleScript con color extraído de la carátula, bandeja de archivos entre todos los escritorios (Spaces), calendario local y atajos.
-              </p>
-              <div class="tag-row">
-                <span class="tech-pill">Nuxt 3 · Vue 3</span><span class="tech-pill">Neon · Drizzle ORM</span><span class="tech-pill">Stripe · Gemini</span><span class="tech-pill">SwiftUI · AppKit · EventKit</span>
-              </div>
-              <div class="action-row">
-                <a href="https://signcraft-mu.vercel.app" target="_blank" rel="noopener noreferrer" class="pill-action solid">SignCraft Live ↗</a>
-                <a href="./casete/index.html" class="pill-action">Web de Casete ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Stop 05: Miaustico & KPG Clients -->
           <article class="river-stop reveal-up">
-            <div class="river-visual" data-jump-macbook="miaustico">
-              <img src="./assets/shots/miaustico.webp" alt="Miaustico para clientes" loading="lazy" />
+            <div class="river-visual" data-jump-macbook="signcraft">
+              <img src="./assets/shots/signcraft.webp" alt="SignCraft: propuesta interactiva" data-es-alt="SignCraft: propuesta interactiva" data-en-alt="SignCraft: interactive proposal" loading="lazy" />
             </div>
             <div class="river-node-col"><span class="river-node-dot tabular">05</span></div>
             <div class="river-copy">
-              <div class="river-context">CLIENTES REALES · 2 UNIVERSIDADES &amp; E-COMMERCE</div>
-              <h3 class="river-title">Miaustico (BSP) &amp; KPG Race Parts</h3>
-              <p class="river-desc"
-                 data-es="Miaustico (miaustico.com · Next.js 16 App Router, React 19, TypeScript estricto, Supabase Realtime y Zustand): creada junto a una diseñadora instruccional y utilizada ya en dos programas universitarios de idiomas, con acceso sin email (usuario + PIN de 4 dígitos), 1.250 ejercicios controlados de contraste verbal y salas multijugador Battle de hasta 10 alumnos. KPG Race Parts (kpgraceparts.es): tienda de recambios de competición sobre Shopify Horizon 4.4 con 9 secciones propias en Liquid, JS y CSS (kpg-hero, kpg-product-tabs, kpg-before-after, kpg-mega…)."
-                 data-en="Miaustico (miaustico.com · Next.js 16, React 19, strict TypeScript, Supabase Realtime, Zustand): built with a learning-experience designer and already used across two university language programmes, featuring 4-digit PIN login, 1,250 controlled verb drills, and 10-player live Battle rooms. KPG Race Parts (kpgraceparts.es): custom Shopify Horizon 4.4 motorsport store with 9 bespoke Liquid/JS sections.">
-                Miaustico (miaustico.com · Next.js 16 App Router, React 19, TypeScript estricto, Supabase Realtime y Zustand): creada junto a una diseñadora instruccional y utilizada ya en dos programas universitarios de idiomas, con acceso sin email (usuario + PIN de 4 dígitos), 1.250 ejercicios controlados de contraste verbal y salas multijugador Battle de hasta 10 alumnos. KPG Race Parts (kpgraceparts.es): tienda de recambios de competición sobre Shopify Horizon 4.4 con 9 secciones propias en Liquid, JS y CSS (kpg-hero, kpg-product-tabs, kpg-before-after, kpg-mega…).
-              </p>
+              <div class="river-context" data-es="SAAS · NUXT 3 · STRIPE" data-en="SAAS · NUXT 3 · STRIPE">SAAS · NUXT 3 · STRIPE</div>
+              <h3 class="river-title" data-es="SignCraft — Propuestas que el cliente ajusta y firma" data-en="SignCraft — Proposals clients adjust and sign">SignCraft — Propuestas que el cliente ajusta y firma</h3>
+              <dl class="case-points">
+                <div class="case-row"><dt data-es="Problema" data-en="Problem">Problema</dt><dd data-es="Las propuestas comerciales en PDF son estáticas: cada cambio de alcance obliga a rehacer el presupuesto." data-en="PDF proposals are static: every change in scope means redoing the quote.">Las propuestas comerciales en PDF son estáticas: cada cambio de alcance obliga a rehacer el presupuesto.</dd></div>
+                <div class="case-row"><dt data-es="Qué hice" data-en="What I did">Qué hice</dt><dd data-es="Un SaaS en Nuxt 3, Neon y Drizzle que convierte notas de reunión en una propuesta web con Gemini. El cliente activa o quita partes y ve el precio recalculado al instante." data-en="A SaaS in Nuxt 3, Neon and Drizzle that turns meeting notes into a web proposal with Gemini. The client toggles parts on or off and sees the price update instantly.">Un SaaS en Nuxt 3, Neon y Drizzle que convierte notas de reunión en una propuesta web con Gemini. El cliente activa o quita partes y ve el precio recalculado al instante.</dd></div>
+                <div class="case-row"><dt data-es="Resultado" data-en="Result">Resultado</dt><dd data-es="El cliente firma desde el móvil y paga con Stripe en el mismo flujo." data-en="The client signs from their phone and pays with Stripe in the same flow.">El cliente firma desde el móvil y paga con Stripe en el mismo flujo.</dd></div>
+              </dl>
               <div class="tag-row">
-                <span class="tech-pill">Next.js 16 · React 19</span><span class="tech-pill">TypeScript · Zustand</span><span class="tech-pill">Supabase Realtime</span><span class="tech-pill">Shopify Horizon · Liquid</span>
+                <span class="tech-pill">Nuxt 3 · Vue 3</span><span class="tech-pill">Neon · Drizzle ORM</span><span class="tech-pill">Stripe · Gemini</span>
               </div>
               <div class="action-row">
-                <a href="https://www.miaustico.com" target="_blank" rel="noopener noreferrer" class="pill-action solid">miaustico.com ↗</a>
-                <a href="https://kpgraceparts.es" target="_blank" rel="noopener noreferrer" class="pill-action">kpgraceparts.es ↗</a>
+                <a href="https://signcraft-mu.vercel.app" target="_blank" rel="noopener noreferrer" class="pill-action solid" data-es="Abrir SignCraft ↗" data-en="Open SignCraft ↗">Abrir SignCraft ↗</a>
+                <button type="button" class="pill-action mb-only" data-jump-macbook="signcraft" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="river-stop reverse reveal-up">
+            <div class="river-visual" data-jump-macbook="casete">
+              <img src="./assets/shots/casete.gif" alt="Casete en el notch del MacBook" data-es-alt="Casete en el notch del MacBook" data-en-alt="Casete in the MacBook notch" loading="lazy" />
+            </div>
+            <div class="river-node-col"><span class="river-node-dot tabular">06</span></div>
+            <div class="river-copy">
+              <div class="river-context" data-es="APP NATIVA · MACOS 14+" data-en="NATIVE APP · MACOS 14+">APP NATIVA · MACOS 14+</div>
+              <h3 class="river-title" data-es="Casete — El notch del MacBook, útil" data-en="Casete — Putting the MacBook notch to work">Casete — El notch del MacBook, útil</h3>
+              <dl class="case-points">
+                <div class="case-row"><dt data-es="Problema" data-en="Problem">Problema</dt><dd data-es="El notch del MacBook es espacio muerto en la pantalla." data-en="The MacBook notch is dead space on the screen.">El notch del MacBook es espacio muerto en la pantalla.</dd></div>
+                <div class="case-row"><dt data-es="Qué hice" data-en="What I did">Qué hice</dt><dd data-es="Una utilidad nativa en SwiftUI y AppKit (sin Electron) que convierte el notch en un panel con controles de Spotify y Music, bandeja de archivos entre escritorios, calendario y atajos." data-en="A native SwiftUI and AppKit utility (no Electron) that turns the notch into a panel with Spotify and Music controls, a file shelf across desktops, calendar and shortcuts.">Una utilidad nativa en SwiftUI y AppKit (sin Electron) que convierte el notch en un panel con controles de Spotify y Music, bandeja de archivos entre escritorios, calendario y atajos.</dd></div>
+                <div class="case-row"><dt data-es="Resultado" data-en="Result">Resultado</dt><dd data-es="App ligera con web de producto propia; arriba puedes probar una recreación web en el notch del MacBook." data-en="A lightweight app with its own product site; you can try a web recreation in the MacBook notch above.">App ligera con web de producto propia; arriba puedes probar una recreación web en el notch del MacBook.</dd></div>
+              </dl>
+              <div class="tag-row">
+                <span class="tech-pill">SwiftUI</span><span class="tech-pill">AppKit</span><span class="tech-pill">EventKit</span><span class="tech-pill">AppleScript</span>
+              </div>
+              <div class="action-row">
+                <a href="./casete/index.html" class="pill-action solid" data-es="Web de Casete" data-en="Casete site">Web de Casete</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="river-stop reveal-up">
+            <div class="river-visual" data-jump-macbook="kpg">
+              <img src="./assets/shots/kpg.jpg" alt="KPG Race Parts: tienda Shopify" data-es-alt="KPG Race Parts: tienda Shopify" data-en-alt="KPG Race Parts: Shopify store" loading="lazy" />
+            </div>
+            <div class="river-node-col"><span class="river-node-dot tabular">07</span></div>
+            <div class="river-copy">
+              <div class="river-context" data-es="CLIENTE · E-COMMERCE SHOPIFY" data-en="CLIENT · SHOPIFY E-COMMERCE">CLIENTE · E-COMMERCE SHOPIFY</div>
+              <h3 class="river-title" data-es="KPG Race Parts — Tienda de recambios de competición" data-en="KPG Race Parts — Motorsport parts store">KPG Race Parts — Tienda de recambios de competición</h3>
+              <dl class="case-points">
+                <div class="case-row"><dt data-es="Problema" data-en="Problem">Problema</dt><dd data-es="Una tienda de recambios de competición necesitaba mostrar productos técnicos mejor de lo que permite una plantilla estándar." data-en="A motorsport parts shop needed to present technical products better than a stock theme allows.">Una tienda de recambios de competición necesitaba mostrar productos técnicos mejor de lo que permite una plantilla estándar.</dd></div>
+                <div class="case-row"><dt data-es="Qué hice" data-en="What I did">Qué hice</dt><dd data-es="Un tema sobre Shopify Horizon 4.4 con 9 secciones propias en Liquid, JS y CSS: hero, pestañas de producto, comparador antes/después y megamenú." data-en="A Shopify Horizon 4.4 theme with 9 custom sections in Liquid, JS and CSS: hero, product tabs, before/after slider and mega menu.">Un tema sobre Shopify Horizon 4.4 con 9 secciones propias en Liquid, JS y CSS: hero, pestañas de producto, comparador antes/después y megamenú.</dd></div>
+                <div class="case-row"><dt data-es="Resultado" data-en="Result">Resultado</dt><dd data-es="Tienda en producción en kpgraceparts.es." data-en="Store live at kpgraceparts.es.">Tienda en producción en kpgraceparts.es.</dd></div>
+              </dl>
+              <div class="tag-row">
+                <span class="tech-pill">Shopify Horizon</span><span class="tech-pill">Liquid</span><span class="tech-pill">JavaScript</span><span class="tech-pill">CSS</span>
+              </div>
+              <div class="action-row">
+                <a href="https://kpgraceparts.es" target="_blank" rel="noopener noreferrer" class="pill-action solid" data-es="kpgraceparts.es ↗" data-en="kpgraceparts.es ↗">kpgraceparts.es ↗</a>
+                <button type="button" class="pill-action mb-only" data-jump-macbook="kpg" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</button>
               </div>
             </div>
           </article>
@@ -659,9 +691,9 @@
       <div class="container">
         <div class="cv-open-header reveal-up">
           <div class="cv-person-lead">
-            <img src="./assets/roger.jpg" alt="Roger Gonzalbo Gaspar" class="cv-avatar-clean" />
+            <img src="./assets/roger.jpg" alt="Foto de Roger Gonzalbo Gaspar" data-es-alt="Foto de Roger Gonzalbo Gaspar" data-en-alt="Photo of Roger Gonzalbo Gaspar" class="cv-avatar-clean" />
             <div>
-              <div class="chapter-tag" style="margin-bottom:6px;" data-es="Trayectoria profesional y CV oficial" data-en="Professional career &amp; official CV">Trayectoria profesional y CV oficial</div>
+              <div class="chapter-tag" style="margin-bottom:6px;" data-es="Trayectoria y CV" data-en="Career &amp; CV">Trayectoria y CV</div>
               <h2 class="editorial-h2" id="cvHeading" style="margin-bottom:6px;">Roger Gonzalbo Gaspar</h2>
               <div style="font-size:16px;font-weight:700;color:var(--ink);margin-bottom:8px;"
                    data-es="Software Engineer | Desarrollador Full Stack (Laravel, Vue.js, React) | Integración de IA"
@@ -674,39 +706,47 @@
                 Software Engineer en Quadis, grupo de concesionarios de automoción, donde desarrollo y mantengo las webs quadis.es, quadisdream.es y mercedesocasion.com con Laravel, PHP y Vue.js. 1,5 años de experiencia en desarrollo web full stack e ingeniería de datos (pipelines con Kestra, Python, SQL, Oracle y Snowflake). Integro soluciones de inteligencia artificial (LLM) en productos digitales.
               </p>
               <div class="tag-row" style="margin-bottom:0;">
-                <span class="tech-pill">Barcelona, España</span>
-                <button type="button" class="tech-pill copy-email-btn" style="cursor:pointer;color:var(--ink);">roger.gonzalbo8@gmail.com ⧉</button>
+                <span class="tech-pill" data-es="Barcelona, España" data-en="Barcelona, Spain">Barcelona, España</span>
+                <a href="mailto:roger.gonzalbo8@gmail.com" class="tech-pill" style="color:var(--ink);">roger.gonzalbo8@gmail.com</a>
                 <a href="https://www.linkedin.com/in/rogergongas8" target="_blank" rel="noopener noreferrer" class="tech-pill" style="color:var(--accent);">linkedin.com/in/rogergongas8 ↗</a>
               </div>
             </div>
           </div>
 
-          <div class="action-row">
-            <a href="./assets/cv/Roger_Gonzalbo_CV_es_Design.pdf" download class="pill-action solid">↓ CV Diseño (ES)</a>
-            <a href="./assets/cv/Roger_Gonzalbo_CV_en_Design.pdf" download class="pill-action">Design CV (EN)</a>
-            <a href="./assets/cv/Roger_Gonzalbo_CV_es_ATS.pdf" download class="pill-action">ATS (ES)</a>
-            <a href="./assets/cv/Roger_Gonzalbo_CV_en_ATS.pdf" download class="pill-action">ATS (EN)</a>
+          <div class="cv-download">
+            <a href="./assets/cv/Roger_Gonzalbo_CV_es_Design.pdf" download class="pill-action solid"
+               data-es-href="./assets/cv/Roger_Gonzalbo_CV_es_Design.pdf" data-en-href="./assets/cv/Roger_Gonzalbo_CV_en_Design.pdf"
+               data-es="↓ Descargar CV (PDF)" data-en="↓ Download CV (PDF)">↓ Descargar CV (PDF)</a>
+            <details class="cv-more">
+              <summary data-es="Más formatos" data-en="More formats">Más formatos</summary>
+              <ul>
+                <li><a href="./assets/cv/Roger_Gonzalbo_CV_es_Design.pdf" download><span data-es="CV diseño · Español" data-en="Designed CV · Spanish">CV diseño · Español</span></a></li>
+                <li><a href="./assets/cv/Roger_Gonzalbo_CV_en_Design.pdf" download><span data-es="CV diseño · Inglés" data-en="Designed CV · English">CV diseño · Inglés</span></a></li>
+                <li><a href="./assets/cv/Roger_Gonzalbo_CV_es_ATS.pdf" download><span data-es="Texto plano para ATS · Español" data-en="Plain ATS version · Spanish">Texto plano para ATS · Español</span></a></li>
+                <li><a href="./assets/cv/Roger_Gonzalbo_CV_en_ATS.pdf" download><span data-es="Texto plano para ATS · Inglés" data-en="Plain ATS version · English">Texto plano para ATS · Inglés</span></a></li>
+              </ul>
+            </details>
           </div>
         </div>
 
         <div class="winding-cv-layout reveal-up">
           <!-- Winding S-Curve Station Track -->
-          <div class="stations-track" role="tablist" aria-label="Estaciones de la trayectoria">
+          <div class="stations-track" role="tablist" aria-label="Etapas de la trayectoria" data-es-aria-label="Etapas de la trayectoria" data-en-aria-label="Career stages">
             <svg class="stations-svg-curve" viewBox="0 0 440 620" preserveAspectRatio="none" aria-hidden="true">
               <path d="M 90 36 C 340 85, 100 175, 340 230 C 100 295, 340 385, 100 445 C 340 505, 160 565, 310 595"
                     fill="none" stroke="var(--spine-line)" stroke-width="2.5" stroke-dasharray="6 6" />
             </svg>
 
-            <button type="button" class="station-node active" data-cv-box="quadis-se" role="tab" aria-selected="true">
+            <button type="button" class="station-node active" data-cv-box="quadis-se" role="tab" id="tab-quadis-se" aria-controls="cvStageCard" aria-selected="true" tabindex="0">
               <span class="station-num">01</span>
               <span class="station-meta">
-                <span class="station-date tabular">06/2026 – ACTUALIDAD · QUADIS</span>
+                <span class="station-date tabular" data-es="06/2026 – ACTUALIDAD · QUADIS" data-en="06/2026 – PRESENT · QUADIS">06/2026 – ACTUALIDAD · QUADIS</span>
                 <span class="station-title" style="display:block;">Software Engineer</span>
                 <span class="station-sub" style="display:block;">PHP, Laravel, JavaScript, Vue.js &amp; LLMs</span>
               </span>
             </button>
 
-            <button type="button" class="station-node" data-cv-box="quadis-data" role="tab" aria-selected="false">
+            <button type="button" class="station-node" data-cv-box="quadis-data" role="tab" id="tab-quadis-data" aria-controls="cvStageCard" aria-selected="false" tabindex="-1">
               <span class="station-num">02</span>
               <span class="station-meta">
                 <span class="station-date tabular">06/2025 – 05/2026 · QUADIS</span>
@@ -715,60 +755,60 @@
               </span>
             </button>
 
-            <button type="button" class="station-node" data-cv-box="ai-arch" role="tab" aria-selected="false">
+            <button type="button" class="station-node" data-cv-box="ai-arch" role="tab" id="tab-ai-arch" aria-controls="cvStageCard" aria-selected="false" tabindex="-1">
               <span class="station-num">03</span>
               <span class="station-meta">
-                <span class="station-date tabular">4× ANTHROPIC CERTIFIED · 2026</span>
-                <span class="station-title" style="display:block;">Inteligencia Artificial &amp; MCP</span>
+                <span class="station-date tabular" data-es="IA APLICADA · 2026" data-en="APPLIED AI · 2026">IA APLICADA · 2026</span>
+                <span class="station-title" style="display:block;" data-es="Inteligencia artificial y MCP" data-en="Artificial intelligence &amp; MCP">Inteligencia artificial y MCP</span>
                 <span class="station-sub" style="display:block;">Claude, Bedrock, MCP, Ollama, Groq, Gemini</span>
               </span>
             </button>
 
-            <button type="button" class="station-node" data-cv-box="beyond-quadis" role="tab" aria-selected="false">
+            <button type="button" class="station-node" data-cv-box="beyond-quadis" role="tab" id="tab-beyond-quadis" aria-controls="cvStageCard" aria-selected="false" tabindex="-1">
               <span class="station-num">04</span>
               <span class="station-meta">
-                <span class="station-date tabular">PRODUCTOS PROPIOS &amp; CLIENTES</span>
-                <span class="station-title" style="display:block;">Fuera de Quadis: macOS, SaaS &amp; clientes</span>
+                <span class="station-date tabular" data-es="PRODUCTOS PROPIOS Y CLIENTES" data-en="OWN PRODUCTS &amp; CLIENTS">PRODUCTOS PROPIOS Y CLIENTES</span>
+                <span class="station-title" style="display:block;" data-es="Fuera de Quadis: macOS, SaaS y clientes" data-en="Beyond Quadis: macOS, SaaS &amp; clients">Fuera de Quadis: macOS, SaaS y clientes</span>
                 <span class="station-sub" style="display:block;">Swift 6, SwiftUI, React/Next.js, Nuxt, Shopify</span>
               </span>
             </button>
 
-            <button type="button" class="station-node" data-cv-box="motogp" role="tab" aria-selected="false">
+            <button type="button" class="station-node" data-cv-box="motogp" role="tab" id="tab-motogp" aria-controls="cvStageCard" aria-selected="false" tabindex="-1">
               <span class="station-num">05</span>
               <span class="station-meta">
-                <span class="station-date tabular">03/2019 – 12/2024 · 6 TEMPORADAS</span>
-                <span class="station-title" style="display:block;">MotoGP JuniorGP Mechanic</span>
+                <span class="station-date tabular" data-es="03/2019 – 12/2024 · 6 TEMPORADAS" data-en="03/2019 – 12/2024 · 6 SEASONS">03/2019 – 12/2024 · 6 TEMPORADAS</span>
+                <span class="station-title" style="display:block;" data-es="Mecánico en MotoGP JuniorGP" data-en="MotoGP JuniorGP Mechanic">Mecánico en MotoGP JuniorGP</span>
                 <span class="station-sub" style="display:block;">MotoGP Sports Entertainment Group</span>
               </span>
             </button>
 
-            <button type="button" class="station-node" data-cv-box="edu-certs" role="tab" aria-selected="false">
+            <button type="button" class="station-node" data-cv-box="edu-certs" role="tab" id="tab-edu-certs" aria-controls="cvStageCard" aria-selected="false" tabindex="-1">
               <span class="station-num">06</span>
               <span class="station-meta">
-                <span class="station-date tabular">MONLAU · CREDENCIALES · IDIOMAS</span>
-                <span class="station-title" style="display:block;">Educación, Figma UX/UI &amp; Idiomas</span>
-                <span class="station-sub" style="display:block;">CFGS DAM · Motorsport · ES/CA nativos · EN B2</span>
+                <span class="station-date tabular" data-es="MONLAU · CURSOS · IDIOMAS" data-en="MONLAU · COURSES · LANGUAGES">MONLAU · CURSOS · IDIOMAS</span>
+                <span class="station-title" style="display:block;" data-es="Formación, Figma UX/UI e idiomas" data-en="Education, Figma UX/UI &amp; languages">Formación, Figma UX/UI e idiomas</span>
+                <span class="station-sub" style="display:block;" data-es="CFGS DAM · Motorsport · ES/CA nativos · EN B2" data-en="CFGS DAM · Motorsport · ES/CA native · EN B2">CFGS DAM · Motorsport · ES/CA nativos · EN B2</span>
               </span>
             </button>
           </div>
 
           <!-- Sticky Focused Single-Column Reader -->
           <div class="cv-reader-sticky">
-            <article class="cv-reader-card" id="cvStageCard" role="tabpanel" aria-live="polite"></article>
+            <article class="cv-reader-card" id="cvStageCard" role="tabpanel" aria-labelledby="tab-quadis-se" tabindex="0"></article>
           </div>
         </div>
 
         <!-- COMPLETE SCANNABLE TECHNICAL SKILLS, CERTIFICATIONS & EDUCATION STRIP (FROM OFFICIAL DESKTOP CV) -->
         <div class="editorial-three-streams reveal-up" style="max-width:none;margin-top:72px;">
           <div class="stream-col">
-            <h3 data-es="Habilidades Técnicas (CV Oficial)" data-en="Technical Skills (Official CV)">Habilidades Técnicas (CV Oficial)</h3>
+            <h3 data-es="Habilidades técnicas" data-en="Technical skills">Habilidades técnicas</h3>
             <p style="margin-bottom:10px;"><strong style="color:var(--ink);">Frontend:</strong> Vue.js, React, Next.js, Nuxt, JavaScript, TypeScript, HTML, CSS, Tailwind CSS, Shopify (Liquid), UX/UI, Figma.</p>
-            <p style="margin-bottom:10px;"><strong style="color:var(--ink);">Backend y datos:</strong> PHP, Laravel, APIs REST, Python, SQL, Supabase (PostgreSQL), Neon + Drizzle, Oracle, Snowflake, Kestra, Redis.</p>
-            <p><strong style="color:var(--ink);">IA, macOS &amp; DevOps:</strong> LLMs, Claude, Claude Code, Amazon Bedrock, MCP, Prompt Engineering, Swift 6, SwiftUI, AppKit, Git, GitHub, Docker, Azure, Vercel, Linux, Windows Server (Active Directory).</p>
+            <p style="margin-bottom:10px;"><strong style="color:var(--ink);" data-es="Backend y datos:" data-en="Backend &amp; data:">Backend y datos:</strong> PHP, Laravel, APIs REST, Python, SQL, Supabase (PostgreSQL), Neon + Drizzle, Oracle, Snowflake, Kestra, Redis.</p>
+            <p><strong style="color:var(--ink);" data-es="IA, macOS y DevOps:" data-en="AI, macOS &amp; DevOps:">IA, macOS y DevOps:</strong> LLMs, Claude, Claude Code, Amazon Bedrock, MCP, Prompt Engineering, Swift 6, SwiftUI, AppKit, Git, GitHub, Docker, Azure, Vercel, Linux, Windows Server (Active Directory).</p>
           </div>
 
           <div class="stream-col">
-            <h3 data-es="Certificaciones Oficiales (2025–2026)" data-en="Official Certifications (2025–2026)">Certificaciones Oficiales (2025–2026)</h3>
+            <h3 data-es="Cursos y certificados (2025–2026)" data-en="Courses &amp; certificates (2025–2026)">Cursos y certificados (2025–2026)</h3>
             <p style="margin-bottom:8px;">• <strong style="color:var(--ink);">Claude with Amazon Bedrock</strong> — Anthropic (2026)</p>
             <p style="margin-bottom:8px;">• <strong style="color:var(--ink);">Model Context Protocol: Advanced Topics</strong> — Anthropic (2026)</p>
             <p style="margin-bottom:8px;">• <strong style="color:var(--ink);">Claude Code 101</strong> &amp; <strong style="color:var(--ink);">Introduction to Claude Cowork</strong> — Anthropic (2026)</p>
@@ -780,7 +820,7 @@
             <h3 data-es="Educación e Idiomas" data-en="Education &amp; Languages">Educación e Idiomas</h3>
             <p style="margin-bottom:12px;"><strong style="color:var(--ink);">CFGS Desarrollo de Aplicaciones Multiplataforma (DAM)</strong><br/>Monlau Formación Profesional · Barcelona (2024 – 2026)</p>
             <p style="margin-bottom:12px;"><strong style="color:var(--ink);">CFGM Mecánica y Técnico en Mecánica de Competición</strong><br/>Monlau Formación Profesional y Motorsport · Barcelona (2016 – 2019)</p>
-            <p><strong style="color:var(--ink);">Idiomas:</strong> Español (nativo) · Catalán (nativo) · Inglés (B2 — competencia profesional).</p>
+            <p data-es-html="&lt;strong style=&quot;color:var(--ink);&quot;&gt;Idiomas:&lt;/strong&gt; Español (nativo) · Catalán (nativo) · Inglés (B2, competencia profesional)." data-en-html="&lt;strong style=&quot;color:var(--ink);&quot;&gt;Languages:&lt;/strong&gt; Spanish (native) · Catalan (native) · English (B2, professional working proficiency)."><strong style="color:var(--ink);">Idiomas:</strong> Español (nativo) · Catalán (nativo) · Inglés (B2, competencia profesional).</p>
           </div>
         </div>
       </div>
@@ -790,13 +830,16 @@
   <footer class="site-footer" id="contact">
     <div class="container footer-inner">
       <div>
-        <h2 class="footer-cta-title" data-es-html="¿Hablamos de tu próximo <em>producto?</em>" data-en-html="Let’s talk about your next <em>product.</em>">
-          ¿Hablamos de tu próximo <em>producto?</em>
+        <h2 class="footer-cta-title" data-es-html="¿Tienes un puesto o un proyecto en mente? <em>Hablemos.</em>" data-en-html="Got a role or a project in mind? <em>Let’s talk.</em>">
+          ¿Tienes un puesto o un proyecto en mente? <em>Hablemos.</em>
         </h2>
-        <p style="margin:0;color:var(--muted);font-size:15px;">Barcelona, España · roger.gonzalbo8@gmail.com</p>
+        <p style="margin:0;color:var(--muted);font-size:15px;"><span data-es="Barcelona, España" data-en="Barcelona, Spain">Barcelona, España</span> · <a href="mailto:roger.gonzalbo8@gmail.com" class="footer-mail">roger.gonzalbo8@gmail.com</a></p>
       </div>
       <div class="action-row">
-        <button type="button" class="btn-primary-pill copy-email-btn" style="min-height:46px;">
+        <a href="mailto:roger.gonzalbo8@gmail.com" class="btn-primary-pill" style="min-height:46px;">
+          <span data-es="Escríbeme" data-en="Email me">Escríbeme</span>
+        </a>
+        <button type="button" class="btn-secondary-pill copy-email-btn" style="min-height:46px;">
           <span data-es="Copiar email" data-en="Copy email">Copiar email</span>
         </button>
         <a href="https://www.linkedin.com/in/rogergongas8" target="_blank" rel="noopener noreferrer" class="btn-secondary-pill">LinkedIn ↗</a>
@@ -813,6 +856,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
-  <script src="./assets/js/site.js?v=9e2cfc46"></script>
+  <script src="./assets/js/site.js?v=b32b2f15"></script>
 </body>
 </html>
