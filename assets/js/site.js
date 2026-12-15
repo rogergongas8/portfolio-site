@@ -1301,29 +1301,80 @@
         const st = cvStations[key];
         if (!st || !cvStageCard) return;
         const d = st[currentLang] || st.es;
-        cvStageCard.innerHTML = `
+        cvStageCard.innerHTML = `<div class="reader-inner">
           <div class="reader-kicker">${d.kicker}</div>
           <h3 class="reader-title">${d.title}</h3>
           <div class="reader-period tabular">${d.period}</div>
           <p class="reader-summary">${d.summary}</p>
           <ul class="reader-bullets">${d.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
           <div class="tag-row" style="margin-bottom:0;">${d.tags.map(t => `<span class="tech-pill">${t}</span>`).join('')}</div>
-        `;
+        </div>`;
       }
 
-      function syncStationNodes(key, focusKey) {
-        const tabKey = key || focusKey;
+      function syncStationNodes(key) {
         document.querySelectorAll('.station-node').forEach(btn => {
           const on = btn.dataset.cvBox === key;
           btn.classList.toggle('active', on);
           btn.setAttribute('aria-selected', String(on));
-          btn.tabIndex = btn.dataset.cvBox === tabKey ? 0 : -1;
+          btn.tabIndex = on ? 0 : -1;
         });
         if (key && cvStageCard) cvStageCard.setAttribute('aria-labelledby', `tab-${key}`);
       }
 
+      /* Station swap: the card stays in place. The old text fades out, the card
+         eases to the new height and the new text fades in. Rapid clicks cancel
+         the running swap and start from whatever is on screen. */
+      let cvSwapId = 0;
+      function swapStation(key) {
+        const card = cvStageCard;
+        const id = ++cvSwapId;
+        if (prefersReduced || !card.animate) { renderStation(key); return; }
+        card.getAnimations({ subtree: true }).forEach(a => a.cancel());
+        const fromH = card.getBoundingClientRect().height;
+        card.style.height = `${fromH}px`;
+        card.style.overflow = 'hidden';
+        const oldInner = card.querySelector('.reader-inner');
+        const fadeOut = oldInner
+          ? oldInner.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-6px)' }],
+              { duration: 130, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }).finished.catch(() => {})
+          : Promise.resolve();
+        fadeOut.then(() => {
+          if (id !== cvSwapId) return;
+          renderStation(key);
+          card.style.height = 'auto';
+          const toH = card.getBoundingClientRect().height;
+          card.style.height = `${fromH}px`;
+          const inner = card.querySelector('.reader-inner');
+          inner.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+            { duration: 240, delay: 40, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' });
+          card.animate([{ height: `${fromH}px` }, { height: `${toH}px` }],
+            { duration: 280, easing: 'cubic-bezier(.16,1,.3,1)' })
+            .finished.catch(() => {}).then(() => {
+              if (id !== cvSwapId) return;
+              card.style.height = '';
+              card.style.overflow = '';
+            });
+          card.style.height = `${toH}px`;
+        });
+      }
+
+      function selectStation(btn) {
+        const key = btn.dataset.cvBox;
+        if (!cvStations[key] || key === activeCvKey) return;
+        activeCvKey = key;
+        syncStationNodes(key);
+        swapStation(key);
+        /* On narrow screens the stations are a horizontal strip: keep the chosen one in view */
+        const track = btn.parentElement;
+        if (track && track.scrollWidth > track.clientWidth + 4) {
+          const left = btn.offsetLeft - (track.clientWidth - btn.offsetWidth) / 2;
+          track.scrollTo({ left: Math.max(0, left), behavior: prefersReduced ? 'auto' : 'smooth' });
+        }
+      }
+
       const stationNodes = [...document.querySelectorAll('.station-node')];
       stationNodes.forEach((btn, i) => {
+        btn.addEventListener('click', () => selectStation(btn));
         btn.addEventListener('keydown', (e) => {
           let j = null;
           if (e.key === 'ArrowDown' || e.key === 'ArrowRight') j = (i + 1) % stationNodes.length;
@@ -1332,36 +1383,8 @@
           else if (e.key === 'End') j = stationNodes.length - 1;
           if (j === null) return;
           e.preventDefault();
-          const target = stationNodes[j];
-          target.focus();
-          if (activeCvKey !== target.dataset.cvBox) target.click();
-        });
-      });
-
-      document.querySelectorAll('.station-node').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const newKey = btn.dataset.cvBox;
-          if (!cvStations[newKey]) return;
-
-          if (activeCvKey === newKey && !cvStageCard.classList.contains('collapsed')) {
-            flyGhostToRect(cvStageCard, btn, document.body);
-            cvStageCard.classList.add('collapsed');
-            activeCvKey = null;
-            syncStationNodes(null, newKey);
-            return;
-          }
-
-          const wasOpen = activeCvKey && !cvStageCard.classList.contains('collapsed');
-          if (wasOpen) {
-            const prevBtn = document.querySelector(`.station-node[data-cv-box="${activeCvKey}"]`);
-            flyGhostToRect(cvStageCard, prevBtn, document.body);
-          }
-
-          activeCvKey = newKey;
-          cvStageCard.classList.remove('collapsed');
-          renderStation(newKey);
-          syncStationNodes(newKey);
-          unfoldFromRect(cvStageCard, btn, wasOpen ? 0.055 : 0);
+          stationNodes[j].focus();
+          selectStation(stationNodes[j]);
         });
       });
       renderStation('quadis-se');
@@ -1460,6 +1483,12 @@
       const mbGlassReflection = document.getElementById('mbGlassReflection');
       const mbWakeVeil = document.getElementById('mbWakeVeil');
       const stageSticky = document.getElementById('stageSticky');
+      /* The zoomed-in controls are position:fixed; hide them once the MacBook scrolls out of view
+         (the 3D loop stops rendering off-screen, so it never removes the zoomed-max class itself). */
+      if (stageSticky && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => stageSticky.classList.toggle('offstage', !e.isIntersecting), { threshold: 0.35 })
+          .observe(stageSticky);
+      }
       const lidReadout = document.getElementById('lidAngleReadout');
       const mbFinishBtn = document.getElementById('mbFinishBtn');
       const mbFinishSwatch = document.getElementById('mbFinishSwatch');
