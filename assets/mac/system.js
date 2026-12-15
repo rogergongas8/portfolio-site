@@ -108,8 +108,8 @@
       };
       const nav = h('nav', { class: 'st-nav' },
         h('button', { type: 'button', class: 'st-me', onclick: () => WM().open('about') }, h('img', { src: AVATAR, alt: '', width: 34, height: 34 }), h('span', {}, h('strong', { text: 'Roger Gonzalbo' }), h('small', { text: 'Perfil' }))));
-      const items = Object.keys(panes).map(name => { const b = h('button', { type: 'button', class: 'st-item', text: name, onclick: () => show(name) }); nav.append(b); return b; });
-      function show(name) { items.forEach(b => b.classList.toggle('on', b.textContent === name)); pane.textContent = ''; pane.append(...panes[name]()); }
+      const items = Object.keys(panes).map(name => { const b = h('button', { type: 'button', class: 'st-item', 'data-pane': name, text: name, onclick: () => show(name) }); nav.append(b); return b; });
+      function show(name) { items.forEach(b => b.classList.toggle('on', b.dataset.pane === name)); pane.textContent = ''; pane.append(...panes[name]()); }
       show('General');
       el.append(h('div', { class: 'st' }, nav, pane));
     }
@@ -343,7 +343,7 @@
       closeMenus();
       if (nc) { nc.remove(); nc = null; return; }
       const now = new Date();
-      const day = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' }).format(now);
+      const day = new Intl.DateTimeFormat((document.documentElement.lang === 'en' ? 'en-GB' : 'es-ES'), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' }).format(now);
       const note = (icon, app, title, body, run) => { const b = h('button', { type: 'button', class: 'nc-note' }, h('img', { src: icon, alt: '', width: 30, height: 30 }), h('div', {}, h('small', { text: app }), h('strong', { text: title }), h('span', { text: body }))); b.addEventListener('click', () => { toggleNotifications(); run(); }); return b; };
       nc = h('aside', { class: 'nc', 'aria-label': 'Centro de notificaciones' },
         h('div', { class: 'nc-widget' }, h('small', { text: 'Barcelona' }), h('strong', { text: day.charAt(0).toUpperCase() + day.slice(1) }), h('span', { text: 'Soleado, como casi siempre' })),
@@ -409,8 +409,8 @@
         layer.append(btn, h('span', { class: 'pw-hint', text: 'Apagado. Pulsa para encender.' }));
       } else if (mode === 'lock') {
         const t = new Date();
-        const time = new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }).format(t);
-        const date = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' }).format(t);
+        const time = new Intl.DateTimeFormat((document.documentElement.lang === 'en' ? 'en-GB' : 'es-ES'), { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' }).format(t);
+        const date = new Intl.DateTimeFormat((document.documentElement.lang === 'en' ? 'en-GB' : 'es-ES'), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' }).format(t);
         const pwd = h('input', { class: 'pw-pass', type: 'password', placeholder: 'Escribe cualquier cosa', 'aria-label': 'Contraseña', autocomplete: 'off' });
         const unlock = () => { const v = pwd.value.trim().toLowerCase(); done(); if (v === 'contraseña123' || v === '1234' || v === 'password') toast('Contraseña demasiado típica', 'Pero te dejo pasar igual 😉'); };
         pwd.addEventListener('keydown', (e) => { if (e.key === 'Enter') unlock(); });

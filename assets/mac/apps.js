@@ -22,6 +22,8 @@
     kpg:        { url: './apps/kpg/index.html', host: 'kpgraceparts.es', demo: true, real: 'https://kpgraceparts.es' },
     casete:     { url: './casete/index.html', host: 'casete.app' }
   };
+  /* English versions of these texts live in assets/mac/i18n.js */
+  const T = s => (window.MacI18n ? window.MacI18n.t(s) : s);
   const IFRAME_ALLOW = 'clipboard-write; fullscreen; geolocation';
   const frame = (live, title) => h('iframe', { src: live.url, title, allow: IFRAME_ALLOW, referrerpolicy: 'strict-origin-when-cross-origin' });
 
@@ -147,7 +149,13 @@
     { id: 'n3', text: 'Proyectos\n• Buscador IA: frases reales a filtros de catálogo.\n• AgentWorld: sala de control de agentes CLI para macOS.\n• BcnMap: Barcelona en directo con asistente de movilidad.\n• SignCraft: propuestas web interactivas con firma.\n• Miaustico: app para practicar los pasados en español.\n• KPG Race Parts: tienda Shopify a medida.\n• Casete: HUD en el notch del MacBook.' },
     { id: 'n4', text: 'Contacto\n' + EMAIL + '\n' + LINKEDIN.replace('https://www.', '') + '\n\nEscribe aquí lo que quieras: esta nota se guarda en tu navegador.' }
   ];
-  function loadNotes() { try { const v = JSON.parse(localStorage.getItem(NOTE_KEY)); if (Array.isArray(v) && v.length) return v; } catch (_) {} return DEFAULT_NOTES.map(n => ({ ...n })); }
+  const DEFAULT_NOTES_EN = [
+    { id: 'n1', text: 'About me\nRoger Gonzalbo, software engineer in Barcelona. I work at Quadis with Laravel, PHP and Vue, and after hours I build AI agents and native macOS apps.\n\nBefore coding I spent six seasons as a racing mechanic in the JuniorGP World Championship: that is where my obsession with the details nobody sees comes from.' },
+    { id: 'n2', text: 'Stack\nSwift 6 and SwiftUI, Laravel and PHP, Vue and Nuxt, React and Next.js, TypeScript, Python, Postgres, Docker and Vercel.\nAI: Claude, MCP, Ollama, Groq and OpenRouter.' },
+    { id: 'n3', text: 'Projects\n• AI car search: plain sentences into catalogue filters.\n• AgentWorld: a control room for CLI coding agents on macOS.\n• BcnMap: live Barcelona with a mobility assistant.\n• SignCraft: interactive web proposals clients sign.\n• Miaustico: an app to practise Spanish past tenses.\n• KPG Race Parts: a custom Shopify store.\n• Casete: a HUD in the MacBook notch.' },
+    { id: 'n4', text: 'Contact\n' + EMAIL + '\n' + LINKEDIN.replace('https://www.', '') + '\n\nWrite whatever you like here: this note is saved in your browser.' }
+  ];
+  function loadNotes() { try { const v = JSON.parse(localStorage.getItem(NOTE_KEY)); if (Array.isArray(v) && v.length) return v; } catch (_) {} return (document.documentElement.lang === 'en' ? DEFAULT_NOTES_EN : DEFAULT_NOTES).map(n => ({ ...n })); }
   function saveNotes(n) { try { localStorage.setItem(NOTE_KEY, JSON.stringify(n)); } catch (_) {} }
   const notes = {
     menu: 'Notas', bar: 'Notas',
@@ -210,7 +218,7 @@
           ['                     ', 'Stack: Laravel · PHP · Vue · Swift · TypeScript'],
           ['                     ', 'IA: Claude · MCP · Ollama · Groq'],
           ['                     ', 'Contacto: ' + EMAIL]
-        ].forEach(([a, b]) => line(a + b, 'tm-neo')),
+        ].forEach(([a, b]) => line(a + T(b), 'tm-neo')),
         brew: a => line(/install\s+roger/i.test(a || '') ? '🍺  roger ya está instalado y actualizado. Ejecuta: sudo hire roger' : 'Uso: brew install roger'),
         exit: () => { line('Cerrando sesión…'); setTimeout(() => window.MacWM?.close('terminal'), 400); },
         rm: a => line(/-rf\s+\/?$/.test((a || '').trim()) ? 'Ni se te ocurra. 😅' : 'rm: aquí no se borra nada'),
@@ -256,7 +264,7 @@
   const mail = {
     menu: 'Mail', bar: 'Nuevo mensaje',
     build(el) {
-      const subj = h('input', { class: 'ml-in', value: 'Hola Roger', 'aria-label': 'Asunto' });
+      const subj = h('input', { class: 'ml-in', value: T('Hola Roger'), 'aria-label': 'Asunto' });
       const body = h('textarea', { class: 'ml-body', 'aria-label': 'Mensaje', placeholder: 'Cuéntame qué necesitas…' });
       const send = h('button', { type: 'button', class: 'ml-send', text: 'Enviar', onclick: () => { location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subj.value) + '&body=' + encodeURIComponent(body.value); } });
       el.append(h('div', { class: 'ml' },
