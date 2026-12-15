@@ -884,6 +884,22 @@
       const MAX_WINDOWS = 4;
       let zTop = 43, focusedKey = null, cascade = 0;
 
+      /* Teclado: al abrir una ventana con el teclado el foco entra en ella, y al cerrarla vuelve al Dock */
+      let keyboardNav = false;
+      document.addEventListener('keydown', (e) => { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ') keyboardNav = true; }, true);
+      document.addEventListener('pointerdown', () => { keyboardNav = false; }, true);
+      const FOCUSABLE = 'input:not([disabled]), textarea, button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
+      function focusInto(el) {
+        if (el.contains(document.activeElement)) return;
+        const t = el.querySelector('.mac-win-body ' + FOCUSABLE.split(', ').join(', .mac-win-body ')) || el;
+        if (t === el) el.setAttribute('tabindex', '-1');
+        t.focus({ preventScroll: true });
+      }
+      function handBackFocus(el, key) {
+        if (!el.contains(document.activeElement)) return;
+        const icon = getIconEl(key) || document.querySelector('.desktop-app-tile');
+        icon?.focus({ preventScroll: true });
+      }
       function getIconEl(key) {
         return document.querySelector(`.dock-app-btn[data-dock-launch="${key}"]`)
           || document.querySelector(`.desktop-app-tile[data-mac-launch="${key}"]`);
@@ -914,6 +930,7 @@
         const w = wins.get(key);
         if (!w) return;
         if (!w.min) flyGhostToRect(w.el, getIconEl(key), mbScreen);
+        handBackFocus(w.el, key);
         w.el.remove();
         wins.delete(key);
         syncMacIcons(); focusTopmost();
@@ -922,6 +939,7 @@
         const w = wins.get(key);
         if (!w || w.min) return;
         flyGhostToRect(w.el, getIconEl(key), mbScreen);
+        handBackFocus(w.el, key);
         w.min = true; w.el.classList.add('closed');
         syncMacIcons(); focusTopmost();
       }
@@ -930,6 +948,7 @@
         w.min = false; w.el.classList.remove('closed');
         syncMacIcons(); focusWin(key);
         unfoldFromRect(w.el, trigger || getIconEl(key));
+        if (keyboardNav) requestAnimationFrame(() => focusInto(w.el));
       }
 
       /* Posición inicial en cascada; el tamaño deja ver el escritorio detrás si hay más de una ventana */
@@ -1001,7 +1020,7 @@
         native.safari.build(body, { ...ctx, start: key });
       }
 
-      function openMacApp(key, clickedEl) {
+      function openMacApp(key, clickedEl, auto) {
         if (!realMacApps[key] && !window.MacNative?.[key]) return;
         const trigger = clickedEl || getIconEl(key);
         const coach = document.getElementById('notchCoachmark'); if (coach) coach.style.display = 'none';
@@ -1044,6 +1063,7 @@
         buildWin(key, body, (t) => { title.textContent = t; });
         syncMacIcons(); focusWin(key);
         unfoldFromRect(el, trigger);
+        if (keyboardNav && !auto) setTimeout(() => focusInto(el), 160); /* las apps enfocan su campo a los ~120 ms */
         const dockIcon = document.querySelector(`.dock-app-btn[data-dock-launch="${key}"]`);
         if (dockIcon && !prefersReduced) { dockIcon.classList.remove('bouncing'); void dockIcon.offsetWidth; dockIcon.classList.add('bouncing'); setTimeout(() => dockIcon.classList.remove('bouncing'), 1300); }
         window.dispatchEvent(new CustomEvent('mac:open', { detail: key }));
@@ -1070,13 +1090,16 @@
         name: (key) => realMacApps[key]?.menu || window.MacNative?.[key]?.menu || key
       };
       document.querySelectorAll('.desktop-app-tile[data-mac-launch]').forEach(el => el.addEventListener('click', () => userOpen(el.dataset.macLaunch, el)));
-      document.querySelectorAll('.dock-app-btn[data-dock-launch]').forEach(el => el.addEventListener('click', () => userOpen(el.dataset.dockLaunch, el)));
+      document.querySelectorAll('.dock-app-btn[data-dock-launch]').forEach(el => {
+        el.addEventListener('click', () => userOpen(el.dataset.dockLaunch, el));
+        if (!el.hasAttribute('aria-label') && el.title) el.setAttribute('aria-label', el.title);
+      });
 
       /* La primera vez que se abre el MacBook arranca el Buscador IA en vivo */
       window.__macShowcase = () => {
         if (showcaseStarted || wins.size) return;
         showcaseStarted = true;
-        openMacApp('aisearch', getIconEl('aisearch'));
+        openMacApp('aisearch', getIconEl('aisearch'), true);
       };
       document.getElementById('showDesktopBtn')?.addEventListener('click', () => [...wins.keys()].forEach(minimizeWin));
       document.addEventListener('keydown', (e) => {
@@ -1089,7 +1112,18 @@
         if (!st) return;
         window.scrollTo({ top: st.offsetTop + (st.offsetHeight - window.innerHeight) * 0.80, behavior: prefersReduced ? 'auto' : 'smooth' });
       }
-      document.getElementById('enterMacCta')?.addEventListener('click', (e) => { e.preventDefault(); scrollToZoomedMacbook(); });
+      /* Con teclado, tras el zoom el foco entra en el escritorio del Mac (antes de eso la pantalla está oculta) */
+      function enterMacWithKeyboard() {
+        scrollToZoomedMacbook();
+        const t0 = performance.now();
+        (function wait() {
+          const tile = document.querySelector('.desktop-app-tile');
+          if (tile && document.getElementById('mbScreenHomography')?.style.visibility === 'visible' && performance.now() - t0 > 500) { tile.focus({ preventScroll: true }); return; }
+          if (performance.now() - t0 < 4000) setTimeout(wait, 120);
+        })();
+      }
+      document.getElementById('enterMacCta')?.addEventListener('click', (e) => { e.preventDefault(); if (keyboardNav) enterMacWithKeyboard(); else scrollToZoomedMacbook(); });
+      document.getElementById('macKeyboardEntry')?.addEventListener('click', enterMacWithKeyboard);
       const macbookHidden = () => window.matchMedia('(max-width: 720px)').matches;
       document.querySelectorAll('[data-jump-macbook]').forEach(btn => {
         btn.addEventListener('click', () => {

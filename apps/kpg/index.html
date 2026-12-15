@@ -32,7 +32,7 @@
     .k-pill.active { background: #111; color: #FFF; }
     .k-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
     .k-card { background: #F7F7F8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; border: 1px solid rgba(0,0,0,0.07); }
-    .k-tag { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #E11D48; }
+    .k-tag { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #BE123C; }
     .add-btn { background: #111; color: #FFF; border: none; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
     .add-btn:hover { background: #E11D48; }
     .drawer {
@@ -43,6 +43,7 @@
     .drawer.open { transform: translateX(0); }
     .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid #EEE; font-size: 13px; }
     @media (max-width: 720px) { .fitment-bar { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { input, select { font-size: 16px; } } /* evita el zoom de iOS al enfocar */
   </style>
 </head>
 <body>
@@ -118,10 +119,10 @@
       document.getElementById('shipBar').textContent = sum >= 250 ? '✓ ¡Tienes envío urgente 24h GRATIS!' : `Te faltan ${(250 - sum).toFixed(0)} € para envío 24h gratis`;
       document.getElementById('cartItems').innerHTML = cart.length ? cart.map(c => `
         <div class="cart-item">
-          <div><div style="font-weight:700;">${c.name}</div><div style="font-size:11.5px;color:#64748B;">${c.brand} · ${c.price} € × ${c.q}</div></div>
+          <div><div style="font-weight:700;">${c.name}</div><div style="font-size:11.5px;color:#57606f;">${c.brand} · ${c.price} € × ${c.q}</div></div>
           <button type="button" data-rem="${c.id}" style="border:none;background:#FEE2E2;color:#B91C1C;border-radius:6px;padding:4px 8px;cursor:pointer;font-weight:700;">–</button>
         </div>
-      `).join('') : '<p style="color:#64748B;font-size:13px;">Añade cualquier pieza para probar el carrito interactivo.</p>';
+      `).join('') : '<p style="color:#57606f;font-size:13px;">Añade cualquier pieza para probar el carrito interactivo.</p>';
       document.querySelectorAll('[data-rem]').forEach(b => b.onclick = () => {
         const i = cart.findIndex(x => x.id === Number(b.dataset.rem));
         if (i >= 0) { cart[i].q > 1 ? cart[i].q-- : cart.splice(i, 1); syncCart(); }
@@ -139,14 +140,14 @@
           <div>
             <div class="k-tag">${i.brand} · ${i.cat}</div>
             <h3 style="font-size:15px;margin:6px 0 4px;">${i.name}</h3>
-            <p style="font-size:12px;color:#64748B;">Fitment: ${i.model}</p>
+            <p style="font-size:12px;color:#57606f;">Fitment: ${i.model}</p>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid rgba(0,0,0,0.08);">
             <strong style="font-size:16px;">${i.price},00 €</strong>
             <button type="button" class="add-btn" data-add="${i.id}">+ Añadir</button>
           </div>
         </div>
-      `).join('') || '<p style="color:#64748B;font-size:14px;">No hay piezas con ese filtro.</p>';
+      `).join('') || '<p style="color:#57606f;font-size:14px;">No hay piezas con ese filtro.</p>';
       g.querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
         const it = items.find(x => x.id === Number(b.dataset.add));
         const ex = cart.find(x => x.id === it.id);

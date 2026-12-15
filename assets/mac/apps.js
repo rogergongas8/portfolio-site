@@ -18,7 +18,7 @@
     agentworld: { url: './apps/agentworld/index.html', host: 'agentworld.app', native: true, demo: true },
     bcnmap:     { url: 'https://bcnmap.vercel.app', host: 'bcnmap.vercel.app' },
     signcraft:  { url: 'https://signcraft-mu.vercel.app', host: 'signcraft-mu.vercel.app' },
-    miaustico:  { url: 'https://www.miaustico.com', host: 'miaustico.com' },
+    miaustico:  { url: 'https://www.miaustico.com', host: 'miaustico.com', note: '¿Iniciar sesión? Ábrela en una pestaña ↗' },
     kpg:        { url: './apps/kpg/index.html', host: 'kpgraceparts.es', demo: true, real: 'https://kpgraceparts.es' },
     casete:     { url: './casete/index.html', host: 'casete.app' }
   };
@@ -100,6 +100,8 @@
           }
           view.querySelector('.br-demo')?.remove();
           if (live.demo) view.append(h('span', { class: 'br-demo', text: 'Réplica interactiva' }));
+          /* El login de algunas webs usa cookies que el navegador bloquea dentro de un iframe de otro dominio */
+          else if (live.note) view.append(h('a', { class: 'br-demo br-note', href: live.real || live.url, target: '_blank', rel: 'noopener noreferrer', text: live.note }));
           ctx.onTitle?.(label(cur));
         }
         function go(k, silent) {
