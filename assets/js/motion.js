@@ -1,8 +1,8 @@
-/* Motion layer: intro, section reveals, card tilt, magnetic buttons, cursor
-   follower, the hero "stack" constellation and chapter endings.
+/* Motion layer: intro, section reveals, card tilt, magnetic buttons,
+   the hero "stack" constellation and chapter endings.
    Everything here is decoration on top of content that already works without it:
    - prefers-reduced-motion: only the static parts run (no movement)
-   - touch / coarse pointers: no cursor, no magnetic, no tilt
+   - touch / coarse pointers: no magnetic, no tilt
    - html[data-quality="low"]: no scrubbed parallax, no ambient packets */
 (function () {
   'use strict';
@@ -94,49 +94,7 @@
   }
 
   /* ---------------------------------------------------------------
-     5. Cursor follower (desktop only). The system cursor stays as it is;
-        this ring only trails it and grows over things you can click.
-     --------------------------------------------------------------- */
-  if (gsap && finePointer && !reduced) {
-    const ring = document.createElement('div');
-    ring.className = 'cursor-ring is-hidden';
-    ring.setAttribute('aria-hidden', 'true');
-    ring.innerHTML = '<span class="cursor-label"></span>';
-    document.body.appendChild(ring);
-    const label = ring.firstChild;
-    const toX = gsap.quickTo(ring, 'x', { duration: 0.32, ease: 'power3.out' });
-    const toY = gsap.quickTo(ring, 'y', { duration: 0.32, ease: 'power3.out' });
-    let shown = false;
-    const LABELS = { view: { es: 'Ver en vivo', en: 'View live' }, drag: { es: 'Arrastra', en: 'Drag' } };
-
-    window.addEventListener('pointermove', (e) => {
-      if (e.pointerType && e.pointerType !== 'mouse') return;
-      if (!shown) { gsap.set(ring, { x: e.clientX, y: e.clientY }); shown = true; }
-      toX(e.clientX); toY(e.clientY);
-      const t = e.target instanceof Element ? e.target : null;
-      /* Hide over the live Mac screen, text fields and embedded apps: they have their own cursors */
-      const hide = !t || t.closest('#mbScreenHomography, input, textarea, select, iframe, [contenteditable="true"], .cord-hit-handle');
-      let state = '';
-      let text = '';
-      if (!hide) {
-        const view = t.closest('.river-visual[data-jump-macbook]');
-        if (view && !window.matchMedia('(max-width: 720px)').matches) { state = 'is-view'; text = LABELS.view[lang()]; }
-        else if (t.closest('a[href], button, [role="button"], [role="tab"], summary, label')) state = 'is-link';
-      }
-      ring.classList.toggle('is-hidden', !!hide);
-      ring.classList.toggle('is-link', state === 'is-link');
-      ring.classList.toggle('is-view', state === 'is-view');
-      if (label.textContent !== text) label.textContent = text;
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => ring.classList.add('is-hidden'));
-    window.addEventListener('blur', () => ring.classList.add('is-hidden'));
-    window.addEventListener('pointerdown', () => ring.classList.add('is-down'));
-    window.addEventListener('pointerup', () => ring.classList.remove('is-down'));
-    html.classList.add('has-cursor-ring');
-  }
-
-  /* ---------------------------------------------------------------
-     6. Hero "stack" constellation: what Roger builds, wired to his head.
+     5. Hero "stack" constellation: what Roger builds, wired to his head.
         Left: web / full-stack. Right: AI & automation. Hover a node and he
         looks at it while a packet travels along its wire. Idle: packets
         flow on their own now and then. On scroll the nodes converge into
@@ -315,17 +273,70 @@
   }
 
   /* ---------------------------------------------------------------
-     7. Chapter endings: the rule under "next chapter" fills as you
+     6. Chapter endings: the rule under "next chapter" fills as you
         reach the end of the section.
      --------------------------------------------------------------- */
   if (gsap && ST && !reduced) {
     gsap.utils.toArray('.chapter-next').forEach((el) => {
       const bar = el.querySelector('.chapter-next-bar i');
-      if (bar) gsap.fromTo(bar, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom 70%', scrub: 0.4 } });
+      if (bar) {
+        gsap.fromTo(bar, { scaleX: 0 }, {
+          scaleX: 1, ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top 96%', end: 'bottom 78%', scrub: 0.25 }
+        });
+      }
     });
     const footTitle = document.querySelector('.footer-cta-title');
     if (footTitle) {
-      gsap.from(footTitle, { yPercent: 30, rotateX: -14, transformPerspective: 800, transformOrigin: '50% 100%', opacity: 0, duration: 1, ease: 'power3.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: footTitle, start: 'top 92%', once: true } });
+      gsap.from(footTitle, {
+        y: 18, duration: 0.75, ease: 'power3.out', clearProps: 'transform',
+        scrollTrigger: { trigger: footTitle, start: 'top 98%', once: true }
+      });
     }
+  }
+  /* ---------------------------------------------------------------
+     7. Top scroll progress line + Project category filters.
+     --------------------------------------------------------------- */
+  const progFill = document.getElementById('scrollProgressFill');
+  if (progFill) {
+    let ticking = false;
+    const updateProg = () => {
+      ticking = false;
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.max(0, Math.min(1, window.scrollY / max));
+      progFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(updateProg); }
+    }, { passive: true });
+    updateProg();
+  }
+
+  const filterBtns = document.querySelectorAll('.work-filter-btn[data-work-filter]');
+  const riverStops = document.querySelectorAll('.river-stop[data-cats]');
+  if (filterBtns.length && riverStops.length) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.workFilter;
+        filterBtns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        let visibleIdx = 0;
+        riverStops.forEach((stop) => {
+          const cats = (stop.dataset.cats || '').split(/\s+/);
+          const show = cat === 'all' || cats.includes(cat);
+          stop.classList.toggle('is-filtered-out', !show);
+          if (show) {
+            stop.classList.toggle('reverse', visibleIdx % 2 === 1);
+            const dot = stop.querySelector('.river-node-dot');
+            if (dot) dot.textContent = String(visibleIdx + 1).padStart(2, '0');
+            visibleIdx++;
+          }
+        });
+        if (ST) ST.refresh();
+      });
+    });
   }
 })();

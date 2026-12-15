@@ -1,1 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 120 120"><defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2A44"/><stop offset="1" stop-color="#0A0F1C"/></linearGradient><radialGradient id="o" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FDE7A8"/><stop offset=".55" stop-color="#E5C27A"/><stop offset="1" stop-color="#9A7232"/></radialGradient><filter id="gl"><feGaussianBlur stdDeviation="2.2"/></filter></defs><path d="M50 2C83 2 98 4 98 50S83 98 50 98 2 96 2 50 17 2 50 2Z" fill="url(#b)"/><g stroke="#E5C27A" stroke-opacity=".55" stroke-width="2.2"><path d="M50 50 27 29M50 50 73 29M50 50 27 72M50 50 73 72M27 29 73 29M27 72 73 72"/></g><circle cx="50" cy="50" r="13" fill="#E5C27A" opacity=".55" filter="url(#gl)"/><circle cx="50" cy="50" r="10" fill="url(#o)"/><g fill="#60A5FA"><circle cx="27" cy="29" r="6.5"/><circle cx="73" cy="29" r="6.5"/><circle cx="27" cy="72" r="6.5"/><circle cx="73" cy="72" r="6.5"/></g><g fill="#fff" opacity=".85"><circle cx="25.5" cy="27.5" r="2"/><circle cx="71.5" cy="27.5" r="2"/><circle cx="25.5" cy="70.5" r="2"/><circle cx="71.5" cy="70.5" r="2"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <clipPath id="sq"><path d="M50 4C82 4 96 6 96 50S82 96 50 96 4 94 4 50 18 4 50 4Z"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <radialGradient id="core" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="50%" stop-color="#E5C27A"/>
+      <stop offset="100%" stop-color="#A16207"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E5C27A" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#E5C27A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.3"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect width="100" height="100" fill="url(#bg)"/>
+    <circle cx="50" cy="50" r="36" fill="url(#glow)"/>
+    <!-- Parallel agent worktree grid lines -->
+    <g stroke="#E5C27A" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round">
+      <path d="M50 50 L26 28 M50 50 L74 28 M50 50 L26 72 M50 50 L74 72"/>
+      <path d="M26 28 L74 28 L74 72 L26 72 Z" stroke-opacity="0.22" stroke-width="1.5"/>
+    </g>
+    <!-- Corner agent nodes -->
+    <g fill="#38BDF8">
+      <circle cx="26" cy="28" r="6.5"/>
+      <circle cx="74" cy="28" r="6.5"/>
+      <circle cx="26" cy="72" r="6.5"/>
+      <circle cx="74" cy="72" r="6.5"/>
+    </g>
+    <g fill="#E0F2FE">
+      <circle cx="24.5" cy="26.5" r="2.1"/>
+      <circle cx="72.5" cy="26.5" r="2.1"/>
+      <circle cx="24.5" cy="70.5" r="2.1"/>
+      <circle cx="72.5" cy="70.5" r="2.1"/>
+    </g>
+    <!-- Central coordinator hub -->
+    <circle cx="50" cy="50" r="12" fill="url(#core)"/>
+    <circle cx="47" cy="46.5" r="3.2" fill="#FFFBEB" opacity="0.8"/>
+  </g>
+  <path d="M50 4.75C81.6 4.75 95.25 6.75 95.25 50S81.6 95.25 50 95.25 4.75 93.25 4.75 50 18.4 4.75 50 4.75Z" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+</svg>

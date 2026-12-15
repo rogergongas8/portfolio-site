@@ -1,1 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 120 120"><defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2A30"/><stop offset="1" stop-color="#0B0B0E"/></linearGradient><linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#818CF8"/></linearGradient><filter id="s"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-opacity=".6"/></filter></defs><path d="M50 2C83 2 98 4 98 50S83 98 50 98 2 96 2 50 17 2 50 2Z" fill="url(#b)"/><g filter="url(#s)"><rect x="14" y="27" width="72" height="47" rx="6" fill="#F1F1F3"/><rect x="20" y="32" width="60" height="25" rx="3" fill="url(#l)"/><rect x="29" y="39" width="42" height="12" rx="6" fill="#111"/><circle cx="37" cy="45" r="4.3" fill="#F1F1F3"/><circle cx="63" cy="45" r="4.3" fill="#F1F1F3"/><path d="M28 74 33 64H67L72 74Z" fill="#D4D4D8"/><circle cx="40" cy="69" r="1.8" fill="#71717A"/><circle cx="60" cy="69" r="1.8" fill="#71717A"/></g><rect x="35" y="12" width="30" height="6" rx="3" fill="#000"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <clipPath id="sq"><path d="M50 4C82 4 96 6 96 50S82 96 50 96 4 94 4 50 18 4 50 4Z"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#27272E"/>
+      <stop offset="100%" stop-color="#09090D"/>
+    </linearGradient>
+    <linearGradient id="shell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAFAFA"/>
+      <stop offset="100%" stop-color="#D4D4D8"/>
+    </linearGradient>
+    <linearGradient id="strip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.35"/>
+    </linearGradient>
+    <filter id="sh" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="2.5" flood-color="#000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect width="100" height="100" fill="url(#bg)"/>
+    <!-- Notch pill at top -->
+    <path d="M33 4 H67 V11 C67 14 64.5 16 61.5 16 H38.5 C35.5 16 33 14 33 11 Z" fill="#000"/>
+    <circle cx="50" cy="10" r="2.2" fill="#1E3A8A"/>
+    <!-- Cassette body -->
+    <g filter="url(#sh)">
+      <rect x="15" y="28" width="70" height="46" rx="7" fill="url(#shell)"/>
+      <rect x="20" y="33" width="60" height="24" rx="4" fill="url(#strip)"/>
+      <rect x="28" y="39" width="44" height="12" rx="6" fill="#111216"/>
+      <circle cx="37" cy="45" r="4.2" fill="#F4F4F5"/>
+      <circle cx="37" cy="45" r="1.6" fill="#18181B"/>
+      <circle cx="63" cy="45" r="4.2" fill="#F4F4F5"/>
+      <circle cx="63" cy="45" r="1.6" fill="#18181B"/>
+      <path d="M29 74 L34 64 H66 L71 74 Z" fill="#A1A1AA"/>
+      <circle cx="40" cy="69" r="1.8" fill="#3F3F46"/>
+      <circle cx="60" cy="69" r="1.8" fill="#3F3F46"/>
+    </g>
+  </g>
+  <path d="M50 4.75C81.6 4.75 95.25 6.75 95.25 50S81.6 95.25 50 95.25 4.75 93.25 4.75 50 18.4 4.75 50 4.75Z" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+</svg>

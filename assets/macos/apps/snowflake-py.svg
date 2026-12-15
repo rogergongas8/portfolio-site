@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#020617" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+  <g filter="url(#sh)">
+    <path d="M18 10 C18 7.8 19.8 6 22 6 H60 L82 28 V88 C82 90.2 80.2 92 78 92 H22 C19.8 92 18 90.2 18 88 Z" fill="url(#pg)"/>
+    <path d="M60 6 L82 28 H64 C61.8 28 60 26.2 60 24 Z" fill="url(#fold)"/>
+    <!-- Subtle code syntax preview lines -->
+    <rect x="27" y="28" width="22" height="3.2" rx="1.6" fill="#6366F1" opacity="0.7"/>
+    <rect x="27" y="36" width="38" height="3" rx="1.5" fill="#94A3B8" opacity="0.65"/>
+    <rect x="33" y="44" width="32" height="3" rx="1.5" fill="#0EA5E9" opacity="0.7"/>
+    <rect x="33" y="52" width="26" height="3" rx="1.5" fill="#94A3B8" opacity="0.6"/>
+    <!-- Clean .PY badge -->
+    <rect x="25" y="64" width="50" height="19" rx="5" fill="#0F172A"/>
+    <text x="50" y="77.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="800" font-size="11.5" fill="#38BDF8" letter-spacing="1">.PY</text>
+  </g>
+</svg>

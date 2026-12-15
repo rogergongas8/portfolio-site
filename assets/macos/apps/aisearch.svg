@@ -1,1 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 120 120"><defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FE0BB"/><stop offset="1" stop-color="#0A8F75"/></linearGradient><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#DDF7F0"/></linearGradient><radialGradient id="h" cx=".5" cy="0" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#04493c" flood-opacity=".45"/></filter></defs><path d="M50 2C83 2 98 4 98 50S83 98 50 98 2 96 2 50 17 2 50 2Z" fill="url(#b)"/><path d="M50 2C83 2 98 4 98 50S83 98 50 98 2 96 2 50 17 2 50 2Z" fill="url(#h)"/><g filter="url(#s)"><circle cx="44" cy="44" r="21" fill="none" stroke="url(#g)" stroke-width="8"/><path d="M59.5 59.5 75 75" stroke="url(#g)" stroke-width="10" stroke-linecap="round"/><path d="M44 31.5c1.4 6.6 5.9 11.1 12.5 12.5-6.6 1.4-11.1 5.9-12.5 12.5-1.4-6.6-5.9-11.1-12.5-12.5 6.6-1.4 11.1-5.9 12.5-12.5Z" fill="#fff"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <clipPath id="sq"><path d="M50 4C82 4 96 6 96 50S82 96 50 96 4 94 4 50 18 4 50 4Z"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#222530"/>
+      <stop offset="60%" stop-color="#12141B"/>
+      <stop offset="100%" stop-color="#090A0E"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6E3B4"/>
+      <stop offset="55%" stop-color="#D9B36C"/>
+      <stop offset="100%" stop-color="#A87E37"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.32"/>
+    </linearGradient>
+    <filter id="sh" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect width="100" height="100" fill="url(#bg)"/>
+    <circle cx="72" cy="24" r="36" fill="#D9B36C" opacity="0.14"/>
+    <g filter="url(#sh)">
+      <circle cx="44" cy="44" r="21" fill="rgba(217,179,108,0.10)" stroke="url(#lens)" stroke-width="6.6"/>
+      <path d="M59.5 59.5 L75 75" stroke="url(#lens)" stroke-width="8.4" stroke-linecap="round"/>
+      <path d="M44 32 C45.4 38.4 49.6 42.6 56 44 C49.6 45.4 45.4 49.6 44 56 C42.6 49.6 38.4 45.4 32 44 C38.4 42.6 42.6 38.4 44 32 Z" fill="#F6E3B4"/>
+    </g>
+  </g>
+  <path d="M50 4.75C81.6 4.75 95.25 6.75 95.25 50S81.6 95.25 50 95.25 4.75 93.25 4.75 50 18.4 4.75 50 4.75Z" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+</svg>

@@ -1,1 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 120 120"><defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6F8FB"/><stop offset="1" stop-color="#DCE3EC"/></linearGradient><clipPath id="c"><path d="M50 2C83 2 98 4 98 50S83 98 50 98 2 96 2 50 17 2 50 2Z"/></clipPath><filter id="s"><feDropShadow dx="0" dy="2" stdDeviation="1.6" flood-opacity=".35"/></filter></defs><path d="M50 2C83 2 98 4 98 50S83 98 50 98 2 96 2 50 17 2 50 2Z" fill="url(#b)"/><g clip-path="url(#c)"><path d="M-5 70 40 30 105 66V105H-5Z" fill="#9EE0B5"/><path d="M-5 20 60 105" stroke="#FFD66B" stroke-width="9"/><path d="M30 -5 105 52" stroke="#fff" stroke-width="7"/><path d="M-5 52 105 40" stroke="#fff" stroke-width="5"/><path d="M70 -5 55 105" stroke="#fff" stroke-width="5"/><path d="M-5 86C20 80 40 96 60 88S90 80 105 84V105H-5Z" fill="#7CC7F5"/></g><g filter="url(#s)"><path d="M58 18c-11 0-19 8-19 18.5C39 50 58 70 58 70s19-20 19-33.5C77 26 69 18 58 18Z" fill="#F43F5E"/><circle cx="58" cy="36.5" r="7" fill="#fff"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <clipPath id="sq"><path d="M50 4C82 4 96 6 96 50S82 96 50 96 4 94 4 50 18 4 50 4Z"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A2438"/>
+      <stop offset="100%" stop-color="#0D1422"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+    <filter id="sh" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#040814" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect width="100" height="100" fill="url(#bg)"/>
+    <!-- Barcelona Eixample chamfered city blocks -->
+    <g fill="#24334D" opacity="0.9">
+      <rect x="10" y="10" width="16" height="16" rx="3.5"/>
+      <rect x="32" y="10" width="16" height="16" rx="3.5"/>
+      <rect x="54" y="10" width="16" height="16" rx="3.5"/>
+      <rect x="76" y="10" width="16" height="16" rx="3.5"/>
+      <rect x="10" y="32" width="16" height="16" rx="3.5"/>
+      <rect x="32" y="32" width="16" height="16" rx="3.5"/>
+      <rect x="54" y="32" width="16" height="16" rx="3.5"/>
+      <rect x="10" y="54" width="16" height="16" rx="3.5"/>
+      <rect x="32" y="54" width="16" height="16" rx="3.5"/>
+    </g>
+    <!-- Mediterranean coastline -->
+    <path d="M98 44 C78 52 68 72 48 98 L98 98 Z" fill="#0EA5E9" opacity="0.28"/>
+    <path d="M98 52 C82 60 72 78 56 98 L98 98 Z" fill="#38BDF8" opacity="0.34"/>
+    <!-- Live transit lines (L1 red, L3 green, L5 blue) -->
+    <path d="M4 68 Q34 52 62 46 T96 24" fill="none" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M18 96 Q38 62 56 42 T86 6" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+    <!-- Live pulse ring + pin -->
+    <circle cx="52" cy="48" r="14" fill="#FB7185" opacity="0.22"/>
+    <g filter="url(#sh)">
+      <path d="M52 21C42.6 21 35 28.4 35 37.6C35 49.8 52 66 52 66S69 49.8 69 37.6C69 28.4 61.4 21 52 21Z" fill="url(#pin)"/>
+      <circle cx="52" cy="37.5" r="6.2" fill="#FFF"/>
+    </g>
+  </g>
+  <path d="M50 4.75C81.6 4.75 95.25 6.75 95.25 50S81.6 95.25 50 95.25 4.75 93.25 4.75 50 18.4 4.75 50 4.75Z" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+</svg>

@@ -918,7 +918,7 @@
         kpg:        { menu: 'KPG Race',    tag: 'Shopify Horizon · Liquid',           poster: './assets/projects/kpg.webp' },
         casete:     { menu: 'Casete',      tag: 'SwiftUI · AppKit · EventKit',        poster: './assets/projects/casete.webp' }
       };
-      const showcaseOrder = ['aisearch', 'agentworld', 'bcnmap', 'signcraft', 'miaustico', 'kpg', 'casete'];
+      const showcaseOrder = ['agentworld', 'bcnmap', 'aisearch', 'miaustico', 'signcraft', 'casete', 'kpg'];
       let showcaseStarted = false;
 
       /* Gestor de ventanas del MacBook: cada app abre su propia ventana, en vivo (iframe o app nativa en JS).
@@ -1142,12 +1142,8 @@
         if (!el.hasAttribute('aria-label') && el.title) el.setAttribute('aria-label', el.title);
       });
 
-      /* La primera vez que se abre el MacBook arranca el Buscador IA en vivo */
-      window.__macShowcase = () => {
-        if (showcaseStarted || wins.size) return;
-        showcaseStarted = true;
-        openMacApp('aisearch', getIconEl('aisearch'), true);
-      };
+      /* El escritorio arranca limpio para no secuestrar el scroll del visitante con un iframe automático */
+      window.__macShowcase = () => {};
       document.getElementById('showDesktopBtn')?.addEventListener('click', () => [...wins.keys()].forEach(minimizeWin));
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape' || !focusedKey || e.target.closest?.('input, textarea')) return;
@@ -2034,13 +2030,15 @@
           smoothProg += (scrollProg - smoothProg) * 0.16;
           const p = inspectMode ? Math.max(smoothProg, 0.48) : smoothProg;
 
-          /* Phase 1 (0 -> 0.50): Unboxing 3/4 closed clamshell -> Lid lifts to 94° & orbits to front!
-             Phase 2 (0.50 -> 0.88): Smooth camera glide into full Retina Workstation! */
-          const openT = inspectMode ? 1.0 : smoothstep(0.03, 0.50, p);
-          const zoomT = inspectMode ? 0.0 : smoothstep(0.50, 0.88, p);
+          /* Fluid overlapping choreography:
+             - 0.02 -> 0.44: Lid opens smoothly 0° -> 92° and chassis glides straight-on
+             - 0.24 -> 0.66: Camera glides seamlessly into full Retina Workstation (no pause!)
+             - 0.66 -> 1.00: Generous 34% dwell plateau where the MacBook stays locked & interactive */
+          const openT = inspectMode ? 1.0 : smoothstep(0.02, 0.44, p);
+          const zoomT = inspectMode ? 0.0 : smoothstep(0.24, 0.66, p);
 
-          /* Hinge opens from 0° (flush closed!) -> 96° mid-orbit -> 90° perpendicular at full workstation zoom */
-          const midOpenRad = THREE.MathUtils.degToRad(95);
+          /* Hinge opens from 0° (flush closed!) -> 94° mid-orbit -> 90° perpendicular at full workstation zoom */
+          const midOpenRad = THREE.MathUtils.degToRad(94);
           const workOpenRad = Math.PI * 0.5;
           const lidRad = lerp(0, lerp(midOpenRad, workOpenRad, zoomT), openT);
           lidPivot.rotation.x = -lidRad;
@@ -2051,10 +2049,10 @@
             targetYaw = userOrbitYaw;
             targetPitch = 0;
           } else {
-            const unboxYaw = -0.47; /* Dramatic -27° 3/4 Apple Studio unboxing angle! */
-            const hoverParallaxYaw = mouseStageX * 0.055 * (1 - zoomT);
-            targetYaw = lerp(unboxYaw, 0, smoothstep(0.05, 0.52, p)) + hoverParallaxYaw;
-            targetPitch = mouseStageY * 0.025 * (1 - zoomT);
+            const unboxYaw = -0.44; /* Dramatic 3/4 Apple Studio unboxing angle */
+            const hoverParallaxYaw = mouseStageX * 0.045 * (1 - zoomT);
+            targetYaw = lerp(unboxYaw, 0, smoothstep(0.04, 0.46, p)) + hoverParallaxYaw;
+            targetPitch = mouseStageY * 0.022 * (1 - zoomT);
           }
           macGroup.rotation.y = targetYaw;
           macGroup.rotation.x = targetPitch;
@@ -2117,7 +2115,8 @@
               mbScreenHomography.style.visibility = 'visible';
               mbScreenHomography.style.opacity = screenAlpha.toFixed(3);
               mbScreenHomography.style.transform = matStr;
-              mbScreenHomography.style.pointerEvents = (degOpen >= 58 && !draggingOrbit) ? 'auto' : 'none';
+              /* Only capture pointer/wheel inside the Mac screen once fully zoomed in (prevents scroll hijacking!) */
+              mbScreenHomography.style.pointerEvents = (zoomT >= 0.88 && !draggingOrbit) ? 'auto' : 'none';
               if (mbWakeVeil) mbWakeVeil.style.opacity = (1 - smoothstep(20, 46, degOpen)).toFixed(3);
               if (mbGlassReflection) mbGlassReflection.style.opacity = (1 - zoomT * 0.85).toFixed(3);
             }
@@ -2136,7 +2135,7 @@
               lidReadout.textContent = `UNIBODY 3D · ${degOpen}°`;
             }
           }
-          stageSticky?.classList.toggle('zoomed-max', degOpen >= 56 || inspectMode);
+          stageSticky?.classList.toggle('zoomed-max', degOpen >= 14 || inspectMode);
           if (zoomT > 0.45 && degOpen >= 56) window.__macShowcase?.();
 
           const stillSettling = Math.abs(scrollProg - smoothProg) > 0.0006 || draggingOrbit;
