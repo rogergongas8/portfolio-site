@@ -2014,3 +2014,88 @@ html[data-quality="low"] .hero-ambient-glow,
 html[data-quality="low"] .lamp-light-cone { filter: none; }
 html[data-quality="low"] .nav-pill { background: rgba(13, 12, 10, 0.94); }
 html[data-quality="low"][data-theme="light"] .nav-pill { background: rgba(242, 238, 231, 0.96); }
+
+/* =====================================================
+   MOTION LAYER (assets/js/motion.js)
+   ===================================================== */
+/* Magnetic buttons move through `translate`, so the existing transform-based hover/press still work */
+.magnetic { translate: var(--mgx, 0px) var(--mgy, 0px); }
+
+/* Project media tilt + light that follows the pointer */
+@media (hover: hover) and (pointer: fine) {
+  .river-visual.tilt-ready:hover {
+    transform: perspective(1000px) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg)) translateY(-4px);
+    transition: transform 120ms linear, border-color 220ms ease;
+  }
+  .river-visual.tilt-ready::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; border-radius: inherit;
+    background: radial-gradient(420px circle at calc(var(--gx, 50) * 1%) calc(var(--gy, 50) * 1%), rgba(255, 244, 220, 0.16), transparent 60%);
+    opacity: 0; transition: opacity 260ms ease;
+  }
+  .river-visual.tilt-ready:hover::after { opacity: 1; }
+}
+
+/* Cursor follower: a ring that trails the (still visible) system cursor */
+.cursor-ring {
+  position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none;
+  width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+  border: 1.5px solid var(--accent); opacity: 0.55;
+  display: grid; place-items: center;
+  transition: width 260ms var(--ease-out), height 260ms var(--ease-out), margin 260ms var(--ease-out), opacity 200ms ease, background-color 220ms ease, border-color 220ms ease;
+}
+.cursor-ring.is-link { width: 52px; height: 52px; margin: -26px 0 0 -26px; background: var(--accent-soft); opacity: 0.9; }
+.cursor-ring.is-view { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: var(--accent); border-color: var(--accent); opacity: 0.95; }
+.cursor-ring.is-down { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+.cursor-ring.is-hidden { opacity: 0; }
+.cursor-label { font: 700 11px/1.1 var(--font-sans); color: var(--cta-ink); text-align: center; letter-spacing: 0.02em; opacity: 0; transition: opacity 160ms ease; }
+html[data-theme="light"] .cursor-ring.is-view .cursor-label { color: #FAF8F4; }
+.cursor-ring.is-view .cursor-label { opacity: 1; }
+.river-visual.tilt-ready { cursor: none; }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-ring { display: none; } }
+
+/* Hero stack constellation */
+.stack-constellation { position: absolute; inset: 0; z-index: 11; pointer-events: none; opacity: 0; transition: opacity 600ms ease; }
+.stack-constellation.ready { opacity: calc(1 - var(--converge, 0) * 1.3); }
+.stack-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.stack-wire { fill: none; stroke: var(--accent); stroke-width: 1; opacity: 0.22; transition: opacity 260ms ease, stroke-width 260ms ease; }
+.stack-wire.active { opacity: 0.75; stroke-width: 1.4; }
+.stack-constellation.focus .stack-wire:not(.active) { opacity: 0.08; }
+.stack-packet { fill: var(--warm-lamp); opacity: 0; filter: drop-shadow(0 0 4px var(--warm-lamp)); }
+.stack-packet.strong { r: 4; }
+.stack-node {
+  position: absolute; pointer-events: none;
+  transform: translate(-50%, -50%);
+  translate: calc(var(--cx, 0px) * var(--converge, 0)) calc(var(--cy, 0px) * var(--converge, 0));
+}
+.stack-chip {
+  display: inline-flex; align-items: center; gap: 7px; pointer-events: auto; cursor: default;
+  padding: 7px 12px; border-radius: 999px; white-space: nowrap;
+  font: 600 12px/1 var(--font-mono); letter-spacing: 0.02em; color: var(--body);
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  border: 1px solid var(--border-strong);
+  transition: color 220ms ease, border-color 220ms ease, background-color 220ms ease, box-shadow 260ms ease;
+}
+.stack-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.stack-node-r .stack-chip::before { background: var(--emerald); box-shadow: 0 0 0 3px color-mix(in srgb, var(--emerald) 20%, transparent); }
+.stack-node.active .stack-chip { color: var(--ink); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft), 0 10px 26px rgba(0, 0, 0, 0.35); }
+.stack-constellation.focus .stack-node:not(.active) .stack-chip { opacity: 0.55; }
+.stack-group { position: absolute; font: 700 10.5px/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.stack-group-l { left: 9.5%; top: 33%; }
+.stack-group-r { left: 74.5%; top: 47%; }
+@media (max-width: 1099px), (max-height: 639px), (hover: none) { .stack-constellation { display: none; } }
+
+/* Chapter endings: a quiet "next chapter" link that fills as you finish the section */
+.chapter-next {
+  display: flex; align-items: center; gap: 18px; max-width: 760px; margin: clamp(56px, 8vw, 96px) auto 0;
+  padding: 18px 22px; border-radius: 20px; border: 1px solid var(--border); color: var(--ink);
+  transition: border-color 220ms ease, background-color 220ms ease;
+}
+.chapter-next:hover { border-color: var(--accent); background: var(--accent-soft); }
+.chapter-next:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.chapter-next-k { font: 700 10.5px/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.chapter-next-bar { flex: 1; height: 1px; background: var(--border-strong); position: relative; overflow: hidden; }
+.chapter-next-bar i { position: absolute; inset: 0; background: var(--accent); transform-origin: left center; }
+.chapter-next-t { font: 600 clamp(17px, 2vw, 22px)/1.2 var(--font-display); white-space: nowrap; }
+.chapter-next-arrow { font-size: 18px; color: var(--accent); transition: transform 260ms var(--ease-out); }
+.chapter-next:hover .chapter-next-arrow { transform: translateY(3px); }
+@media (max-width: 560px) { .chapter-next { gap: 12px; padding: 14px 16px; } .chapter-next-k { display: none; } .chapter-next-t { white-space: normal; } }

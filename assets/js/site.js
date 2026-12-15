@@ -1,8 +1,9 @@
     (function () {
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let currentLang = 'es';
-      let isLightMode = false;
-      let shaderLampTarget = 0.0;
+      /* The theme may already be restored from localStorage by the inline script in <head> */
+      let isLightMode = document.documentElement.getAttribute('data-theme') === 'light';
+      let shaderLampTarget = isLightMode ? 1.0 : 0.0;
 
       /* =====================================================
          HELPER: DUAL-ORIGIN SHARED-ELEMENT FOLD & UNFOLD ENGINE
@@ -99,6 +100,11 @@
       const lampHeadGroup = document.getElementById('lampHeadGroup');
       const lampHintBadge = document.getElementById('lampHintBadge');
       const pixarLampRig = document.getElementById('pixarLampRig');
+      if (isLightMode && lampHintBadge) {
+        lampHintBadge.dataset.es = '☀ Luz encendida · Tira para apagar';
+        lampHintBadge.dataset.en = '☀ Lamp ON · Pull to dim';
+        lampHintBadge.textContent = lampHintBadge.dataset.es;
+      }
 
       let pullSoundCtx = null;
       function playLampClickSound(turningOn) {
@@ -132,6 +138,7 @@
           gsap.fromTo(lampHeadGroup, { rotation: -12 }, { rotation: isLightMode ? 4 : 0, duration: 0.55, ease: 'elastic.out(1.1, 0.45)' });
         }
 
+        try { localStorage.setItem('rg-theme', isLightMode ? 'light' : 'dark'); } catch (_) {}
         const applyDomTheme = () => {
           document.documentElement.setAttribute('data-theme', isLightMode ? 'light' : 'dark');
           document.getElementById('metaThemeColor')?.setAttribute('content', isLightMode ? '#F2EEE7' : '#0D0C0A');
@@ -2186,9 +2193,7 @@
       if (window.gsap && window.ScrollTrigger && !prefersReduced) {
         gsap.registerPlugin(ScrollTrigger);
 
-        gsap.from('.hero-anim', {
-          y: 22, opacity: 0, duration: 0.85, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity'
-        });
+        /* Hero intro timeline lives in assets/js/motion.js */
 
         /* Word-by-word Scroll Illumination below the Hero! */
         if (scrollManifestoEl) {
