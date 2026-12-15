@@ -724,7 +724,7 @@
       function updateMacClock() {
         if (!macClock) return;
         try {
-          const fmt = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' });
+          const fmt = new Intl.DateTimeFormat(currentLang === 'en' ? 'en-GB' : 'es-ES', { timeZone: 'Europe/Madrid', weekday: 'short', hour: '2-digit', minute: '2-digit' });
           macClock.textContent = 'BCN · ' + fmt.format(new Date()).replace('.', '');
         } catch (_) {}
       }
