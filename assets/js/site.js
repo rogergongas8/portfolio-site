@@ -350,7 +350,10 @@
           if (window.THREE) {
             try {
               const renderer = new THREE.WebGLRenderer({ canvas: webglCanvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-              renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+              const Q = window.RGQuality;
+              Q?.checkRenderer(renderer.getContext());
+              const heroDpr = () => Q ? Q.dpr([1, 1.5, 2]) : Math.min(window.devicePixelRatio || 1, 2);
+              renderer.setPixelRatio(heroDpr());
               renderer.setSize(hero3dStage.clientWidth || 720, hero3dStage.clientHeight || 720, false);
 
               const scene = new THREE.Scene();
@@ -554,12 +557,36 @@
                 }, 2200 + Math.random() * 1800);
               })();
 
-              let raf3d = 0;
+              /* Scroll: as the hero leaves, Roger looks down at the content you're reading */
+              let scrollLook = 0;
+              const updateScrollLook = () => {
+                const h = hero3dStage.offsetHeight || 700;
+                const next = Math.max(0, Math.min(1, window.scrollY / (h * 0.9)));
+                if (Math.abs(next - scrollLook) > 0.002) { scrollLook = next; wake3D(); }
+              };
+              window.addEventListener('scroll', updateScrollLook, { passive: true });
+
+              /* Other scripts (assets/js/motion.js) can point his gaze at something: x,y in -1..1 */
+              let gazeOverride = null;
+              window.__heroGaze = {
+                look(x, y) { gazeOverride = { x, y }; lastPointerMoveAt = performance.now(); wake3D(); },
+                clear() { gazeOverride = null; wake3D(); }
+              };
+
+              let raf3d = 0, lastFrameAt = 0, lastRenderAt = 0, firstFrame = true;
               function animate3D(nowMs) {
-                const t = (nowMs || performance.now()) * 0.001;
-                const idleActive = (performance.now() - lastPointerMoveAt) > 1900;
-                const goalX = idleActive ? autoGazeX : pointerNX;
-                const goalY = idleActive ? autoGazeY : pointerNY;
+                const now = performance.now();
+                const t = (nowMs || now) * 0.001;
+                /* Frame-time feedback for the quality governor (only between back-to-back frames) */
+                if (lastFrameAt) Q?.sample(now - lastFrameAt);
+                lastFrameAt = now;
+
+                const tier = Q ? Q.tier : 2;
+                const idleActive = (now - lastPointerMoveAt) > 1900;
+                /* Idle breathing costs a full-screen shader pass per frame: 30 fps on mid, off on low */
+                const animateIdle = !prefersReduced && tier > 0;
+                const goalX = gazeOverride ? gazeOverride.x : (idleActive ? autoGazeX : pointerNX);
+                const goalY = (gazeOverride ? gazeOverride.y : (idleActive ? autoGazeY : pointerNY)) * (1 - scrollLook) + scrollLook * 0.85;
 
                 eyeX += (goalX - eyeX) * 0.22;
                 eyeY += (goalY - eyeY) * 0.22;
@@ -570,11 +597,11 @@
                 blinkAmt += (blinkTarget - blinkAmt) * 0.36;
                 lampMix += (shaderLampTarget - lampMix) * 0.085;
 
-                const breath = prefersReduced ? 0 : Math.sin(t * 1.65);
-                const swayBodyY = prefersReduced ? 0 : Math.sin(t * 0.74) * 0.022;
-                const swayBodyZ = prefersReduced ? 0 : Math.cos(t * 0.52) * 0.012;
-                const swayHeadY = prefersReduced ? 0 : Math.sin(t * 0.74 - 0.42) * 0.015;
-                const swayHeadX = prefersReduced ? 0 : Math.cos(t * 0.62 - 0.30) * 0.010;
+                const breath = animateIdle ? Math.sin(t * 1.65) : 0;
+                const swayBodyY = animateIdle ? Math.sin(t * 0.74) * 0.022 : 0;
+                const swayBodyZ = animateIdle ? Math.cos(t * 0.52) * 0.012 : 0;
+                const swayHeadY = animateIdle ? Math.sin(t * 0.74 - 0.42) * 0.015 : 0;
+                const swayHeadX = animateIdle ? Math.cos(t * 0.62 - 0.30) * 0.010 : 0;
 
                 uniforms.uEyeOffset.value.set(eyeX * 0.0126, -eyeY * 0.0080);
                 uniforms.uBlink.value = blinkAmt;
@@ -592,11 +619,23 @@
                 uniforms.uLampMix.value = lampMix;
                 uniforms.uCursor.value.set(headX, headY);
 
-                renderer.render(scene, camera);
-                raf3d = (heroInView && !document.hidden) ? requestAnimationFrame(animate3D) : 0;
+                /* Moving parts still easing toward their goal? */
+                const moving = Math.abs(goalX - bodyX) + Math.abs(goalY - bodyY) + Math.abs(goalX - eyeX) + Math.abs(goalY - eyeY) > 0.004
+                  || Math.abs(blinkTarget - blinkAmt) > 0.01 || Math.abs(shaderLampTarget - lampMix) > 0.004;
+                const throttled = tier === 1 && idleActive && !moving && (now - lastRenderAt) < 30;
+                if (!throttled) {
+                  renderer.render(scene, camera);
+                  lastRenderAt = now;
+                  if (firstFrame) { firstFrame = false; hero3dStage.classList.add('is-ready'); }
+                }
+                /* Keep looping while something moves; when settled (or idle animation is off) sleep until woken */
+                const keepGoing = heroInView && !document.hidden && (moving || animateIdle);
+                raf3d = keepGoing ? requestAnimationFrame(animate3D) : 0;
+                if (!raf3d) lastFrameAt = 0;
               }
 
-              const wake3D = () => { if (!raf3d && heroInView) raf3d = requestAnimationFrame(animate3D); };
+              function wake3D() { if (!raf3d && heroInView) { lastFrameAt = 0; raf3d = requestAnimationFrame(animate3D); } }
+              Q?.onChange(() => { renderer.setPixelRatio(heroDpr()); resizeWebGL(); wake3D(); });
               wake3D();
 
               if ('IntersectionObserver' in window) {
@@ -652,8 +691,9 @@
             const ctx2d = webglCanvas.getContext('2d');
             ctx2d?.drawImage(imSclera, 0, 0, webglCanvas.width, webglCanvas.height);
             ctx2d?.drawImage(imFace, 0, 0, webglCanvas.width, webglCanvas.height);
+            hero3dStage.classList.add('is-ready');
           }
-        }).catch(() => {});
+        }).catch(() => { hero3dStage.classList.add('is-ready'); });
       }
 
       /* =====================================================
@@ -1522,11 +1562,24 @@
         return `matrix3d(${(a / W).toFixed(7)}, ${(d / W).toFixed(7)}, 0, ${(g / W).toFixed(9)}, ${(b / H).toFixed(7)}, ${(e / H).toFixed(7)}, 0, ${(h / H).toFixed(9)}, 0, 0, 1, 0, ${c.toFixed(2)}, ${f.toFixed(2)}, 0, 1)`;
       }
 
-      let setScrollProgress3D = () => {};
+      /* Until the MacBook scene exists, remember the scroll progress so it starts in the right pose */
+      let pendingMbProgress = 0;
+      let setScrollProgress3D = (val) => { pendingMbProgress = val; };
 
-      if (window.THREE && mbCanvas && mb3dViewport && mbScreenHomography) {
+      /* Building the MacBook (geometry, procedural textures, environment map) is the most expensive
+         thing on the page, so it waits until the stage is close or the browser is idle, and never
+         happens while the stage is hidden (phones). */
+      let mbBuilt = false;
+      function initMacbook3D() {
+        if (mbBuilt || !(window.THREE && mbCanvas && mb3dViewport && mbScreenHomography)) return;
+        if (!mb3dViewport.offsetWidth) return;
+        mbBuilt = true;
         const mbRenderer = new THREE.WebGLRenderer({ canvas: mbCanvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-        mbRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        const Qmb = window.RGQuality;
+        Qmb?.checkRenderer(mbRenderer.getContext());
+        const mbDpr = () => Qmb ? Qmb.dpr([0.75, 1, 1.5]) : Math.min(window.devicePixelRatio || 1, 1.5);
+        mbRenderer.setPixelRatio(mbDpr());
+        Qmb?.onChange(() => { mbRenderer.setPixelRatio(mbDpr()); resizeMbStage(); });
         mbRenderer.toneMapping = THREE.ACESFilmicToneMapping;
         mbRenderer.toneMappingExposure = 1.18;
 
@@ -1966,7 +2019,11 @@
           };
         }
 
+        let mbLastFrameAt = 0;
         function renderMbFrame() {
+          const nowMb = performance.now();
+          if (mbLastFrameAt) Qmb?.sample(nowMb - mbLastFrameAt);
+          mbLastFrameAt = nowMb;
           smoothProg += (scrollProg - smoothProg) * 0.16;
           const p = inspectMode ? Math.max(smoothProg, 0.48) : smoothProg;
 
@@ -2077,6 +2134,7 @@
 
           const stillSettling = Math.abs(scrollProg - smoothProg) > 0.0006 || draggingOrbit;
           mbRAF = stillSettling ? requestAnimationFrame(renderMbFrame) : 0;
+          if (!mbRAF) mbLastFrameAt = 0;
         }
 
         function wakeMb3D() {
@@ -2100,7 +2158,26 @@
         document.getElementById('enterMacCta')?.addEventListener('click', () => setInspectMode(false));
         document.querySelectorAll('[data-jump-macbook]').forEach(b => b.addEventListener('click', () => setInspectMode(false)));
 
+        if (isLightMode) window.__syncMacbookStudioLight?.(true);
+        setScrollProgress3D(pendingMbProgress);
         wakeMb3D();
+      }
+
+      if (mb3dViewport) {
+        if ('IntersectionObserver' in window) {
+          const nearStage = new IntersectionObserver((entries) => {
+            if (entries.some(e => e.isIntersecting)) { initMacbook3D(); if (mbBuilt) nearStage.disconnect(); }
+          }, { rootMargin: '150% 0px 150% 0px' });
+          nearStage.observe(mb3dViewport);
+        } else {
+          initMacbook3D();
+        }
+        /* Idle build a few seconds after load so the first scroll into the stage is smooth */
+        window.addEventListener('load', () => {
+          const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1));
+          setTimeout(() => idle(() => initMacbook3D(), { timeout: 4000 }), 3500);
+        });
+        window.addEventListener('resize', () => { if (!mbBuilt) initMacbook3D(); }, { passive: true });
       }
 
       /* =====================================================

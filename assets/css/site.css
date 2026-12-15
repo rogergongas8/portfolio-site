@@ -1994,3 +1994,23 @@ html[data-theme="light"] .lamp-bulb-glow {
 .case-more[open] .case-decisions { animation: caseOpen 260ms cubic-bezier(.16,1,.3,1); }
 @keyframes caseOpen { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .case-more[open] .case-decisions { animation: none; } }
+
+/* =====================================================
+   ADAPTIVE QUALITY (assets/js/quality.js sets html[data-quality])
+   ===================================================== */
+/* The avatar fades in once its first WebGL frame is drawn, instead of popping in */
+#rogerWebglCanvas { opacity: 0; transform: translateY(14px) scale(0.985); transition: opacity 700ms var(--ease-out), transform 900ms var(--ease-out); }
+.hero-3d-stage.is-ready #rogerWebglCanvas { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { #rogerWebglCanvas { transform: none; transition: opacity 300ms linear; } }
+/* A CSS drop-shadow on a canvas that redraws every frame is re-blurred every frame: only on fast GPUs */
+html[data-quality="mid"] #rogerWebglCanvas,
+html[data-quality="low"] #rogerWebglCanvas { filter: none; }
+/* Low tier: no frosted glass, no full-screen grain, no big blurred light layers */
+html[data-quality="low"] *,
+html[data-quality="low"] *::before,
+html[data-quality="low"] *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html[data-quality="low"] body::after { display: none; }
+html[data-quality="low"] .hero-ambient-glow,
+html[data-quality="low"] .lamp-light-cone { filter: none; }
+html[data-quality="low"] .nav-pill { background: rgba(13, 12, 10, 0.94); }
+html[data-quality="low"][data-theme="light"] .nav-pill { background: rgba(242, 238, 231, 0.96); }
