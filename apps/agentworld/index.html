@@ -89,6 +89,18 @@
     .pal-box input { width: 100%; padding: 14px 16px; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.08); color: #FFF; font: inherit; font-size: 14px; outline: none; }
     .pal-item { padding: 10px 16px; font-size: 12.5px; display: flex; justify-content: space-between; cursor: pointer; color: #D8DCE6; }
     .pal-item:hover { background: rgba(229,194,122,0.14); color: #FFF; }
+    /* Móvil: la barra lateral pasa a ser una tira horizontal de agentes encima del terminal */
+    @media (max-width: 640px) {
+      .aw-stats { display: none; }
+      .cr-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+      .cr-sidebar { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); padding: 10px 12px; gap: 8px; }
+      #agentList { flex-direction: row !important; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 2px; }
+      .agent-card { flex: 0 0 172px; scroll-snap-align: start; }
+      .cr-main { padding: 12px; }
+      .skills-wrap, .mem-wrap { padding: 14px; }
+      .map-info { left: 10px; right: 10px; max-width: none; }
+      .cr-in-row input, .search-inp, .pal-box input { font-size: 16px; } /* evita el zoom de iOS al enfocar */
+    }
   </style>
 </head>
 <body>
@@ -199,7 +211,7 @@
             <span class="${a.running ? 'pill-run' : 'pill-idle'}">${a.running ? 'LIVE' : 'IDLE'}</span>
           </div>
           <div style="font-size:11px;color:#8B92A5;font-family:ui-monospace,monospace;">${a.branch}</div>
-          <div style="font-size:10.5px;color:#6E7587;">${a.model}</div>
+          <div style="font-size:10.5px;color:#8B92A5;">${a.model}</div>
         </div>
       `).join('');
       list.querySelectorAll('.agent-card').forEach(el => el.onclick = () => { activeAgentId = el.dataset.aid; renderAgents(); });

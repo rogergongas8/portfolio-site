@@ -31,9 +31,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 
-  <link rel="stylesheet" href="./assets/css/site.css?v=9c481577" />
-  <link rel="stylesheet" href="./assets/mac/apps.css?v=157ba72b" />
+  <link rel="stylesheet" href="./assets/css/site.css?v=2a7b6a30" />
+  <link rel="stylesheet" href="./assets/mac/apps.css?v=e449ed7a" />
   <link rel="stylesheet" href="./assets/mac/system.css?v=0230d32d" />
+  <link rel="stylesheet" href="./assets/css/phone-apps.css?v=badd9c02" />
 </head>
 <body>
   <a class="skip-link" href="#work" data-es="Saltar a los proyectos" data-en="Skip to projects">Saltar a los proyectos</a>
@@ -60,13 +61,13 @@
 
       <div class="nav-actions">
         <div class="lang-toggle" role="group" aria-label="Selector de idioma" data-es-aria-label="Selector de idioma" data-en-aria-label="Language">
-          <button type="button" class="lang-btn active" data-set-lang="es" aria-pressed="true" lang="es" aria-label="Español">ES</button>
-          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button>
+          <button type="button" class="lang-btn active" data-set-lang="es" aria-pressed="true" lang="es" aria-label="ES · Español">ES</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false" lang="en" aria-label="EN · English">EN</button>
         </div>
 
         <a class="nav-cta" id="cvNavLink" href="./assets/cv/Roger_Gonzalbo_CV_es_Design.pdf" download
            data-es-href="./assets/cv/Roger_Gonzalbo_CV_es_Design.pdf" data-en-href="./assets/cv/Roger_Gonzalbo_CV_en_Design.pdf"
-           aria-label="Descargar CV en PDF" data-es-aria-label="Descargar CV en PDF" data-en-aria-label="Download CV as PDF">
+           aria-label="CV PDF: descargar" data-es-aria-label="CV PDF: descargar" data-en-aria-label="CV PDF: download">
           <span>CV</span>
           <span class="hide-mobile">PDF</span>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
@@ -199,6 +200,9 @@
           <a href="#stage" class="hero-text-link hide-mobile" id="enterMacCta">
             <span data-es="o abre mi MacBook 3D ↓" data-en="or open my 3D MacBook ↓">o abre mi MacBook 3D ↓</span>
           </a>
+          <a href="#live" class="hero-text-link phone-only">
+            <span data-es="o pruébalos en vivo ↓" data-en="or try them live ↓">o pruébalos en vivo ↓</span>
+          </a>
         </div>
       </div>
     </section>
@@ -248,6 +252,7 @@
          CHAPTER 2: TRUE 3D UNIBODY PBR MACBOOK PRO 16" + CASETE 1:1 + REAL APPS
          ===================================================== -->
     <section id="stage" class="stage-track" aria-labelledby="stageHeading">
+      <button type="button" class="skip-link mac-kb-entry" id="macKeyboardEntry" data-es="Entrar al MacBook con el teclado" data-en="Use the MacBook with the keyboard">Entrar al MacBook con el teclado</button>
       <div class="stage-sticky" id="stageSticky">
         <div class="stage-intro-bar">
           <div>
@@ -500,6 +505,32 @@
       </div>
     </section>
 
+    <!-- Móvil: el MacBook 3D se sustituye por una pantalla de inicio con las mismas apps en vivo (assets/js/phone-apps.js) -->
+    <section id="live" class="phone-live" aria-labelledby="liveHeading">
+      <div class="container">
+        <div class="chapter-tag" data-es="En vivo · sin vídeos" data-en="Live · no videos">En vivo · sin vídeos</div>
+        <h2 class="editorial-h2" id="liveHeading" data-es="Toca una app: se abre funcionando de verdad." data-en="Tap an app: it opens and actually runs.">Toca una app: se abre funcionando de verdad.</h2>
+        <p class="phone-live-sub" data-es="En el ordenador viven dentro de un MacBook 3D. Aquí cada proyecto se abre a pantalla completa, en vivo." data-en="On a computer they live inside a 3D MacBook. Here each project opens full screen, live.">En el ordenador viven dentro de un MacBook 3D. Aquí cada proyecto se abre a pantalla completa, en vivo.</p>
+        <div class="ph-device">
+          <div class="ph-status" aria-hidden="true"><span class="ph-time tabular" id="phTime">9:41</span><span class="ph-island"></span><span class="ph-glyphs">5G ▮▮▮</span></div>
+          <ul class="ph-grid" aria-label="Proyectos" data-es-aria-label="Proyectos" data-en-aria-label="Projects">
+              <li><button type="button" class="ph-app" data-live-open="bcnmap"><img src="./assets/macos/apps/bcnmap.svg" alt="" width="60" height="60" loading="lazy" decoding="async"><span>BcnMap</span></button></li>
+              <li><button type="button" class="ph-app" data-live-open="signcraft"><img src="./assets/macos/apps/signcraft.svg" alt="" width="60" height="60" loading="lazy" decoding="async"><span>SignCraft</span></button></li>
+              <li><button type="button" class="ph-app" data-live-open="aisearch"><img src="./assets/macos/apps/aisearch.svg" alt="" width="60" height="60" loading="lazy" decoding="async"><span>Buscador IA</span></button></li>
+              <li><button type="button" class="ph-app" data-live-open="agentworld"><img src="./assets/macos/apps/agentworld.svg" alt="" width="60" height="60" loading="lazy" decoding="async"><span>AgentWorld</span></button></li>
+              <li><button type="button" class="ph-app" data-live-open="miaustico"><img src="./assets/macos/apps/miaustico.svg" alt="" width="60" height="60" loading="lazy" decoding="async"><span>Miaustico</span></button></li>
+              <li><button type="button" class="ph-app" data-live-open="kpg"><img src="./assets/macos/apps/kpg.svg" alt="" width="60" height="60" loading="lazy" decoding="async"><span>KPG Race</span></button></li>
+              <li><button type="button" class="ph-app" data-live-open="casete"><img src="./assets/macos/apps/casete.svg" alt="" width="60" height="60" loading="lazy" decoding="async"><span>Casete</span></button></li>
+          </ul>
+          <div class="ph-dock">
+            <a class="ph-app" href="mailto:roger.gonzalbo8@gmail.com" aria-label="Escríbeme por correo" data-es-aria-label="Escríbeme por correo" data-en-aria-label="Email me"><img src="./assets/macos/mail.webp" alt="" width="60" height="60" loading="lazy" decoding="async"></a>
+            <a class="ph-app" href="./assets/cv/Roger_Gonzalbo_CV_es_Design.pdf" data-es-href="./assets/cv/Roger_Gonzalbo_CV_es_Design.pdf" data-en-href="./assets/cv/Roger_Gonzalbo_CV_en_Design.pdf" download aria-label="Descargar CV en PDF" data-es-aria-label="Descargar CV en PDF" data-en-aria-label="Download CV as PDF"><img src="./assets/macos/finder.webp" alt="" width="60" height="60" loading="lazy" decoding="async"></a>
+            <a class="ph-app" href="https://github.com/rogergongas8" target="_blank" rel="noopener noreferrer" aria-label="GitHub (se abre en otra pestaña)" data-es-aria-label="GitHub (se abre en otra pestaña)" data-en-aria-label="GitHub (opens in a new tab)"><img src="./assets/macos/terminal.webp" alt="" width="60" height="60" loading="lazy" decoding="async"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- =====================================================
          CHAPTER 3: WINDING EDITORIAL PROJECT RIVER (CLEAR GUIDED READING PATH!)
          ===================================================== -->
@@ -545,7 +576,7 @@
               </div>
               <div class="action-row">
                 <a href="./apps/buscador-ia/index.html" target="_blank" rel="noopener noreferrer" class="pill-action solid" data-es="Probar la demo ↗" data-en="Try the demo ↗">Probar la demo ↗</a>
-                <button type="button" class="pill-action mb-only" data-jump-macbook="aisearch" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</button>
+                <button type="button" class="pill-action" data-jump-macbook="aisearch"><span class="on-desk" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</span><span class="on-phone" data-es="Abrir en vivo" data-en="Open live">Abrir en vivo</span></button>
               </div>
             </div>
           </article>
@@ -568,7 +599,7 @@
               </div>
               <div class="action-row">
                 <a href="https://www.miaustico.com" target="_blank" rel="noopener noreferrer" class="pill-action solid" data-es="miaustico.com ↗" data-en="miaustico.com ↗">miaustico.com ↗</a>
-                <button type="button" class="pill-action mb-only" data-jump-macbook="miaustico" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</button>
+                <button type="button" class="pill-action" data-jump-macbook="miaustico"><span class="on-desk" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</span><span class="on-phone" data-es="Abrir en vivo" data-en="Open live">Abrir en vivo</span></button>
               </div>
             </div>
           </article>
@@ -592,7 +623,7 @@
               <div class="action-row">
                 <a href="https://github.com/rogergongas8/AgentWorld" target="_blank" rel="noopener noreferrer" class="pill-action solid" data-es="GitHub ↗" data-en="GitHub ↗">GitHub ↗</a>
                 <a href="./agentworld/index.html" class="pill-action" data-es="Web del producto" data-en="Product site">Web del producto</a>
-                <button type="button" class="pill-action mb-only" data-jump-macbook="agentworld" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</button>
+                <button type="button" class="pill-action" data-jump-macbook="agentworld"><span class="on-desk" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</span><span class="on-phone" data-es="Abrir en vivo" data-en="Open live">Abrir en vivo</span></button>
               </div>
             </div>
           </article>
@@ -615,7 +646,7 @@
               </div>
               <div class="action-row">
                 <a href="https://bcnmap.vercel.app" target="_blank" rel="noopener noreferrer" class="pill-action solid" data-es="bcnmap.vercel.app ↗" data-en="bcnmap.vercel.app ↗">bcnmap.vercel.app ↗</a>
-                <button type="button" class="pill-action mb-only" data-jump-macbook="bcnmap" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</button>
+                <button type="button" class="pill-action" data-jump-macbook="bcnmap"><span class="on-desk" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</span><span class="on-phone" data-es="Abrir en vivo" data-en="Open live">Abrir en vivo</span></button>
               </div>
             </div>
           </article>
@@ -638,7 +669,7 @@
               </div>
               <div class="action-row">
                 <a href="https://signcraft-mu.vercel.app" target="_blank" rel="noopener noreferrer" class="pill-action solid" data-es="Abrir SignCraft ↗" data-en="Open SignCraft ↗">Abrir SignCraft ↗</a>
-                <button type="button" class="pill-action mb-only" data-jump-macbook="signcraft" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</button>
+                <button type="button" class="pill-action" data-jump-macbook="signcraft"><span class="on-desk" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</span><span class="on-phone" data-es="Abrir en vivo" data-en="Open live">Abrir en vivo</span></button>
               </div>
             </div>
           </article>
@@ -683,7 +714,7 @@
               </div>
               <div class="action-row">
                 <a href="https://kpgraceparts.es" target="_blank" rel="noopener noreferrer" class="pill-action solid" data-es="kpgraceparts.es ↗" data-en="kpgraceparts.es ↗">kpgraceparts.es ↗</a>
-                <button type="button" class="pill-action mb-only" data-jump-macbook="kpg" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</button>
+                <button type="button" class="pill-action" data-jump-macbook="kpg"><span class="on-desk" data-es="Ver en el MacBook ↑" data-en="View in the MacBook ↑">Ver en el MacBook ↑</span><span class="on-phone" data-es="Abrir en vivo" data-en="Open live">Abrir en vivo</span></button>
               </div>
             </div>
           </article>
@@ -801,7 +832,7 @@
 
           <!-- Sticky Focused Single-Column Reader -->
           <div class="cv-reader-sticky">
-            <article class="cv-reader-card" id="cvStageCard" role="tabpanel" aria-labelledby="tab-quadis-se" tabindex="0"></article>
+            <div class="cv-reader-card" id="cvStageCard" role="tabpanel" aria-labelledby="tab-quadis-se" tabindex="0"></div>
           </div>
         </div>
 
@@ -862,13 +893,14 @@
   <div class="toast" id="copyToast" role="status" aria-live="polite">roger.gonzalbo8@gmail.com copiado</div>
 
   <!-- Three.js r160 + GSAP 3.12.5 + ScrollTrigger -->
-  <script src="./assets/mac/apps.js?v=0e5cf8f9" defer></script>
+  <script src="./assets/mac/apps.js?v=397c9426" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 
-  <script src="./assets/js/site.js?v=689c10da" defer></script>
+  <script src="./assets/js/site.js?v=4dfa1442" defer></script>
   <script src="./assets/mac/system.js?v=3424273b" defer></script>
+  <script src="./assets/js/phone-apps.js?v=110bb807" defer></script>
   <script src="./assets/js/lazy-media.js" defer></script>
 </body>
 </html>

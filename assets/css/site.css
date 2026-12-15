@@ -1887,3 +1887,8 @@ html[data-theme="light"] .lamp-bulb-glow {
 @media (max-width: 420px) {
   .nav-pill > .brand { display: none; }
 }
+
+/* Acceso por teclado al MacBook: aparece al tabular hasta él */
+.skip-link.mac-kb-entry { left: 50%; transform: translateX(-50%); top: -80px; z-index: 95; }
+.skip-link.mac-kb-entry:focus { top: 84px; }
+

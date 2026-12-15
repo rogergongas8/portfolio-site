@@ -1,0 +1,75 @@
+/* Móvil: pantalla de inicio con los proyectos en vivo (#live) y visor a pantalla completa (.lv).
+   En escritorio #live no se muestra: allí está el MacBook 3D. */
+.phone-live { display: none; }
+[data-jump-macbook] .on-phone { display: none; }
+
+@media (max-width: 720px) {
+  [data-jump-macbook] .on-desk { display: none; }
+  [data-jump-macbook] .on-phone { display: inline; }
+
+  .phone-live { display: block; padding: 72px 0 24px; }
+  .phone-live .editorial-h2 { margin-bottom: 10px; }
+  .phone-live-sub { margin: 0 0 26px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+
+  .ph-device {
+    position: relative; max-width: 380px; margin: 0 auto; padding: 14px 16px 16px;
+    border-radius: 44px; border: 1px solid var(--border-strong);
+    background: #0b1020 url("../mac/sequoia-wallpaper.webp") center / cover;
+    box-shadow: var(--shadow-elev), inset 0 0 0 6px rgba(0, 0, 0, 0.55);
+    color: #fff; overflow: hidden;
+  }
+  .ph-status { display: flex; align-items: center; justify-content: space-between; padding: 6px 14px 18px; font-size: 13px; font-weight: 600; }
+  .ph-island { width: 86px; height: 24px; border-radius: 999px; background: #000; }
+  .ph-glyphs { font-size: 10px; letter-spacing: 0.04em; opacity: 0.9; }
+
+  .ph-grid { list-style: none; margin: 0; padding: 0 4px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 8px; }
+  .ph-grid li { display: flex; justify-content: center; }
+  .ph-app {
+    display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0;
+    color: #fff; text-decoration: none; -webkit-tap-highlight-color: transparent;
+    transition: transform 160ms cubic-bezier(.2, .8, .2, 1);
+  }
+  .ph-app img { width: 60px; height: 60px; border-radius: 15px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35); }
+  .ph-app span { max-width: 76px; font-size: 11.5px; font-weight: 500; line-height: 1.2; text-align: center; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ph-app:active { transform: scale(0.9); }
+  .ph-app:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 16px; }
+
+  .ph-dock {
+    display: flex; justify-content: space-around; margin-top: 26px; padding: 12px 10px;
+    border-radius: 30px; background: rgba(255, 255, 255, 0.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+  }
+}
+
+/* Visor a pantalla completa (dialog nativo: atrapa el foco y se cierra con Escape) */
+html.lv-lock, html.lv-lock body { overflow: hidden; }
+.lv {
+  width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0;
+  background: var(--bg); color: var(--ink);
+  display: none; flex-direction: column;
+}
+.lv[open] { display: flex; animation: lv-in 280ms cubic-bezier(.2, .8, .2, 1); }
+.lv::backdrop { background: rgba(0, 0, 0, 0.6); }
+@keyframes lv-in { from { transform: translateY(24px) scale(0.98); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lv[open] { animation: none; } }
+
+.lv-bar {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  padding: calc(env(safe-area-inset-top, 0px) + 8px) 10px 8px;
+  border-bottom: 1px solid var(--border); background: var(--glass-strong);
+}
+.lv-close, .lv-ext {
+  min-width: 44px; min-height: 40px; padding: 0 14px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface-2); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none;
+}
+.lv-id { display: flex; flex-direction: column; align-items: center; min-width: 0; line-height: 1.2; }
+.lv-id strong { font-size: 15px; }
+.lv-host { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.lv-body { position: relative; flex: 1; min-height: 0; background: #fff; }
+.lv-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lv-loading { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bg); color: var(--muted); font-size: 14px; z-index: 1; }
+.lv-note { margin: 0; padding: 10px 14px calc(env(safe-area-inset-bottom, 0px) + 10px); border-top: 1px solid var(--border); background: var(--glass-strong); color: var(--muted); font-size: 13px; text-align: center; }
+.lv-note a { color: var(--accent); font-weight: 600; text-decoration: none; }
+
+@media (min-width: 721px) { .phone-only { display: none !important; } }
