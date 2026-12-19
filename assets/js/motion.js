@@ -21,7 +21,7 @@
      --------------------------------------------------------------- */
   if (gsap && !reduced) {
     const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-    tl.from('.hero-giant-title', { yPercent: 18, rotateX: -18, transformPerspective: 900, transformOrigin: '50% 100%', duration: 1.0, clearProps: 'transform' }, 0)
+    tl.from('.hero-giant-title', { y: 20, duration: 0.75, clearProps: 'transform' }, 0)
       .from('.hero-role', { y: 14, opacity: 0, duration: 0.7, clearProps: 'transform,opacity' }, 0.18)
       .from('#pixarLampRig', { y: -140, rotation: -10, transformOrigin: '80% 0%', duration: 1.1, ease: 'elastic.out(1, 0.55)', clearProps: 'transform' }, 0.25)
       .from('.hero-bottom-bar > *', { y: 22, opacity: 0, duration: 0.75, stagger: 0.09, clearProps: 'transform,opacity' }, 0.35);
