@@ -339,4 +339,10 @@
       });
     });
   }
+  /* Keep ScrollTrigger positions accurate whenever "Decisiones clave" expands/collapses */
+  if (ST) {
+    document.querySelectorAll('.case-more').forEach((d) => {
+      d.addEventListener('toggle', () => requestAnimationFrame(() => ST.refresh()));
+    });
+  }
 })();

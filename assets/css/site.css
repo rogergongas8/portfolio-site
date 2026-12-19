@@ -1415,18 +1415,19 @@ html[data-theme="light"] .lamp-bulb-glow {
   z-index: 2;
   display: grid;
   grid-template-columns: minmax(0, 1.08fr) 56px minmax(0, 0.92fr);
-  align-items: center;
+  align-items: start;
   gap: 24px;
 }
 
 .river-stop.reverse .river-visual { grid-column: 3; grid-row: 1; }
 .river-stop.reverse .river-node-col { grid-column: 2; grid-row: 1; }
-.river-stop.reverse .river-copy { grid-column: 1; grid-row: 1; text-align: right; align-items: flex-end; }
+.river-stop.reverse .river-copy { grid-column: 1; grid-row: 1; text-align: left; align-items: flex-start; }
 
 .river-node-col {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
+  padding-top: 8px;
 }
 
 .river-node-dot {
@@ -1473,7 +1474,7 @@ html[data-theme="light"] .lamp-bulb-glow {
 }
 
 .river-stop.reverse .river-copy {
-  margin-left: auto;
+  margin-left: 0;
 }
 
 .river-context {
@@ -1509,7 +1510,7 @@ html[data-theme="light"] .lamp-bulb-glow {
 
 .river-stop.reverse .tag-row,
 .river-stop.reverse .action-row {
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 .tech-pill {

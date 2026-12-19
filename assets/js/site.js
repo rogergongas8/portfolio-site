@@ -2223,19 +2223,38 @@
           });
         });
 
-        ['top', 'stage', 'work', 'cv', 'contact'].forEach(id => {
-          const sec = document.getElementById(id);
-          if (!sec) return;
-          ScrollTrigger.create({
-            trigger: sec, start: id === 'contact' ? 'top 85%' : 'top 45%', end: 'bottom 45%',
-            onToggle: (self) => {
-              if (self.isActive) {
-                document.querySelectorAll('[data-nav]').forEach(l => l.classList.toggle('active', l.dataset.nav === id));
-                refreshNavSlider();
-              }
+        /* Deterministic nav active-state spy (immune to ScrollTrigger refresh & details toggle) */
+        const navSections = ['stage', 'work', 'cv', 'contact']
+          .map(id => ({ id, el: document.getElementById(id) }))
+          .filter(s => s.el);
+        let lastNavId = null;
+        let navTick = false;
+        function syncActiveNav() {
+          navTick = false;
+          const y = window.scrollY;
+          const vh = window.innerHeight;
+          const maxScroll = document.documentElement.scrollHeight - vh;
+          let activeId = null;
+          if (maxScroll > 100 && y >= maxScroll - 60) {
+            activeId = 'contact';
+          } else {
+            const probe = y + vh * 0.42;
+            for (const s of navSections) {
+              const top = s.el.getBoundingClientRect().top + y;
+              if (probe >= top) activeId = s.id;
             }
-          });
-        });
+          }
+          if (activeId !== lastNavId) {
+            lastNavId = activeId;
+            document.querySelectorAll('[data-nav]').forEach(l => l.classList.toggle('active', l.dataset.nav === activeId));
+            refreshNavSlider();
+          }
+        }
+        window.addEventListener('scroll', () => {
+          if (!navTick) { navTick = true; requestAnimationFrame(syncActiveNav); }
+        }, { passive: true });
+        window.addEventListener('resize', syncActiveNav, { passive: true });
+        syncActiveNav();
       } else {
         updateManifestoIllumination(1);
         setScrollProgress3D(1);
