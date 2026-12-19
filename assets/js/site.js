@@ -711,11 +711,13 @@
       function refreshNavSlider() {
         if (!navSlider || !navLinksBar || window.innerWidth <= 720) return;
         const active = navLinksBar.querySelector('.nav-link.active');
-        if (!active || !active.offsetWidth) { navSlider.style.width = '0px'; return; }
-        const pRect = navLinksBar.getBoundingClientRect();
-        const bRect = active.getBoundingClientRect();
-        navSlider.style.width = `${bRect.width}px`;
-        navSlider.style.transform = `translateX(${bRect.left - pRect.left}px)`;
+        if (!active || !active.offsetWidth) {
+          navSlider.style.opacity = '0';
+          return;
+        }
+        navSlider.style.opacity = '1';
+        navSlider.style.width = `${active.offsetWidth}px`;
+        navSlider.style.transform = `translateX(${active.offsetLeft}px)`;
       }
       window.addEventListener('resize', refreshNavSlider);
       document.fonts?.ready.then(refreshNavSlider);
