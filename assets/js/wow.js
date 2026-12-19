@@ -205,14 +205,14 @@
         ]
       };
     }
-    if (/motogp|mecan|mecán|historia|trayectoria|por qu|why/.test(s)) {
+    if (/juniorgp|fim|motogp|mecan|mecán|historia|trayectoria|por qu|why/.test(s)) {
       return {
         text: T(
-          'Antes de programar, Roger fue mecánico de competición durante 6 temporadas en el Mundial MotoGP JuniorGP (2019–2024). Esa etapa le dio una obsesión real por los detalles invisibles, trabajar bajo presión y entregar sin fallos. En 2024 dio el salto al desarrollo (CFGS DAM en Monlau + Quadis en 2025) llevando esa misma precisión al software.',
-          'Before software, Roger spent 6 seasons as a racing mechanic in the MotoGP JuniorGP World Championship (2019–2024). That taught him obsessive attention to invisible details, calm execution under pressure, and zero-excuse delivery. In 2024 he transitioned into software engineering (CFGS DAM + Quadis in 2025).'
+          'Antes de programar, Roger fue mecánico de competición durante 6 temporadas en el Mundial FIM JuniorGP (2019–2024). Esa etapa le dio una obsesión real por los detalles invisibles, trabajar bajo presión y entregar sin fallos. En 2024 dio el salto al desarrollo (CFGS DAM en Monlau + Quadis en 2025) llevando esa misma precisión al software.',
+          'Before software, Roger spent 6 seasons as a racing mechanic in the FIM JuniorGP World Championship (2019–2024). That taught him obsessive attention to invisible details, calm execution under pressure, and zero-excuse delivery. In 2024 he transitioned into software engineering (CFGS DAM + Quadis in 2025).'
         ),
         links: [
-          { label: T('Ver etapa MotoGP', 'View MotoGP stage'), action: () => jumpCv('tab-motogp') }
+          { label: T('Ver etapa FIM JuniorGP', 'View FIM JuniorGP stage'), action: () => jumpCv('tab-motogp') }
         ]
       };
     }
@@ -447,7 +447,7 @@
     return [
       { group: T('Destacado', 'Featured'), title: T('Preguntar a la IA de Roger', 'Ask Roger’s AI'), sub: T('Respuestas rápidas sobre experiencia, stack y proyectos', 'Instant answers on experience, stack & projects'), tag: 'IA', run: () => openAi('chat') },
       { group: T('Destacado', 'Featured'), title: T('Analizar encaje con una oferta', 'Job-fit analyzer'), sub: T('Pega una oferta y comprueba el encaje real', 'Paste a job description and check real fit'), tag: 'Recruiter', run: () => openAi('fit') },
-      { group: T('Destacado', 'Featured'), title: T('Resumen ejecutivo en 30 segundos', '30-second recruiter summary'), sub: T('Full-Stack en Quadis · LLMs/MCP · Swift 6 · MotoGP', 'Full-Stack at Quadis · LLMs/MCP · Swift 6 · MotoGP'), tag: '30s', run: () => { openAi('chat'); pushChat(T('Resumen de Roger', 'Roger summary')); } },
+      { group: T('Destacado', 'Featured'), title: T('Resumen ejecutivo en 30 segundos', '30-second recruiter summary'), sub: T('Full-Stack en Quadis · LLMs/MCP · Swift 6 · FIM JuniorGP', 'Full-Stack at Quadis · LLMs/MCP · Swift 6 · FIM JuniorGP'), tag: '30s', run: () => { openAi('chat'); pushChat(T('Resumen de Roger', 'Roger summary')); } },
       ...PROJECTS_META.map(p => ({
         group: T('Proyectos', 'Projects'),
         title: p.name,
@@ -553,8 +553,8 @@
     document.getElementById('fitSampleLbl').textContent = T('Probar con oferta de ejemplo', 'Try sample role');
     aiPromptsWrap.textContent = '';
     const prompts = lang() === 'en'
-      ? ['LLMs in production?', 'Laravel, Vue & React stack?', 'Why MotoGP → Software?', 'Availability & location?']
-      : ['¿Qué has hecho con LLMs?', '¿Stack Laravel, Vue y React?', '¿Por qué MotoGP → Software?', '¿Disponibilidad e idiomas?'];
+      ? ['LLMs in production?', 'Laravel, Vue & React stack?', 'Why FIM JuniorGP → Software?', 'Availability & location?']
+      : ['¿Qué has hecho con LLMs?', '¿Stack Laravel, Vue y React?', '¿Por qué FIM JuniorGP → Software?', '¿Disponibilidad e idiomas?'];
     prompts.forEach(p => aiPromptsWrap.append(h('button', { type: 'button', class: 'ai-prompt-chip', text: p, onclick: () => pushChat(p) })));
     syncSoundBtn();
   }
