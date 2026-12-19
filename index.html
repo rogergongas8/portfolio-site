@@ -33,6 +33,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 
   <link rel="stylesheet" href="./assets/css/site.css?v=20261219c" />
+  <link rel="stylesheet" href="./assets/css/wow.css?v=20261219d" />
   <link rel="stylesheet" href="./assets/mac/apps.css?v=20261215c" />
   <link rel="stylesheet" href="./assets/mac/system.css?v=20261215c" />
   <link rel="stylesheet" href="./assets/css/phone-apps.css?v=badd9c02" />
@@ -62,6 +63,15 @@
       </div>
 
       <div class="nav-actions">
+        <button type="button" class="nav-util-btn hide-mobile" id="cmdkTrigger" aria-label="Abrir paleta de comandos (⌘K)" data-es-aria-label="Abrir paleta de comandos (⌘K)" data-en-aria-label="Open command palette (⌘K)" title="Paleta rápida (⌘K)">
+          <span>⌘K</span>
+        </button>
+
+        <button type="button" class="nav-util-btn hide-mobile sound-on" id="soundToggleBtn" aria-pressed="true" aria-label="Sonido táctil activado" title="Sonido táctil">
+          <svg class="ico-snd-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <svg class="ico-snd-off" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        </button>
+
         <div class="lang-toggle" role="group" aria-label="Selector de idioma" data-es-aria-label="Selector de idioma" data-en-aria-label="Language">
           <button type="button" class="lang-btn active" data-set-lang="es" aria-pressed="true" lang="es" aria-label="ES · Español">ES</button>
           <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false" lang="en" aria-label="EN · English">EN</button>
@@ -452,6 +462,14 @@
                            data-en="Every app opens live, running its own code. Try the Apple menu, Spotlight (⌘K) or the Trash.">
                           Cada app se abre en vivo, con su propio código. Prueba el menú de la manzana, Spotlight (⌘K) o la Papelera.
                         </p>
+                      </div>
+
+                      <div class="macos-widget" id="macGhWidget">
+                        <div class="gh-widget-head">
+                          <span class="gh-live-dot">GITHUB · LIVE</span>
+                          <a href="https://github.com/rogergongas8" target="_blank" rel="noopener noreferrer" class="gh-link">@rogergongas8 ↗</a>
+                        </div>
+                        <div class="gh-list" id="macGhList"></div>
                       </div>
                     </div>
 
@@ -991,6 +1009,7 @@
   <script src="./assets/js/motion.js?v=20261219c" defer></script>
   <script src="./assets/mac/system.js?v=20261215b" defer></script>
   <script src="./assets/js/phone-apps.js?v=110bb807" defer></script>
+  <script src="./assets/js/wow.js?v=20261219d" defer></script>
   <script src="./assets/js/lazy-media.js" defer></script>
 </body>
 </html>
