@@ -347,7 +347,8 @@
       const note = (icon, app, title, body, run) => { const b = h('button', { type: 'button', class: 'nc-note' }, h('img', { src: icon, alt: '', width: 30, height: 30 }), h('div', {}, h('small', { text: app }), h('strong', { text: title }), h('span', { text: body }))); b.addEventListener('click', () => { toggleNotifications(); run(); }); return b; };
       nc = h('aside', { class: 'nc', 'aria-label': 'Centro de notificaciones' },
         h('div', { class: 'nc-widget' }, h('small', { text: 'Barcelona' }), h('strong', { text: day.charAt(0).toUpperCase() + day.slice(1) }), h('span', { text: 'Soleado, como casi siempre' })),
-        note('./assets/macos/terminal.webp', 'Terminal', 'Hay comandos escondidos', 'Prueba neofetch o sudo hire roger', () => WM().open('terminal')),
+        note('./assets/macos/apps/qstack.svg', 'qstack · Seguridad IA', '¿Cae tu agente en Prompt Injection?', 'Abre el laboratorio Red-Team o ejecuta redteam en Terminal', () => WM().open('qstack')),
+        note('./assets/macos/terminal.webp', 'Terminal', 'Comandos de auditoría y easter eggs', 'Prueba redteam, qstack, xray o sudo hire roger', () => WM().open('terminal')),
         note('./assets/macos/apps/trash-full.svg', 'Papelera', 'La Papelera no está vacía', 'Mejor no mires lo que hay dentro', () => WM().open('trash')),
         note('./assets/macos/apps/aisearch.svg', 'Buscador IA', 'Prueba a escribir como hablas', '«Algo 4x4 para esquiar, que no sea diésel»', () => WM().open('aisearch')),
         note('./assets/macos/mail.webp', 'Mail', 'Roger está a un correo de distancia', EMAIL, () => WM().open('mail')));

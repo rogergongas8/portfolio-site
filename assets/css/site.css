@@ -181,7 +181,7 @@ p, li { text-wrap: pretty; }
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  max-width: 1060px;
+  max-width: 1160px;
   height: 54px;
   padding: 0 10px 0 14px;
   background: var(--glass);
@@ -1252,7 +1252,6 @@ html[data-theme="light"] .lamp-bulb-glow {
 }
 .sq-agentworld { background: linear-gradient(145deg, #1E293B 0%, #0F172A 55%, #2563EB 100%); }
 .sq-bcnmap     { background: linear-gradient(145deg, #0EA5E9 0%, #1D4ED8 60%, #0F172A 100%); }
-.sq-signcraft  { background: linear-gradient(145deg, #6366F1 0%, #4338CA 62%, #1E1B4B 100%); }
 .sq-aisearch   { background: linear-gradient(145deg, #19C3A0 0%, #0E8F76 60%, #0B1B2E 100%); color: #fff; }
 .sq-casete     { background: linear-gradient(145deg, #18181B 0%, #050507 68%, #38BDF8 100%); }
 .sq-miaustico  { background: linear-gradient(145deg, #3B66D4 0%, #2753AF 62%, #FF9419 100%); }

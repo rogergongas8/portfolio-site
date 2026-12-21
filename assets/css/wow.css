@@ -463,3 +463,384 @@
   .wow-backdrop { padding: 18px 10px; place-items: end center; }
   .ai-modal { max-height: 86vh; border-radius: 20px; }
 }
+
+
+/* =====================================================
+   WOW 2.0: X-RAY BLUEPRINT MODE (⌘E), AI & SECURITY SWITCHBOARD,
+   AND ROGER AI 2.0 GUARDRAIL TELEMETRY
+   ===================================================== */
+
+@media (max-width: 1020px) {
+  .hide-tablet { display: none !important; }
+}
+
+.xray-toggle-btn.xray-on {
+  color: #13110E;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+html[data-theme="light"] .xray-toggle-btn.xray-on {
+  color: #FAF8F4;
+}
+
+/* Subtle Engineering Blueprint Grid & Crosshair Frame when X-Ray is active */
+html[data-xray="on"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 88;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--accent) 11%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 11%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 50%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 50%, #000 45%, transparent 100%);
+}
+
+html[data-xray="on"] .river-stop,
+html[data-xray="on"] .hero-intro-card,
+html[data-xray="on"] .criteria-console,
+html[data-xray="on"] .cv-reader-card {
+  outline: 1px dashed color-mix(in srgb, var(--accent) 44%, transparent);
+  outline-offset: 6px;
+}
+
+/* Floating X-Ray Telemetry HUD Bar */
+.xray-hud {
+  position: fixed;
+  top: 78px;
+  left: 0;
+  right: 0;
+  z-index: 91;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+.xray-hud[hidden] { display: none; }
+.xray-hud-inner {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid color-mix(in srgb, var(--accent) 52%, var(--border-strong));
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--body);
+}
+.xray-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.xray-pill-live {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  background: var(--accent-soft);
+}
+.xray-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald);
+}
+.xray-close-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  transition: transform 150ms var(--ease-out), border-color 150ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .xray-close-btn:hover { border-color: var(--accent); }
+}
+.xray-close-btn:active { transform: scale(0.96); }
+
+/* Injected Per-Project & Per-Section Blueprint Spec Boxes */
+.xray-spec-box {
+  display: none;
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface-2) 88%, var(--accent-soft));
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border-strong));
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--body);
+  flex-direction: column;
+  gap: 4px;
+}
+html[data-xray="on"] .xray-spec-box { display: flex; }
+.xray-spec-wide { width: 100%; flex-basis: 100%; margin-top: 10px; }
+.xray-spec-head {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.xray-spec-box.xray-zero-ai {
+  border-color: color-mix(in srgb, var(--emerald) 46%, var(--border-strong));
+}
+.xray-spec-box.xray-zero-ai .xray-spec-head {
+  color: var(--emerald);
+}
+.xray-spec-row {
+  color: var(--ink);
+  font-size: 11px;
+}
+
+/* =====================================================
+   CHAPTER 2.5: AI GOVERNANCE & CYBERSECURITY SWITCHBOARD (#criteria)
+   ===================================================== */
+.criteria-sec {
+  position: relative;
+  padding: clamp(72px, 9vw, 118px) 0 clamp(32px, 4vw, 56px);
+}
+.criteria-head {
+  max-width: 780px;
+  margin: 0 auto clamp(28px, 4vw, 44px);
+  text-align: center;
+}
+.criteria-head .editorial-h2 {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+.criteria-lead {
+  margin: 0 auto;
+  max-width: 66ch;
+}
+
+.criteria-console {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 18px;
+  padding: 18px;
+  border-radius: 26px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-elev);
+}
+.criteria-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.crit-tab {
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: transform 150ms var(--ease-out), border-color 160ms ease, background-color 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .crit-tab:hover {
+    border-color: var(--border-strong);
+  }
+}
+.crit-tab:active { transform: scale(0.98); }
+.crit-tab.active {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 56%, var(--border-strong));
+}
+.crit-tab-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.crit-tab-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.crit-tab.active .crit-tab-sub { color: var(--body); }
+
+.criteria-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 6px 6px 14px;
+  border-left: 1px solid var(--border);
+  min-width: 0;
+}
+.crit-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.crit-card {
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.crit-naive {
+  border-color: color-mix(in srgb, #E05A5A 34%, var(--border));
+}
+.crit-arch {
+  border-color: color-mix(in srgb, var(--emerald) 44%, var(--border));
+}
+.crit-badge {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.crit-badge-bad {
+  color: #E05A5A;
+  background: color-mix(in srgb, #E05A5A 13%, transparent);
+  border: 1px solid color-mix(in srgb, #E05A5A 32%, transparent);
+}
+html[data-theme="light"] .crit-badge-bad { color: #A62626; }
+.crit-badge-good {
+  color: var(--emerald);
+  background: color-mix(in srgb, var(--emerald) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--emerald) 34%, transparent);
+}
+.crit-card-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0;
+}
+.crit-card-body {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--body);
+}
+.crit-code {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.crit-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 4px;
+}
+.crit-limit {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 64ch;
+}
+.crit-cta { flex-shrink: 0; }
+
+/* Roger AI 2.0 Guardrail & Tool-Trace Pills */
+.ai-trace {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.ai-trace-chip {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--muted);
+}
+.ai-trace-chip.ok {
+  color: var(--emerald);
+  border-color: color-mix(in srgb, var(--emerald) 40%, transparent);
+  background: color-mix(in srgb, var(--emerald) 12%, transparent);
+}
+.ai-trace-chip.bad {
+  color: #E05A5A;
+  border-color: color-mix(in srgb, #E05A5A 44%, transparent);
+  background: color-mix(in srgb, #E05A5A 13%, transparent);
+}
+html[data-theme="light"] .ai-trace-chip.bad { color: #A62626; }
+.ai-msg.bot.bot-blocked {
+  border-color: color-mix(in srgb, #E05A5A 44%, var(--border-strong));
+}
+.ai-prompt-chip.ai-prompt-danger {
+  border-color: color-mix(in srgb, #E05A5A 38%, var(--border));
+  color: var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ai-prompt-chip.ai-prompt-danger:hover {
+    border-color: #E05A5A;
+    background: color-mix(in srgb, #E05A5A 13%, transparent);
+  }
+}
+
+@media (max-width: 960px) {
+  .criteria-console {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+  .criteria-stage {
+    padding: 12px 2px 2px;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .criteria-tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scroll-snap-type: x mandatory;
+  }
+  .crit-tab {
+    flex: 0 0 245px;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-util-btn.hide-mobile, .xray-hud .hide-mobile { display: none !important; }
+  .xray-toggle-btn { width: 30px; height: 30px; padding: 0; }
+  .crit-compare { grid-template-columns: 1fr; }
+  .crit-foot { flex-direction: column; align-items: stretch; }
+  .crit-cta { width: 100%; justify-content: center; }
+  .xray-hud { top: 64px; padding: 0 10px; }
+  .xray-hud-inner { font-size: 10px; padding: 6px 10px; gap: 6px; }
+}

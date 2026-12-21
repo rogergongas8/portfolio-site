@@ -9,7 +9,7 @@
     es: { close: 'Cerrar', ext: 'Abrir en una pestaña nueva', loading: 'Cargando en vivo…', replica: 'Réplica interactiva de la app nativa', shop: 'Réplica interactiva · la tienda real está en kpgraceparts.es', login: '¿Quieres iniciar sesión? Ábrela en una pestaña nueva ↗', site: 'Web del producto' },
     en: { close: 'Close', ext: 'Open in a new tab', loading: 'Loading live…', replica: 'Interactive replica of the native app', shop: 'Interactive replica · the real shop is kpgraceparts.es', login: 'Want to sign in? Open it in a new tab ↗', site: 'Product site' }
   };
-  const NAMES = { aisearch: 'Buscador IA', agentworld: 'AgentWorld', bcnmap: 'BcnMap', signcraft: 'SignCraft', miaustico: 'Miaustico', kpg: 'KPG Race Parts', casete: 'Casete' };
+  const NAMES = { aisearch: 'Buscador IA', qstack: 'qstack', agentworld: 'AgentWorld', bcnmap: 'BcnMap', miaustico: 'Miaustico', kpg: 'KPG Race Parts', casete: 'Casete' };
 
   function h(tag, attrs, ...kids) {
     const e = document.createElement(tag);

@@ -913,14 +913,14 @@
          ===================================================== */
       const realMacApps = {
         aisearch:   { menu: 'Buscador IA', tag: 'Laravel · Claude · Ollama',          poster: './assets/projects/aisearch.webp' },
+        qstack:     { menu: 'qstack',      tag: 'AI Governance · MCP Security · Python', poster: './assets/projects/qstack.webp' },
         agentworld: { menu: 'AgentWorld',  tag: 'Swift 6 · SwiftUI · MCP',            poster: './assets/projects/agentworld.webp' },
         bcnmap:     { menu: 'BcnMap',      tag: 'React · MapLibre · Laravel · Groq',  poster: './assets/projects/bcn.webp' },
-        signcraft:  { menu: 'SignCraft',   tag: 'Nuxt · Neon · Stripe · Gemini',      poster: './assets/projects/sign.webp' },
         miaustico:  { menu: 'Miaustico',   tag: 'Next.js 16 · Supabase · Zustand',    poster: './assets/projects/mia.webp' },
         kpg:        { menu: 'KPG Race',    tag: 'Shopify Horizon · Liquid',           poster: './assets/projects/kpg.webp' },
         casete:     { menu: 'Casete',      tag: 'SwiftUI · AppKit · EventKit',        poster: './assets/projects/casete.webp' }
       };
-      const showcaseOrder = ['agentworld', 'bcnmap', 'aisearch', 'miaustico', 'signcraft', 'casete', 'kpg'];
+      const showcaseOrder = ['agentworld', 'qstack', 'bcnmap', 'aisearch', 'miaustico', 'casete', 'kpg'];
       let showcaseStarted = false;
 
       /* Gestor de ventanas del MacBook: cada app abre su propia ventana, en vivo (iframe o app nativa en JS).
@@ -1237,28 +1237,28 @@
         },
         'ai-arch': {
           es: {
-            kicker: 'ESTACIÓN 03 · IA APLICADA (2026)',
-            title: 'Inteligencia Artificial Aplicada & MCP',
-            period: 'Claude · Amazon Bedrock · MCP · Ollama · Groq · Gemini',
-            summary: 'Diseño sistemas con IA centrados en latencia medida, coste predecible y coordinación real entre herramientas.',
+            kicker: 'ESTACIÓN 03 · IA APLICADA Y CIBERSEGURIDAD (2026)',
+            title: 'Gobernanza de IA, MCP y Seguridad Aplicada',
+            period: 'qstack · Claude · Amazon Bedrock · MCP · Ollama · Groq',
+            summary: 'Diseño sistemas con IA centrados en fronteras deterministas de seguridad, latencia medida, coste predecible y cero alucinación sobre datos de negocio.',
             bullets: [
-              'Cursos de Anthropic (2026): Claude with Amazon Bedrock, Model Context Protocol: Advanced Topics, Claude Code 101 e Introduction to Claude Cowork.',
-              'Buscador de vehículos con IA (paquete Composer en PHP/Laravel): benchmark sobre 50.000 coches reduciendo el tiempo de respuesta de 1,2 s (Claude Haiku) a 0,49 s a menos de la mitad de coste.',
-              'Memoria compartida vía servidores MCP en AgentWorld, planificación multimodal con Groq en BcnMap y generación de propuestas con Gemini en SignCraft.'
+              'qstack (open source): framework de gobernanza y seguridad para agentes de código y MCP con reglas deny/ask/allow, linter estático en Python (check-policy.py) y modelado explícito de límites ante Prompt Injection.',
+              'Buscador de vehículos con IA (paquete Composer en PHP/Laravel): benchmark sobre 50.000 coches reduciendo el tiempo de respuesta de 1,2 s (Claude Haiku) a 0,49 s a menos de la mitad de coste y 0 % de vehículos inventados.',
+              'Certificaciones Anthropic (2026): Claude with Amazon Bedrock, Model Context Protocol: Advanced Topics, Claude Code 101 e Introduction to Claude Cowork.'
             ],
-            tags: ['Claude', 'Amazon Bedrock', 'MCP', 'Claude Code', 'Ollama', 'OpenRouter', 'Groq', 'Gemini']
+            tags: ['qstack Governance', 'Prompt Injection Defense', 'Claude', 'Amazon Bedrock', 'MCP', 'Python', 'Ollama', 'Groq']
           },
           en: {
-            kicker: 'STATION 03 · APPLIED AI (2026)',
-            title: 'Applied Artificial Intelligence & MCP',
-            period: 'Claude · Amazon Bedrock · MCP · Ollama · Groq · Gemini',
-            summary: 'Shipping pragmatic LLM systems built around low latency, predictable cost, and agentic tool use.',
+            kicker: 'STATION 03 · APPLIED AI & CYBERSECURITY (2026)',
+            title: 'AI Governance, MCP & Applied Security',
+            period: 'qstack · Claude · Amazon Bedrock · MCP · Ollama · Groq',
+            summary: 'Architecting pragmatic LLM systems around deterministic security boundaries, measured latency, predictable cost, and zero business-data hallucination.',
             bullets: [
-              'Anthropic courses (2026): Claude with Amazon Bedrock, Model Context Protocol: Advanced Topics, Claude Code 101, and Introduction to Claude Cowork.',
-              'AI Car Search (Laravel/PHP Composer plugin): benchmarked on 50,000 cars cutting latency from 1.2 s (Claude Haiku) to 0.49 s at less than half the cost.',
-              'Shared MCP memory in AgentWorld, real-time Groq routing in BcnMap, and interactive Gemini proposals in SignCraft.'
+              'qstack (open source): governance and security framework for coding agents & MCP featuring deny/ask/allow policies, a static Python linter (check-policy.py), and transparent threat-boundary documentation.',
+              'AI Car Search (Laravel/PHP Composer plugin): benchmarked on 50,000 cars cutting latency from 1.2 s (Claude Haiku) to 0.49 s at less than half the cost with zero hallucinated inventory.',
+              'Anthropic certifications (2026): Claude with Amazon Bedrock, Model Context Protocol: Advanced Topics, Claude Code 101, and Introduction to Claude Cowork.'
             ],
-            tags: ['Claude', 'Amazon Bedrock', 'MCP', 'Claude Code', 'Ollama', 'OpenRouter', 'Groq', 'Gemini']
+            tags: ['qstack Governance', 'Prompt Injection Defense', 'Claude', 'Amazon Bedrock', 'MCP', 'Python', 'Ollama', 'Groq']
           }
         },
         'beyond-quadis': {
@@ -1269,7 +1269,7 @@
             summary: 'Fuera de Quadis utilizo otros ecosistemas para lanzar aplicaciones de escritorio, SaaS y proyectos comerciales completos.',
             bullets: [
               'Desarrollo nativo para macOS con Swift 6, SwiftUI, AppKit, SwiftTerm y EventKit (AgentWorld y Casete).',
-              'Aplicaciones web y entregas a clientes: Miaustico en Next.js 16 + TypeScript + Supabase, SignCraft en Nuxt + Neon + Drizzle + Stripe, y KPG Race Parts en Shopify Horizon + Liquid.'
+              'Aplicaciones web y entregas a clientes: Miaustico en Next.js 16 + TypeScript + Supabase y KPG Race Parts en Shopify Horizon + Liquid.'
             ],
             tags: ['Swift 6', 'SwiftUI & AppKit', 'React & Next.js 16', 'Nuxt', 'TypeScript', 'Supabase', 'Shopify Liquid']
           },
@@ -1280,7 +1280,7 @@
             summary: 'Outside Quadis I build native Apple apps, modern full-stack products, and e-commerce for real clients.',
             bullets: [
               'Native macOS engineering with Swift 6, SwiftUI, AppKit, SwiftTerm, and EventKit (AgentWorld & Casete).',
-              'Client & SaaS products: Miaustico (Next.js 16 + TypeScript + Supabase), SignCraft (Nuxt + Neon + Drizzle + Stripe), and KPG Race Parts (Shopify Horizon + Liquid).',
+              'Client & web products: Miaustico (Next.js 16 + TypeScript + Supabase) and KPG Race Parts (Shopify Horizon + Liquid).',
             ],
             tags: ['Swift 6', 'SwiftUI & AppKit', 'React & Next.js 16', 'Nuxt', 'TypeScript', 'Supabase', 'Shopify Liquid']
           }
@@ -2224,7 +2224,7 @@
         });
 
         /* Deterministic nav active-state spy (immune to ScrollTrigger refresh & details toggle) */
-        const navSections = ['stage', 'work', 'cv', 'contact']
+        const navSections = ['stage', 'criteria', 'work', 'cv', 'contact']
           .map(id => ({ id, el: document.getElementById(id) }))
           .filter(s => s.el);
         let lastNavId = null;

@@ -108,9 +108,9 @@
       { side: 'l', x: 0.135, y: 0.40, es: 'Laravel · PHP', en: 'Laravel · PHP', d: 1.0 },
       { side: 'l', x: 0.205, y: 0.52, es: 'Vue.js · JS', en: 'Vue.js · JS', d: 0.6 },
       { side: 'l', x: 0.120, y: 0.63, es: 'APIs y datos', en: 'APIs & data', d: 0.8 },
-      { side: 'r', x: 0.800, y: 0.535, es: 'LLMs', en: 'LLMs', d: 0.7 },
+      { side: 'r', x: 0.800, y: 0.535, es: 'LLMs · MCP', en: 'LLMs · MCP', d: 0.7 },
       { side: 'r', x: 0.865, y: 0.635, es: 'Agentes IA', en: 'AI agents', d: 1.0 },
-      { side: 'r', x: 0.775, y: 0.715, es: 'Automatización', en: 'Automation', d: 0.55 }
+      { side: 'r', x: 0.775, y: 0.715, es: 'Seguridad IA', en: 'AI Security', d: 0.55 }
     ];
     const layer = document.createElement('div');
     layer.className = 'stack-constellation';
@@ -128,7 +128,7 @@
       layer.appendChild(g);
     };
     groupLabel('l', 'Full-stack web', 'Full-stack web');
-    groupLabel('r', 'IA y automatización', 'AI & automation');
+    groupLabel('r', 'IA, MCP y seguridad', 'AI, MCP & security');
 
     const items = NODES.map((n, i) => {
       const outer = document.createElement('div');

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <clipPath id="sq"><path d="M50 4C82 4 96 6 96 50S82 96 50 96 4 94 4 50 18 4 50 4Z"/></clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#172026"/>
+      <stop offset="100%" stop-color="#090C10"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="50%" cy="44%" r="52%">
+      <stop offset="0%" stop-color="#4FA382" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#D9B36C" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#090C10" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shieldFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#23313A"/>
+      <stop offset="100%" stop-color="#11181E"/>
+    </linearGradient>
+    <linearGradient id="goldStroke" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6E3B4"/>
+      <stop offset="52%" stop-color="#D9B36C"/>
+      <stop offset="100%" stop-color="#8A6522"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.34"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect width="100" height="100" fill="url(#bg)"/>
+    <circle cx="50" cy="46" r="40" fill="url(#aura)"/>
+    <g stroke="#D9B36C" stroke-opacity="0.14" stroke-width="1">
+      <line x1="18" y1="32" x2="82" y2="32"/>
+      <line x1="18" y1="50" x2="82" y2="50"/>
+      <line x1="18" y1="68" x2="82" y2="68"/>
+    </g>
+    <!-- Sculpted Governance Shield -->
+    <path d="M50 18 L75 27 V48 C75 65.5 63.8 77.4 50 83 C36.2 77.4 25 65.5 25 48 V27 Z"
+          fill="url(#shieldFill)" stroke="url(#goldStroke)" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Inner Policy Gate Circuit (deny / ask / allow) -->
+    <path d="M37 42 H63 M37 52 H55 M37 62 H49" stroke="#E5DEC9" stroke-opacity="0.42" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="63" cy="42" r="3.4" fill="#EF4444"/>
+    <circle cx="58" cy="52" r="3.4" fill="#F5C469"/>
+    <circle cx="54" cy="62" r="3.8" fill="#4FA382"/>
+    <path d="M51.5 62 L53.4 63.8 L56.8 60.2" fill="none" stroke="#09130E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M50 4.75C81.6 4.75 95.25 6.75 95.25 50S81.6 95.25 50 95.25 4.75 93.25 4.75 50 18.4 4.75 50 4.75Z" fill="none" stroke="url(#rim)" stroke-width="1.5"/>
+</svg>
