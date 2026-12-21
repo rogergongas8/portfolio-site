@@ -2224,7 +2224,7 @@
         });
 
         /* Deterministic nav active-state spy (immune to ScrollTrigger refresh & details toggle) */
-        const navSections = ['stage', 'criteria', 'work', 'cv', 'contact']
+        const navSections = ['stage', 'work', 'cv', 'contact']
           .map(id => ({ id, el: document.getElementById(id) }))
           .filter(s => s.el);
         let lastNavId = null;

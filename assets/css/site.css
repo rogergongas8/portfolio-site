@@ -181,7 +181,7 @@ p, li { text-wrap: pretty; }
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  max-width: 1160px;
+  max-width: 1060px;
   height: 54px;
   padding: 0 10px 0 14px;
   background: var(--glass);

@@ -489,6 +489,7 @@
     <nav class="qs-tabs" role="tablist" aria-label="qstack views">
       <button type="button" class="qs-tab active" role="tab" aria-selected="true" data-tab="sim" id="tabSimBtn">Firewall &amp; Red-Team</button>
       <button type="button" class="qs-tab" role="tab" aria-selected="false" data-tab="lint" id="tabLintBtn">check-policy.py</button>
+      <button type="button" class="qs-tab" role="tab" aria-selected="false" data-tab="principles" id="tabPrinBtn">Criterio IA</button>
       <button type="button" class="qs-tab" role="tab" aria-selected="false" data-tab="matrix" id="tabMatBtn">Threat Matrix</button>
     </nav>
 
@@ -587,6 +588,14 @@
             <tbody id="matBody"></tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: AI ENGINEERING PRINCIPLES & WHEN NOT TO USE AI -->
+    <section class="qs-view" id="view-principles" role="tabpanel">
+      <div class="sim-layout">
+        <aside class="sim-sidebar" id="prinList" aria-label="AI engineering principles"></aside>
+        <div class="sim-stage" id="prinStage"></div>
       </div>
     </section>
   </main>
@@ -1224,11 +1233,154 @@
         });
       }
 
+      const PRINCIPLES = [
+        {
+          id: 'boundaries',
+          chip: 'DENY > ASK',
+          chipCls: 'chip-deny',
+          title: { es: '01 · Prompts ≠ Fronteras de seguridad', en: '01 · Prompts ≠ Security boundaries' },
+          sub: { es: 'Políticas deterministas fuera del modelo frente a Prompt Injection', en: 'Deterministic gates outside model weights vs Prompt Injection' },
+          naiveTitle: { es: 'Riesgo habitual: confiar en el System Prompt', en: 'Common pitfall: trusting the System Prompt' },
+          naiveBody: {
+            es: 'Un LLM mezcla instrucciones del sistema y texto externo (un PR, un ticket o una web) en la misma ventana de tokens. Un Prompt Injection indirecto basta para secuestrar sus herramientas.',
+            en: 'An LLM merges system instructions and external untrusted text (a PR, ticket, or webpage) inside the same token stream. One indirect Prompt Injection hijacks tool execution.'
+          },
+          archTitle: { es: 'Arquitectura real: puertas deny > ask > allow en código', en: 'Production pattern: deny > ask > allow code gates' },
+          archBody: {
+            es: 'Las lecturas de secretos (.env, .pem) y comandos destructivos se bloquean antes de ejecutar la herramienta (< 0,15 ms). Las mutaciones externas exigen confirmación humana y check-policy.py valida la configuración en CI.',
+            en: 'Secret reads (.env, .pem) and destructive shell calls are refused in code before execution (< 0.15 ms). External mutations require human approval and check-policy.py validates rules in CI.'
+          },
+          code: `- id: secrets-no-read\n  capability: fs_read\n  effect: deny\n  match: ["**/.env", "**/.env.*", "**/*.pem", "**/*.key"]\n  exclude: ["**/.env.example"]`,
+          limit: {
+            es: 'Límite documentado: bloquear fs_read protege las herramientas de lectura del agente, no un subshell libre (sh -c). Los secretos reales de producción nunca deben vivir en el disco local.',
+            en: 'Documented boundary: denying fs_read blocks file tools, not an unconstrained subshell (sh -c). Real production secrets must never sit on a developer workstation.'
+          }
+        },
+        {
+          id: 'hallucination',
+          chip: '0% INVENCIÓN',
+          chipCls: 'chip-allow',
+          title: { es: '02 · La IA traduce; el código decide', en: '02 · AI translates; deterministic code decides' },
+          sub: { es: '0 % alucinación en catálogos de 50.000 vehículos', en: '0% hallucination across 50,000-vehicle catalogues' },
+          naiveTitle: { es: 'Riesgo habitual: generación libre sobre datos de negocio', en: 'Common pitfall: free-form LLM answers over business data' },
+          naiveBody: {
+            es: 'Dejar que el LLM redacte directamente stock o precios produce artículos inexistentes, cuotas mal calculadas y exposición innecesaria de registros en el prompt.',
+            en: 'Letting an LLM draft inventory or pricing directly leads to hallucinated stock, wrong monthly quotes, and unnecessary record exposure.'
+          },
+          archTitle: { es: 'Arquitectura real: esquema cerrado + SQL como única fuente de verdad', en: 'Production pattern: closed schema + SQL as sole source of truth' },
+          archBody: {
+            es: 'En el Buscador IA el modelo solo traduce la frase («SUV híbrido familiar < 350 €/mes») a filtros tipados y validados. Los resultados salen 100 % de SQL real, relajando criterios de forma controlada si no hay stock exacto.',
+            en: 'In AI Car Search the model only translates plain language ("family hybrid SUV < €350/mo") into strictly typed filters. Vehicles come 100% from real SQL, with deterministic relaxation if stock is empty.'
+          },
+          code: `intent("SUV híbrido < 350€/mes") => { body: "SUV", fuel: "HEV", maxQuota: 350 }\nCatalogue::whereFilters($validated)->paginate(24); // 0% hallucinated stock`,
+          limit: {
+            es: 'Límite documentado: ante criterios subjetivos que no existen en base de datos («divertido en curvas»), la interfaz muestra con transparencia qué filtros objetivos aplicó.',
+            en: 'Documented boundary: for subjective traits absent from the database ("fun in corners"), the UI transparently shows which objective filters matched.'
+          }
+        },
+        {
+          id: 'when-no-ai',
+          chip: '0.49s vs 1.20s',
+          chipCls: 'chip-ask',
+          title: { es: '03 · Cuándo NO meter un LLM', en: '03 · When NOT to use an LLM' },
+          sub: { es: 'Benchmark medido, coste a escala y privacidad sin PII', en: 'Measured latency benchmark, cost at scale & zero-PII privacy' },
+          naiveTitle: { es: 'Riesgo habitual: usar un LLM grande para todo', en: 'Common pitfall: using a frontier LLM for every problem' },
+          naiveBody: {
+            es: 'Invocar un LLM generalista en cada interacción sube la latencia por encima de 1,2 s, encarece la operación y envía datos de usuarios a terceros cuando el código determinista lo resuelve mejor.',
+            en: 'Calling a frontier LLM on every click pushes latency past 1.2 s, inflates costs, and ships user data to third parties when deterministic logic works better.'
+          },
+          archTitle: { es: 'Criterio real: clasificador de 0,49 s donde aporta; 0 % IA donde sobra', en: 'Production pattern: 0.49 s classifier where needed; 0% AI where code wins' },
+          archBody: {
+            es: 'Sobre 50.000 coches medí un clasificador dedicado (0,49 s y < 50 % de coste) frente a Claude Haiku (1,20 s). Y en Miaustico (2 universidades), Casete o KPG decidí 0 % IA en runtime: acceso por PIN sin recoger emails y latencia instantánea.',
+            en: 'Across 50,000 cars I measured a dedicated classifier (0.49 s, <50% cost) beating Claude Haiku (1.20 s). And in Miaustico (2 universities), Casete, and KPG I chose 0% runtime AI: zero-email PIN privacy and instant response.'
+          },
+          code: `Benchmark (50,000 vehicles):\n• Frontier Haiku LLM  : 1.20 s p50 | 1.00x cost\n• Dedicated Classifier: 0.49 s p50 | 0.42x cost (-59% latency)\n• Miaustico / Casete  : 0.00 ms AI | 0% student PII egress`,
+          limit: {
+            es: 'Límite documentado: un clasificador ligero brilla en dominios acotados, pero ante consultas ambiguas multi-intención necesita fallback o relajación determinista.',
+            en: 'Documented boundary: a compact classifier excels on bounded schemas, while ambiguous multi-intent queries need deterministic fallback relaxation.'
+          }
+        },
+        {
+          id: 'layered-defense',
+          chip: 'WORKTREE + CSP',
+          chipCls: 'chip-warn',
+          title: { es: '04 · Defensa en capas (Agentes + Web)', en: '04 · Layered defense (Agents + Web)' },
+          sub: { es: 'Aislamiento por git worktree, Shadow DOM, CSP y textContent', en: 'Git worktree isolation, Shadow DOM, CSP & textContent sinks' },
+          naiveTitle: { es: 'Riesgo habitual: varios agentes en la misma carpeta y DOM inseguro', en: 'Common pitfall: shared agent folders & unsafe DOM sinks' },
+          naiveBody: {
+            es: 'Correr varios agentes CLI sobre el mismo árbol de archivos provoca colisiones silenciosas, mientras que insertar entradas con innerHTML abre vectores XSS.',
+            en: 'Running multiple CLI agents on one directory causes silent overwrites, while rendering user text via innerHTML opens DOM XSS vectors.'
+          },
+          archTitle: { es: 'Arquitectura real: aislamiento físico de archivos y cabeceras estrictas', en: 'Production pattern: filesystem isolation & strict browser headers' },
+          archBody: {
+            es: 'AgentWorld aísla cada agente en su propio git worktree sin telemetría. En web aplico Shadow DOM para widgets en terceros, CSP frame-ancestors \'self\' + nosniff y nodos textContent.',
+            en: 'AgentWorld isolates each agent in its own git worktree with zero telemetry. On the web I enforce Shadow DOM isolation, CSP frame-ancestors \'self\' + nosniff, and textContent sinks.'
+          },
+          code: `1. Agent isolation : git worktree add ../wt-agent-1 -b feat/isolated\n2. Repo governance : CODEOWNERS on /.kiro/ /.claude/ + check-policy.py\n3. Web surface     : CSP frame-ancestors 'self'; textContent (0 XSS sinks)`,
+          limit: {
+            es: 'Límite documentado: los hooks de repositorio corren con permisos del usuario local; cualquier repo clonado desconocido debe abrirse en modo no confiable hasta revisarlo.',
+            en: 'Documented boundary: repo hooks run with local user privileges; freshly cloned untrusted repos must block hooks and MCP until audited.'
+          }
+        }
+      ];
+
+      let activePrin = PRINCIPLES[0].id;
+
+      function renderPrinciples() {
+        const list = document.getElementById('prinList');
+        const stage = document.getElementById('prinStage');
+        if (!list || !stage) return;
+        list.textContent = '';
+        list.append(h('div', { class: 'sim-side-label', text: T('Criterio en Producción (4)', 'Production Judgment (4)') }));
+        PRINCIPLES.forEach(p => {
+          list.append(h('button', {
+            type: 'button',
+            class: 'atk-card' + (p.id === activePrin ? ' active' : ''),
+            onclick: () => { activePrin = p.id; renderPrinciples(); }
+          },
+            h('div', { class: 'atk-top' },
+              h('span', { text: p.title[lang] }),
+              h('span', { class: `chip ${p.chipCls} tabular`, text: p.chip })
+            ),
+            h('div', { class: 'atk-sub', text: p.sub[lang] })
+          ));
+        });
+
+        const cur = PRINCIPLES.find(p => p.id === activePrin) || PRINCIPLES[0];
+        stage.textContent = '';
+        stage.append(
+          h('div', { class: 'compare-grid' },
+            h('div', { class: 'engine-card vulnerable' },
+              h('div', { class: 'engine-head' },
+                h('span', { class: 'engine-title', text: cur.naiveTitle[lang] }),
+                h('span', { class: 'chip chip-deny', text: T('RIESGO', 'RISK') })
+              ),
+              h('p', { style: 'color:var(--body);font-size:12.5px;line-height:1.55;', text: cur.naiveBody[lang] })
+            ),
+            h('div', { class: 'engine-card governed' },
+              h('div', { class: 'engine-head' },
+                h('span', { class: 'engine-title', text: cur.archTitle[lang] }),
+                h('span', { class: 'chip chip-allow', text: T('PRODUCCIÓN', 'SHIPPED') })
+              ),
+              h('p', { style: 'color:var(--body);font-size:12.5px;line-height:1.55;', text: cur.archBody[lang] })
+            )
+          ),
+          h('div', { class: 'payload-box' },
+            h('div', { class: 'payload-code', text: cur.code })
+          ),
+          h('div', { class: 'boundary-note' },
+            h('strong', { text: T('Conciencia de límites · ', 'Boundary awareness · ') }),
+            document.createTextNode(cur.limit[lang])
+          )
+        );
+      }
+
       function syncCopy() {
         document.documentElement.lang = lang;
         document.getElementById('tabSimBtn').textContent = T('Firewall y Red-Team', 'Firewall & Red-Team');
         document.getElementById('tabLintBtn').textContent = T('Linter check-policy', 'check-policy Linter');
-        document.getElementById('tabMatBtn').textContent = T('Matriz y Límites', 'Threat Matrix & Limits');
+        document.getElementById('tabPrinBtn').textContent = T('Criterio IA (Qué sí / Qué no)', 'AI Judgment (When & When Not)');
+        document.getElementById('tabMatBtn').textContent = T('Matriz de Amenazas', 'Threat Matrix');
         document.getElementById('probeHeading').textContent = T('Probador interactivo de reglas en vivo', 'Live Interactive Policy Rule Tester');
         document.getElementById('probeHint').textContent = T('Prueba: .env.production · .env.example · rm -rf /tmp · sh -c "cat .env"', 'Try: .env.production · .env.example · rm -rf /tmp · sh -c "cat .env"');
         document.getElementById('probeRunBtn').textContent = T('Evaluar regla', 'Evaluate rule');
@@ -1239,6 +1391,7 @@
         renderScenario();
         renderProbe();
         renderLint();
+        renderPrinciples();
         renderMatrix();
       }
 
@@ -1301,6 +1454,8 @@
       } catch (_) {}
 
       syncCopy();
+      const initialTab = new URLSearchParams(location.search).get('tab');
+      if (initialTab) document.querySelector(`.qs-tab[data-tab="${initialTab}"]`)?.click();
     })();
   </script>
 </body>

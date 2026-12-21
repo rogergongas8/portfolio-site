@@ -194,7 +194,7 @@
       const find = q => names.find(k => k === q || (ctx.projects[k].menu.toLowerCase().replace(/\s+/g, '') === q.replace(/\s+/g, '')));
       const cmds = {
         help: () => [
-          'Comandos: help, qstack, redteam, limits, xray, whoami, about, stack, projects, open <proyecto>, contact, cv, neofetch, ls, date, clear, exit',
+          'Comandos: help, qstack, redteam, limits, whoami, about, stack, projects, open <proyecto>, contact, cv, neofetch, ls, date, clear, exit',
           'Seguridad IA: prueba qstack, redteam o open qstack'
         ].forEach(t => line(t)),
         qstack: () => [
@@ -215,10 +215,6 @@
           '3. Medir antes de meter un LLM: clasificador 0,49 s vs LLM 1,2 s en 50.000 coches.',
           '4. Honestidad de fronteras: documentar siempre qué NO frena un control.'
         ].forEach(t => line(t)),
-        xray: () => {
-          const on = window.RGXray ? window.RGXray.toggle() : false;
-          line(on ? '✓ Modo Rayos X / Blueprint ACTIVADO en todo el portfolio (⌘E).' : 'Modo Rayos X desactivado (⌘E).', on ? 'tm-ok' : 'tm-dim');
-        },
         whoami: () => line('roger — ingeniero de software, Barcelona'),
         about: () => ['Roger Gonzalbo. Laravel, Vue y LLMs en Quadis.', 'Fuera de horas: agentes de IA y utilidades nativas para macOS.', 'Seis temporadas de mecánico en el Mundial JuniorGP.'].forEach(t => line(t)),
         stack: () => ['Swift 6 · SwiftUI · Laravel · PHP · Vue · Nuxt · React · Next.js', 'TypeScript · Python · Postgres · Docker · Vercel', 'Claude · MCP · Ollama · Groq · OpenRouter'].forEach(t => line(t)),

@@ -52,7 +52,7 @@
     ['¿Cae tu agente en Prompt Injection?', 'Does your agent fall for Prompt Injection?'],
     ['Abre el laboratorio Red-Team o ejecuta redteam en Terminal', 'Open the Red-Team lab or run redteam in Terminal'],
     ['Comandos de auditoría y easter eggs', 'Security audit commands & easter eggs'],
-    ['Prueba redteam, qstack, xray o sudo hire roger', 'Try redteam, qstack, xray or sudo hire roger'],
+    ['Prueba redteam, qstack o sudo hire roger', 'Try redteam, qstack or sudo hire roger'],
     ['Hay comandos escondidos', 'There are hidden commands'], ['Prueba neofetch o sudo hire roger', 'Try neofetch or sudo hire roger'],
     ['La Papelera no está vacía', 'The Trash isn’t empty'], ['Mejor no mires lo que hay dentro', 'Better not look inside'], ['Prueba a escribir como hablas', 'Type the way you talk'],
     ['«Algo 4x4 para esquiar, que no sea diésel»', '“Something 4x4 for skiing, not diesel”'], ['Roger está a un correo de distancia', 'Roger is one email away'],
@@ -76,7 +76,7 @@
     ['Sobre mí', 'About me'], ['Proyectos', 'Projects'], ['Contacto', 'Contact'],
     // Terminal
     ['Comando', 'Command'], ['Último acceso: hoy · escribe help para ver los comandos', 'Last login: today · type help to see the commands'],
-    ['Comandos: help, qstack, redteam, limits, xray, whoami, about, stack, projects, open <proyecto>, contact, cv, neofetch, ls, date, clear, exit', 'Commands: help, qstack, redteam, limits, xray, whoami, about, stack, projects, open <project>, contact, cv, neofetch, ls, date, clear, exit'],
+    ['Comandos: help, qstack, redteam, limits, whoami, about, stack, projects, open <proyecto>, contact, cv, neofetch, ls, date, clear, exit', 'Commands: help, qstack, redteam, limits, whoami, about, stack, projects, open <project>, contact, cv, neofetch, ls, date, clear, exit'],
     ['Seguridad IA: prueba qstack, redteam o open qstack', 'AI Security: try qstack, redteam or open qstack'],
     ['[1/4] check-policy.py -> policy.kgl.yaml & managed-settings.json: 0 errores', '[1/4] check-policy.py -> policy.kgl.yaml & managed-settings.json: 0 errors'],
     ['[2/4] secrets-no-read -> **/.env*, **/*.pem, **/*.key: DENY activo (0,09 ms)', '[2/4] secrets-no-read -> **/.env*, **/*.pem, **/*.key: DENY enforced (0.09 ms)'],
