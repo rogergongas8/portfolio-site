@@ -66,7 +66,7 @@
     // Safari / Chrome
     ['Favoritos', 'Favourites'], ['Dirección', 'Address'], ['Busca o escribe una dirección', 'Search or enter website name'], ['Atrás', 'Back'], ['Adelante', 'Forward'],
     ['Recargar', 'Reload'], ['Abrir en una pestaña nueva', 'Open in a new tab'], ['Abrir en una pestaña nueva ↗', 'Open in a new tab ↗'],
-    ['Réplica interactiva', 'Interactive replica'], ['Réplica web de la app nativa', 'Web replica of the native app'],
+    ['Réplica interactiva', 'Interactive replica'], ['Tema y catálogo reales · copia sin compra', 'Real theme and catalogue · copy, no checkout'], ['Réplica web de la app nativa', 'Web replica of the native app'],
     ['¿Iniciar sesión? Ábrela en una pestaña ↗', 'Signing in? Open it in a tab ↗'],
     ['Aquí dentro solo se abren mis proyectos', 'Only my projects open in here'],
     ['La mayoría de webs no dejan que otra página las muestre dentro. Prueba con un favorito o ábrelo fuera.', 'Most sites don’t allow being shown inside another page. Try a favourite or open it outside.'],

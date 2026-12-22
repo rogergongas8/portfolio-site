@@ -29,8 +29,8 @@
   } catch (e) { window.HiloFail(e && e.message); return; }
 
 
-  const projects = $$('.hilo-beat[data-proj]').map((b) => ({ key: b.dataset.proj, wall: b.classList.contains('wall'), img: `./assets/hilo/${b.dataset.proj}.webp`,
-    video: tier() > 0 ? `./assets/hilo/${b.dataset.proj}${!b.classList.contains('wall') && (tier() < 2 || phone.matches) ? '-sm' : ''}.mp4` : null }));
+  const projects = $$('.hilo-beat[data-proj]').map((b) => ({ key: b.dataset.proj, wall: b.classList.contains('wall'), img: `./assets/hilo/${b.dataset.proj}.webp?v=2`,
+    video: tier() > 0 ? `./assets/hilo/${b.dataset.proj}${!b.classList.contains('wall') && (tier() < 2 || phone.matches) ? '-sm' : ''}.mp4?v=2` : null }));
   const projAt = S.schedule(projects), extra = projAt.extra;
   /* Distancia de cámara con la que el buje del disco calca la pupila ya ampliada */
   const irisAt = (r) => world.hubDist(r / (vh / 2));

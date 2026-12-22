@@ -19,7 +19,7 @@
     agentworld: { url: './apps/agentworld/index.html', host: 'agentworld.app', native: true, demo: true },
     bcnmap:     { url: 'https://bcnmap.vercel.app', host: 'bcnmap.vercel.app' },
     miaustico:  { url: 'https://www.miaustico.com', host: 'miaustico.com', note: '¿Iniciar sesión? Ábrela en una pestaña ↗' },
-    kpg:        { url: './apps/kpg/index.html', host: 'kpgraceparts.es', demo: true, real: 'https://kpgraceparts.es' },
+    kpg:        { url: './apps/kpg/index.html', host: 'kpgraceparts.es', demo: true, label: 'Tema y catálogo reales · copia sin compra', real: 'https://kpgraceparts.es' },
     casete:     { url: './casete/index.html', host: 'casete.app' }
   };
   /* English versions of these texts live in assets/mac/i18n.js */
@@ -101,7 +101,7 @@
             if (frames.size > 3) { const [old] = frames.keys(); frames.get(old).remove(); frames.delete(old); }
           }
           view.querySelector('.br-demo')?.remove();
-          if (live.demo) view.append(h('span', { class: 'br-demo', text: 'Réplica interactiva' }));
+          if (live.demo) view.append(h('span', { class: 'br-demo', text: T(live.label || 'Réplica interactiva') }));
           /* El login de algunas webs usa cookies que el navegador bloquea dentro de un iframe de otro dominio */
           else if (live.note) view.append(h('a', { class: 'br-demo br-note', href: live.real || live.url, target: '_blank', rel: 'noopener noreferrer', text: live.note }));
           ctx.onTitle?.(label(cur));

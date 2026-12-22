@@ -921,7 +921,7 @@
         agentworld: { menu: 'AgentWorld',  tag: 'Swift 6 · SwiftUI · MCP',            poster: './assets/projects/agentworld.webp' },
         bcnmap:     { menu: 'BcnMap',      tag: 'React · MapLibre · Laravel · Groq',  poster: './assets/projects/bcn.webp' },
         miaustico:  { menu: 'Miaustico',   tag: 'Next.js 16 · Supabase · Zustand',    poster: './assets/projects/mia.webp' },
-        kpg:        { menu: 'KPG Race',    tag: 'Shopify Horizon · Liquid',           poster: './assets/projects/kpg.webp' },
+        kpg:        { menu: 'KPG Race',    tag: 'Shopify Horizon · Liquid',           poster: './assets/projects/kpg.webp?v=2' },
         casete:     { menu: 'Casete',      tag: 'SwiftUI · AppKit · EventKit',        poster: './assets/projects/casete.webp' }
       };
       const showcaseOrder = ['agentworld', 'qstack', 'bcnmap', 'aisearch', 'miaustico', 'casete', 'kpg'];
@@ -1216,7 +1216,7 @@
         'quadis-data': {
           es: {
             kicker: 'Desarrollo web e ingeniería de datos',
-            title: 'Software Development Intern · Quadis',
+            title: 'Data Analyst (prácticas) · Quadis',
             period: '06/2025 – 05/2026 · Barcelona, España',
             summary: 'Un año uniendo el desarrollo web en PHP/Laravel con la automatización de pipelines de datos corporativos en la nube.',
             bullets: [
@@ -1228,7 +1228,7 @@
           },
           en: {
             kicker: 'Web & data engineering',
-            title: 'Software Development Intern · Quadis',
+            title: 'Data Analyst (internship) · Quadis',
             period: '06/2025 – 05/2026 · Barcelona, Spain',
             summary: 'Combining Laravel/PHP web development with automated enterprise data pipelines in production.',
             bullets: [

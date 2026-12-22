@@ -1,171 +1,856 @@
 <!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>KPG Race Parts — Recambios de Competición</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #FFFFFF; color: #111; }
-    .k-hero {
-      position: relative; height: 260px;
-      background: #141414 url('../../assets/shots/kpg.jpg') center top / cover no-repeat;
-      display: flex; align-items: flex-start; justify-content: space-between; padding: 16px 24px;
-    }
-    .k-hero-bar { display: flex; gap: 10px; align-items: center; }
-    .k-btn {
-      background: #111; color: #FFF; text-decoration: none; font: inherit; font-size: 12.5px; font-weight: 700;
-      padding: 9px 16px; border-radius: 999px; border: none; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-    }
-    .k-btn.cart { background: #E11D48; }
-    .k-sheet { margin-top: -26px; position: relative; background: #FFF; border-radius: 26px 26px 0 0; padding: 26px clamp(18px, 4vw, 48px) 48px; }
-    .fitment-bar {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
-      background: #F4F5F7; border: 1px solid rgba(0,0,0,0.08); border-radius: 16px; padding: 14px; margin-bottom: 22px;
-    }
-    .fitment-bar select, .fitment-bar input {
-      padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.14); background: #FFF; font: inherit; font-size: 13px;
-    }
-    .k-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
-    .k-pill { padding: 8px 18px; border-radius: 999px; border: none; background: #F1F2F4; color: #222; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .k-pill.active { background: #111; color: #FFF; }
-    .k-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
-    .k-card { background: #F7F7F8; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; border: 1px solid rgba(0,0,0,0.07); }
-    .k-tag { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #BE123C; }
-    .add-btn { background: #111; color: #FFF; border: none; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .add-btn:hover { background: #E11D48; }
-    .drawer {
-      position: fixed; top: 0; right: 0; bottom: 0; width: min(360px, 92vw); background: #FFF;
-      box-shadow: -14px 0 40px rgba(0,0,0,0.22); padding: 22px; display: flex; flex-direction: column; gap: 14px;
-      transform: translateX(105%); transition: transform 240ms ease; z-index: 40;
-    }
-    .drawer.open { transform: translateX(0); }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid #EEE; font-size: 13px; }
-    @media (max-width: 720px) { .fitment-bar { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 640px) { input, select { font-size: 16px; } } /* evita el zoom de iOS al enfocar */
-  </style>
-</head>
-<body>
-  <div class="k-hero">
-    <a href="https://kpgraceparts.es" target="_blank" rel="noopener noreferrer" class="k-btn">Abrir kpgraceparts.es (Producción) ↗</a>
-    <div class="k-hero-bar">
-      <button type="button" class="k-btn cart" id="openCartBtn">Carrito (0)</button>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KPG Race Parts</title><meta name="robots" content="noindex"><link rel="preconnect" href="https://cdn.shopify.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap"><link rel="stylesheet" href="/apps/kpg/assets/demo.css?v=20261222b"><link rel="stylesheet" href="/apps/kpg/assets/kpg.css?v=20261222b"><script>
+    document.documentElement.classList.add('kpg-js');
+    try {
+      var kpgRoot = document.documentElement;
+      if (
+        !sessionStorage.getItem('kpg-intro') &&
+        !kpgRoot.classList.contains('shopify-design-mode') &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        kpgRoot.classList.add('kpg-intro-on');
+        sessionStorage.setItem('kpg-intro', '1');
+      }
+    } catch (e) {}
+  </script><script src="/apps/kpg/assets/demo.js?v=20261222b"></script><script src="/apps/kpg/assets/kpg.js?v=20261222b" defer></script></head><body><div class="kpg-intro" aria-hidden="true">
+    <div class="kpg-intro__inner"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-white.png?v=1793899541&amp;height=200" width="194" height="100" alt="" class="kpg-intro__logo" loading="eager" fetchpriority="high"><span class="kpg-intro__bar"><span></span></span>
     </div>
-  </div>
-  <div class="k-sheet">
-    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:28px;letter-spacing:-0.03em;margin-bottom:14px;">Buscador de recambios por moto · Shopify Horizon</h2>
-
-    <div class="fitment-bar">
-      <select id="selBrand">
-        <option value="all">Todas las marcas</option>
-        <option value="Honda">Honda</option>
-        <option value="Yamaha">Yamaha</option>
-        <option value="Kawasaki">Kawasaki</option>
-        <option value="Ducati">Ducati</option>
-      </select>
-      <select id="selCat">
-        <option value="all">Todas las categorías</option>
-        <option value="Carenados">Carenados</option>
-        <option value="Estriberas">Estriberas &amp; Mandos</option>
-        <option value="Protección">Protección Carbono</option>
-        <option value="Frenos">Frenos &amp; Telemetría</option>
-      </select>
-      <input type="text" id="kSearch" placeholder="Buscar pieza o modelo (ej. CBR, R6)..." style="grid-column: span 2;" />
-    </div>
-
-    <div class="k-pills">
-      <button type="button" class="k-pill active" data-brand="all">Todos</button>
-      <button type="button" class="k-pill" data-brand="Honda">Honda</button>
-      <button type="button" class="k-pill" data-brand="Yamaha">Yamaha</button>
-      <button type="button" class="k-pill" data-brand="Kawasaki">Kawasaki</button>
-      <button type="button" class="k-pill" data-brand="Ducati">Ducati</button>
-    </div>
-
-    <div class="k-grid" id="kGrid"></div>
-  </div>
-
-  <aside class="drawer" id="cartDrawer">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong style="font-size:17px;">Tu carrito · KPG Race</strong>
-      <button type="button" id="closeCartBtn" style="border:none;background:#F1F2F4;width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:800;">×</button>
-    </div>
-    <div id="shipBar" style="font-size:12px;color:#047857;background:#ECFDF5;padding:8px 12px;border-radius:10px;font-weight:600;">Envío gratis en pedidos desde 250 €</div>
-    <div id="cartItems" style="flex:1;overflow:auto;"></div>
-    <div style="border-top:1px solid #E5E7EB;padding-top:14px;">
-      <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800;margin-bottom:12px;">
-        <span>Subtotal</span><span id="cartTotal">0,00 €</span>
+  </div><div id="header-group"><header id="header-component" class="kd-head kd-over"><div class="header__row"><button type="button" class="kd-ico kd-burger" data-kd-menu aria-label="Menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button><nav class="kd-nav" aria-label="Principal"><ul class="menu-list" role="list"><li><a class="menu-list__link" href="/apps/kpg"><span class="menu-list__link-title">Inicio</span></a></li><li><a class="menu-list__link" href="/apps/kpg/collections/todos-los-productos"><span class="menu-list__link-title">Catalogo</span></a></li><li><a class="menu-list__link" href="/apps/kpg/pages/contacto"><span class="menu-list__link-title">Contacto</span></a></li><li><a class="menu-list__link" href="/apps/kpg/pages/proyectos"><span class="menu-list__link-title">Proyectos</span></a></li></ul></nav><a class="kd-logo" href="/apps/kpg" aria-label="KPG Race Parts"><img class="kd-w" src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-white.png?v=1793899541&amp;height=160" width="101" height="52" alt=""><img class="kd-b" src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-black.png?v=1793899541&amp;height=160" width="101" height="52" alt=""></a><div class="kd-tools"><button type="button" class="kd-ico" data-kd-search aria-label="Buscar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><button type="button" class="kd-ico" data-kd-cart aria-label="Carrito"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 10V6.5a3 3 0 016 0V10"/></svg><sup data-kd-count hidden></sup></button></div></div></header><kpg-mega data-trigger="/apps/kpg/collections/todos-los-productos">
+    <div class="kpg-mega" id="kpg-mega" role="region" aria-label="Comprar por marca"><span class="kpg-mega__bridge" aria-hidden="true"></span><div class="kpg-mega__shadow">
+        <div class="kpg-mega__reveal">
+      <div class="kpg-mega__panel">
+        <div class="kpg-mega__list"><p class="kpg-mega__eyebrow">Comprar por marca</p><ul role="list"><li style="--i: 0">
+                <a class="kpg-mega__link is-active" href="/apps/kpg/collections/yamaha" data-kpg-mega-index="0">
+                  <span class="kpg-mega__name">Yamaha</span>
+                  <span class="kpg-mega__count">4</span>
+                  <svg class="kpg-mega__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+                </a>
+              </li><li style="--i: 1">
+                <a class="kpg-mega__link" href="/apps/kpg/collections/honda" data-kpg-mega-index="1">
+                  <span class="kpg-mega__name">Honda</span>
+                  <span class="kpg-mega__count">6</span>
+                  <svg class="kpg-mega__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+                </a>
+              </li><li style="--i: 2">
+                <a class="kpg-mega__link" href="/apps/kpg/collections/kawasaki" data-kpg-mega-index="2">
+                  <span class="kpg-mega__name">Kawasaki</span>
+                  <span class="kpg-mega__count">3</span>
+                  <svg class="kpg-mega__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+                </a>
+              </li><li style="--i: 3">
+                <a class="kpg-mega__link" href="/apps/kpg/collections/suzuki" data-kpg-mega-index="3">
+                  <span class="kpg-mega__name">Suzuki</span>
+                  <span class="kpg-mega__count">1</span>
+                  <svg class="kpg-mega__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+                </a>
+              </li><li style="--i: 4">
+                <a class="kpg-mega__link" href="/apps/kpg/collections/ktm" data-kpg-mega-index="4">
+                  <span class="kpg-mega__name">KTM</span>
+                  <span class="kpg-mega__count">1</span>
+                  <svg class="kpg-mega__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+                </a>
+              </li><li style="--i: 5">
+                <a class="kpg-mega__link" href="/apps/kpg/collections/triumph" data-kpg-mega-index="5">
+                  <span class="kpg-mega__name">Triumph</span>
+                  <span class="kpg-mega__count">1</span>
+                  <svg class="kpg-mega__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+                </a>
+              </li></ul>
+          <a class="kpg-btn kpg-btn--dark kpg-mega__cta" href="/apps/kpg/collections/todos-los-productos">
+            Ver todo el catálogo
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+          </a>
+        </div>
+        <div class="kpg-mega__preview" aria-hidden="true"><figure class="kpg-mega__slide is-active" data-kpg-mega-slide="0"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.54.jpg?v=1794137998&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.54.jpg?v=1794137998&amp;width=500 500w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.54.jpg?v=1794137998&amp;width=700 700w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.54.jpg?v=1794137998&amp;width=900 900w" sizes="420px" width="1086" height="1448" loading="lazy" alt=""><figcaption><img class="kpg-mega__logo" src="/apps/kpg/assets/kpg-brand-yamaha.png" alt="" width="120" height="80" loading="lazy"><span>4 piezas</span>
+              </figcaption>
+            </figure><figure class="kpg-mega__slide" data-kpg-mega-slide="1"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34.jpg?v=1794138989&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34.jpg?v=1794138989&amp;width=500 500w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34.jpg?v=1794138989&amp;width=700 700w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34.jpg?v=1794138989&amp;width=900 900w" sizes="420px" width="1086" height="1448" loading="lazy" alt=""><figcaption><img class="kpg-mega__logo" src="/apps/kpg/assets/kpg-brand-honda.png" alt="" width="120" height="80" loading="lazy"><span>6 piezas</span>
+              </figcaption>
+            </figure><figure class="kpg-mega__slide" data-kpg-mega-slide="2"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/12.png?v=1795429941&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/12.png?v=1795429941&amp;width=500 500w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/12.png?v=1795429941&amp;width=700 700w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/12.png?v=1795429941&amp;width=900 900w" sizes="420px" width="1920" height="1080" loading="lazy" alt=""><figcaption><img class="kpg-mega__logo" src="/apps/kpg/assets/kpg-brand-kawasaki.png" alt="" width="120" height="80" loading="lazy"><span>3 piezas</span>
+              </figcaption>
+            </figure><figure class="kpg-mega__slide" data-kpg-mega-slide="3"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.10.38_1.jpg?v=1793016700&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.10.38_1.jpg?v=1793016700&amp;width=500 500w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.10.38_1.jpg?v=1793016700&amp;width=700 700w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.10.38_1.jpg?v=1793016700&amp;width=900 900w" sizes="420px" width="1170" height="1684" loading="lazy" alt=""><figcaption><img class="kpg-mega__logo" src="/apps/kpg/assets/kpg-brand-suzuki.png" alt="" width="120" height="80" loading="lazy"><span>1 pieza</span>
+              </figcaption>
+            </figure><figure class="kpg-mega__slide" data-kpg-mega-slide="4"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-02-12_at_11.21.10_2.jpg?v=1793088855&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-02-12_at_11.21.10_2.jpg?v=1793088855&amp;width=500 500w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-02-12_at_11.21.10_2.jpg?v=1793088855&amp;width=700 700w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-02-12_at_11.21.10_2.jpg?v=1793088855&amp;width=900 900w" sizes="420px" width="1536" height="2048" loading="lazy" alt=""><figcaption><img class="kpg-mega__logo" src="/apps/kpg/assets/kpg-brand-ktm.png" alt="" width="120" height="80" loading="lazy"><span>1 pieza</span>
+              </figcaption>
+            </figure><figure class="kpg-mega__slide" data-kpg-mega-slide="5"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251209-WA0020.jpg?v=1793017332&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251209-WA0020.jpg?v=1793017332&amp;width=500 500w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251209-WA0020.jpg?v=1793017332&amp;width=700 700w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251209-WA0020.jpg?v=1793017332&amp;width=900 900w" sizes="420px" width="2048" height="1536" loading="lazy" alt=""><figcaption><img class="kpg-mega__logo" src="/apps/kpg/assets/kpg-brand-triumph.png" alt="" width="120" height="80" loading="lazy"><span>1 pieza</span>
+              </figcaption>
+            </figure></div>
       </div>
-      <a href="https://kpgraceparts.es" target="_blank" rel="noopener noreferrer" class="k-btn" style="display:block;text-align:center;">Finalizar en kpgraceparts.es ↗</a>
+        </div>
+      </div>
     </div>
-  </aside>
-
-  <script>
-    const items = [
-      { id: 1, brand: 'Honda', cat: 'Carenados', model: 'CBR600RR / CBR1000RR-R', name: 'Carenado Circuito Fibra Pro', price: 489 },
-      { id: 2, brand: 'Yamaha', cat: 'Estriberas', model: 'YZF-R6 / YZF-R1', name: 'Estriberas Regulables CNC 7075', price: 319 },
-      { id: 3, brand: 'Kawasaki', cat: 'Protección', model: 'ZX-10R (2021–2026)', name: 'Protector Motor Carbono Kevlar', price: 195 },
-      { id: 4, brand: 'Honda', cat: 'Estriberas', model: 'CBR1000RR-R SP', name: 'Semimanillares GP 50mm Elevación 0°', price: 164 },
-      { id: 5, brand: 'Ducati', cat: 'Frenos', model: 'Panigale V4 / V4S', name: 'Conductos Refrigeración Pinza Carbono', price: 229 },
-      { id: 6, brand: 'Yamaha', cat: 'Frenos', model: 'YZF-R1 / R6', name: 'Protector Maneta Freno FIM Spec', price: 94 }
-    ];
-    const cart = [];
-
-    function syncCart() {
-      const qty = cart.reduce((s, x) => s + x.q, 0);
-      const sum = cart.reduce((s, x) => s + x.price * x.q, 0);
-      document.getElementById('openCartBtn').textContent = `Carrito (${qty})`;
-      document.getElementById('cartTotal').textContent = sum.toLocaleString('es-ES', { minimumFractionDigits: 2 }) + ' €';
-      document.getElementById('shipBar').textContent = sum >= 250 ? '✓ ¡Tienes envío urgente 24h GRATIS!' : `Te faltan ${(250 - sum).toFixed(0)} € para envío 24h gratis`;
-      document.getElementById('cartItems').innerHTML = cart.length ? cart.map(c => `
-        <div class="cart-item">
-          <div><div style="font-weight:700;">${c.name}</div><div style="font-size:11.5px;color:#57606f;">${c.brand} · ${c.price} € × ${c.q}</div></div>
-          <button type="button" data-rem="${c.id}" style="border:none;background:#FEE2E2;color:#B91C1C;border-radius:6px;padding:4px 8px;cursor:pointer;font-weight:700;">–</button>
+  </kpg-mega></div><main id="MainContent"><section class="shopify-section kpg-section kpg-section--hero"><kpg-hero
+  id="kpg-hero-kpg_hero"
+  class="kpg-hero kpg-hero--large"
+  style="--kpg-overlay: 0;"
+  data-parallax
+>
+  <div class="kpg-hero__media" aria-hidden="true"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/Derrapada_en_curva_con_carenado_negro.png?v=1792651914&amp;width=2400" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/Derrapada_en_curva_con_carenado_negro.png?v=1792651914&amp;width=750 750w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/Derrapada_en_curva_con_carenado_negro.png?v=1792651914&amp;width=1100 1100w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/Derrapada_en_curva_con_carenado_negro.png?v=1792651914&amp;width=1500 1500w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/Derrapada_en_curva_con_carenado_negro.png?v=1792651914&amp;width=1920 1920w" sizes="100vw" width="1724" height="912" class="kpg-hero__img" loading="eager" fetchpriority="high" alt="" style="object-position: center center;"><div class="kpg-hero__shade"></div>
+  </div><h1 class="visually-hidden">KPG Race Parts</h1></kpg-hero>
+</section><section class="shopify-section kpg-section"><div class="kpg-band kpg-band--white kpg-band--rounded kpg-band--overlap">
+  <kpg-tabs class="kpg-wrap kpg-ptabs">
+    <kpg-carousel>
+      <div class="kpg-head kpg-ptabs__head">
+        <div class="kpg-ptabs__titles"><h2 class="kpg-h2 kpg-in">Los más vendidos</h2><div class="kpg-pills kpg-ptabs__pills kpg-in" style="--i: 1" role="tablist" aria-label="Los más vendidos"><button
+                  type="button"
+                  class="kpg-pill"
+                  role="tab"
+                  id="kpg-tab-tab_todos"
+                  aria-controls="kpg-panel-tab_todos"
+                  aria-selected="true"
+                  tabindex="0"
+                >
+                  Todos
+                </button><button
+                  type="button"
+                  class="kpg-pill"
+                  role="tab"
+                  id="kpg-tab-tab_honda"
+                  aria-controls="kpg-panel-tab_honda"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  Honda
+                </button><button
+                  type="button"
+                  class="kpg-pill"
+                  role="tab"
+                  id="kpg-tab-tab_yamaha"
+                  aria-controls="kpg-panel-tab_yamaha"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  Yamaha
+                </button><button
+                  type="button"
+                  class="kpg-pill"
+                  role="tab"
+                  id="kpg-tab-tab_kawasaki"
+                  aria-controls="kpg-panel-tab_kawasaki"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  Kawasaki
+                </button></div></div>
+        <div class="kpg-arrows">
+          <button type="button" class="kpg-arrow" data-kpg-prev aria-label="Anterior">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8"/></svg>
+          </button>
+          <button type="button" class="kpg-arrow" data-kpg-next aria-label="Siguiente">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8"/></svg>
+          </button>
         </div>
-      `).join('') : '<p style="color:#57606f;font-size:13px;">Añade cualquier pieza para probar el carrito interactivo.</p>';
-      document.querySelectorAll('[data-rem]').forEach(b => b.onclick = () => {
-        const i = cart.findIndex(x => x.id === Number(b.dataset.rem));
-        if (i >= 0) { cart[i].q > 1 ? cart[i].q-- : cart.splice(i, 1); syncCart(); }
-      });
-    }
-
-    function render() {
-      const br = document.getElementById('selBrand').value;
-      const cat = document.getElementById('selCat').value;
-      const q = document.getElementById('kSearch').value.toLowerCase();
-      const f = items.filter(i => (br === 'all' || i.brand === br) && (cat === 'all' || i.cat === cat) && (i.name + i.model + i.brand).toLowerCase().includes(q));
-      const g = document.getElementById('kGrid');
-      g.innerHTML = f.map(i => `
-        <div class="k-card">
+      </div><div
+          id="kpg-panel-tab_todos"
+          role="tabpanel"
+          aria-labelledby="kpg-tab-tab_todos"
+        >
+          <ul class="kpg-track" data-kpg-track role="list"><li class="kpg-in" style="--i: 0"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/combo-cbr-600-rr-2005-2006">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34.jpg?v=1794138989&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34.jpg?v=1794138989&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34.jpg?v=1794138989&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34.jpg?v=1794138989&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34.jpg?v=1794138989&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1086" height="1448" loading="lazy" alt="Combo CBR 600 RR 2005-2006"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1086" height="1448" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Combo CBR 600 RR 2005-2006</h3>
+      <div class="kpg-card__price">200,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1004"
+        data-product-id="2004"
+        aria-label="Añadir Combo CBR 600 RR 2005-2006 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li><li class="kpg-in" style="--i: 1"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/alerones-kawasaki-zx6r-2008-2010">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/12.png?v=1795429941&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/12.png?v=1795429941&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/12.png?v=1795429941&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/12.png?v=1795429941&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/12.png?v=1795429941&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1920" height="1080" loading="lazy" alt="Alerones Kawasaki zx6r 2008-2010"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/13.png?v=1795429941&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/13.png?v=1795429941&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/13.png?v=1795429941&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/13.png?v=1795429941&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/13.png?v=1795429941&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1920" height="1080" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Alerones Kawasaki zx6r 2008-2010</h3>
+      <div class="kpg-card__price">120,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1000"
+        data-product-id="2000"
+        aria-label="Añadir Alerones Kawasaki zx6r 2008-2010 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li><li class="kpg-in" style="--i: 2"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/tomas-de-aire-honda-cbr-600-rr-2003-2004">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/7.png?v=1794993977&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/7.png?v=1794993977&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/7.png?v=1794993977&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/7.png?v=1794993977&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/7.png?v=1794993977&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1920" height="1080" loading="lazy" alt="Tomas de aire Honda CBR 600 RR 2003-2004"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/6.png?v=1794993977&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/6.png?v=1794993977&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/6.png?v=1794993977&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/6.png?v=1794993977&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/6.png?v=1794993977&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1920" height="1080" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Tomas de aire Honda CBR 600 RR 2003-2004</h3>
+      <div class="kpg-card__price">60,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1001"
+        data-product-id="2001"
+        aria-label="Añadir Tomas de aire Honda CBR 600 RR 2003-2004 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li><li class="kpg-in" style="--i: 3"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/aleron-honda-cbr-600-rr-2003-2004">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48.jpg?v=1794472722&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48.jpg?v=1794472722&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48.jpg?v=1794472722&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48.jpg?v=1794472722&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48.jpg?v=1794472722&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1170" height="1447" loading="lazy" alt="Aleron Honda CBR 600 RR 2003-2004"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48_1.jpg?v=1794472722&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48_1.jpg?v=1794472722&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48_1.jpg?v=1794472722&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48_1.jpg?v=1794472722&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48_1.jpg?v=1794472722&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="2048" height="1536" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Aleron Honda CBR 600 RR 2003-2004</h3>
+      <div class="kpg-card__price">140,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1002"
+        data-product-id="2002"
+        aria-label="Añadir Aleron Honda CBR 600 RR 2003-2004 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li><li class="kpg-in" style="--i: 4"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/aleron-yamaha-r7-2026">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.54.jpg?v=1794137998&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.54.jpg?v=1794137998&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.54.jpg?v=1794137998&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.54.jpg?v=1794137998&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.54.jpg?v=1794137998&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1086" height="1448" loading="lazy" alt="Alerón Yamaha R7 2026"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.56_1.jpg?v=1794137998&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.56_1.jpg?v=1794137998&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.56_1.jpg?v=1794137998&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.56_1.jpg?v=1794137998&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.56_1.jpg?v=1794137998&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1086" height="1448" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Alerón Yamaha R7 2026</h3>
+      <div class="kpg-card__price">140,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1003"
+        data-product-id="2003"
+        aria-label="Añadir Alerón Yamaha R7 2026 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li><li class="kpg-in" style="--i: 5"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/aleron-honda-cbr-600-rr-2005-2006">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1086" height="1448" loading="lazy" alt="Aleron Honda CBR 600 RR 2005-2006"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-29_at_12.21.29_2.jpg?v=1793272939&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-29_at_12.21.29_2.jpg?v=1793272939&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-29_at_12.21.29_2.jpg?v=1793272939&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-29_at_12.21.29_2.jpg?v=1793272939&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-29_at_12.21.29_2.jpg?v=1793272939&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1536" height="2048" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Aleron Honda CBR 600 RR 2005-2006</h3>
+      <div class="kpg-card__price">140,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1005"
+        data-product-id="2005"
+        aria-label="Añadir Aleron Honda CBR 600 RR 2005-2006 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li><li class="kpg-in" style="--i: 5"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/aleron-yamaha-r1-2015-2019">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53.jpg?v=1793017750&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53.jpg?v=1793017750&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53.jpg?v=1793017750&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53.jpg?v=1793017750&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53.jpg?v=1793017750&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1536" height="2048" loading="lazy" alt="Aleron Yamaha R1 2015-2019"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53_1.jpg?v=1793017750&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53_1.jpg?v=1793017750&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53_1.jpg?v=1793017750&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53_1.jpg?v=1793017750&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53_1.jpg?v=1793017750&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="2048" height="1536" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Aleron Yamaha R1 2015-2019</h3>
+      <div class="kpg-card__price">140,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1006"
+        data-product-id="2006"
+        aria-label="Añadir Aleron Yamaha R1 2015-2019 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li><li class="kpg-in" style="--i: 5"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/aleron-triumph-daytona-675-2006-2012">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251209-WA0020.jpg?v=1793017332&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251209-WA0020.jpg?v=1793017332&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251209-WA0020.jpg?v=1793017332&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251209-WA0020.jpg?v=1793017332&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251209-WA0020.jpg?v=1793017332&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="2048" height="1536" loading="lazy" alt="Alerón Triumph Daytona 675 2006-2012"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251209-WA0021.jpg?v=1793017332&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251209-WA0021.jpg?v=1793017332&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251209-WA0021.jpg?v=1793017332&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251209-WA0021.jpg?v=1793017332&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251209-WA0021.jpg?v=1793017332&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="2048" height="1536" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Alerón Triumph Daytona 675 2006-2012</h3>
+      <div class="kpg-card__price">140,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1007"
+        data-product-id="2007"
+        aria-label="Añadir Alerón Triumph Daytona 675 2006-2012 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li></ul><div class="kpg-ptabs__more">
+              <a class="kpg-btn kpg-btn--outline" href="/apps/kpg/collections/todos-los-productos">
+                Ver todo
+              </a>
+            </div></div><div
+          id="kpg-panel-tab_honda"
+          role="tabpanel"
+          aria-labelledby="kpg-tab-tab_honda"
+          hidden
+        >
+          <ul class="kpg-track" data-kpg-track role="list"><li class="kpg-in" style="--i: 0"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/combo-cbr-600-rr-2005-2006">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34.jpg?v=1794138989&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34.jpg?v=1794138989&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34.jpg?v=1794138989&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34.jpg?v=1794138989&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34.jpg?v=1794138989&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1086" height="1448" loading="lazy" alt="Combo CBR 600 RR 2005-2006"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1086" height="1448" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Combo CBR 600 RR 2005-2006</h3>
+      <div class="kpg-card__price">200,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1004"
+        data-product-id="2004"
+        aria-label="Añadir Combo CBR 600 RR 2005-2006 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li><li class="kpg-in" style="--i: 1"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/tomas-de-aire-honda-cbr-600-rr-2003-2004">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/7.png?v=1794993977&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/7.png?v=1794993977&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/7.png?v=1794993977&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/7.png?v=1794993977&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/7.png?v=1794993977&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1920" height="1080" loading="lazy" alt="Tomas de aire Honda CBR 600 RR 2003-2004"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/6.png?v=1794993977&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/6.png?v=1794993977&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/6.png?v=1794993977&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/6.png?v=1794993977&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/6.png?v=1794993977&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1920" height="1080" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Tomas de aire Honda CBR 600 RR 2003-2004</h3>
+      <div class="kpg-card__price">60,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1001"
+        data-product-id="2001"
+        aria-label="Añadir Tomas de aire Honda CBR 600 RR 2003-2004 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li><li class="kpg-in" style="--i: 2"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/aleron-honda-cbr-600-rr-2003-2004">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48.jpg?v=1794472722&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48.jpg?v=1794472722&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48.jpg?v=1794472722&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48.jpg?v=1794472722&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48.jpg?v=1794472722&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1170" height="1447" loading="lazy" alt="Aleron Honda CBR 600 RR 2003-2004"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48_1.jpg?v=1794472722&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48_1.jpg?v=1794472722&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48_1.jpg?v=1794472722&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48_1.jpg?v=1794472722&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48_1.jpg?v=1794472722&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="2048" height="1536" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Aleron Honda CBR 600 RR 2003-2004</h3>
+      <div class="kpg-card__price">140,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1002"
+        data-product-id="2002"
+        aria-label="Añadir Aleron Honda CBR 600 RR 2003-2004 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li><li class="kpg-in" style="--i: 3"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/aleron-honda-cbr-600-rr-2005-2006">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1086" height="1448" loading="lazy" alt="Aleron Honda CBR 600 RR 2005-2006"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-29_at_12.21.29_2.jpg?v=1793272939&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-29_at_12.21.29_2.jpg?v=1793272939&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-29_at_12.21.29_2.jpg?v=1793272939&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-29_at_12.21.29_2.jpg?v=1793272939&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-29_at_12.21.29_2.jpg?v=1793272939&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1536" height="2048" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Aleron Honda CBR 600 RR 2005-2006</h3>
+      <div class="kpg-card__price">140,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1005"
+        data-product-id="2005"
+        aria-label="Añadir Aleron Honda CBR 600 RR 2005-2006 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li><li class="kpg-in" style="--i: 4"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/tomas-de-aire-honda-cbr-600-rr-2005-2025">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-18_at_11.39.49.jpg?v=1794998541&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-18_at_11.39.49.jpg?v=1794998541&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-18_at_11.39.49.jpg?v=1794998541&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-18_at_11.39.49.jpg?v=1794998541&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-18_at_11.39.49.jpg?v=1794998541&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="757" height="1320" loading="lazy" alt="Tomas de aire Honda CBR 600 RR 2005-2025"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at12.38.48.jpg?v=1793014769&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at12.38.48.jpg?v=1793014769&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at12.38.48.jpg?v=1793014769&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at12.38.48.jpg?v=1793014769&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at12.38.48.jpg?v=1793014769&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="900" height="1600" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Tomas de aire Honda CBR 600 RR 2005-2025</h3>
+      <div class="kpg-card__price">100,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1011"
+        data-product-id="2011"
+        aria-label="Añadir Tomas de aire Honda CBR 600 RR 2005-2025 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li><li class="kpg-in" style="--i: 5"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/aleron-honda-cbr-1000-rr-2006-2007">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-14_at_13.40.49.jpg?v=1791994381&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-14_at_13.40.49.jpg?v=1791994381&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-14_at_13.40.49.jpg?v=1791994381&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-14_at_13.40.49.jpg?v=1791994381&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-14_at_13.40.49.jpg?v=1791994381&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1170" height="919" loading="lazy" alt="Aleron Honda CBR 1000 RR 2006-2007"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-14_at_13.40.49_2.jpg?v=1791989015&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-14_at_13.40.49_2.jpg?v=1791989015&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-14_at_13.40.49_2.jpg?v=1791989015&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-14_at_13.40.49_2.jpg?v=1791989015&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-10-14_at_13.40.49_2.jpg?v=1791989015&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="900" height="720" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Aleron Honda CBR 1000 RR 2006-2007</h3>
+      <div class="kpg-card__price">140,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1015"
+        data-product-id="2015"
+        aria-label="Añadir Aleron Honda CBR 1000 RR 2006-2007 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li></ul><div class="kpg-ptabs__more">
+              <a class="kpg-btn kpg-btn--outline" href="/apps/kpg/collections/honda">
+                Ver todo
+              </a>
+            </div></div><div
+          id="kpg-panel-tab_yamaha"
+          role="tabpanel"
+          aria-labelledby="kpg-tab-tab_yamaha"
+          hidden
+        >
+          <ul class="kpg-track" data-kpg-track role="list"><li class="kpg-in" style="--i: 0"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/aleron-yamaha-r7-2026">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.54.jpg?v=1794137998&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.54.jpg?v=1794137998&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.54.jpg?v=1794137998&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.54.jpg?v=1794137998&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.54.jpg?v=1794137998&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1086" height="1448" loading="lazy" alt="Alerón Yamaha R7 2026"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.56_1.jpg?v=1794137998&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.56_1.jpg?v=1794137998&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.56_1.jpg?v=1794137998&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.56_1.jpg?v=1794137998&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.56_1.jpg?v=1794137998&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1086" height="1448" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Alerón Yamaha R7 2026</h3>
+      <div class="kpg-card__price">140,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1003"
+        data-product-id="2003"
+        aria-label="Añadir Alerón Yamaha R7 2026 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li><li class="kpg-in" style="--i: 1"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/aleron-yamaha-r1-2015-2019">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53.jpg?v=1793017750&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53.jpg?v=1793017750&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53.jpg?v=1793017750&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53.jpg?v=1793017750&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53.jpg?v=1793017750&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1536" height="2048" loading="lazy" alt="Aleron Yamaha R1 2015-2019"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53_1.jpg?v=1793017750&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53_1.jpg?v=1793017750&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53_1.jpg?v=1793017750&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53_1.jpg?v=1793017750&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-10-26at13.28.53_1.jpg?v=1793017750&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="2048" height="1536" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Aleron Yamaha R1 2015-2019</h3>
+      <div class="kpg-card__price">140,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1006"
+        data-product-id="2006"
+        aria-label="Añadir Aleron Yamaha R1 2015-2019 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li><li class="kpg-in" style="--i: 2"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/tomas-de-aire-yamaha-r6-2006-2007">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_20.30.45.jpg?v=1794213472&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_20.30.45.jpg?v=1794213472&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_20.30.45.jpg?v=1794213472&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_20.30.45.jpg?v=1794213472&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_20.30.45.jpg?v=1794213472&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1200" height="1600" loading="lazy" alt="Tomas de aire Yamaha r6 2006-2007"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_20.30.46_6.jpg?v=1794213472&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_20.30.46_6.jpg?v=1794213472&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_20.30.46_6.jpg?v=1794213472&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_20.30.46_6.jpg?v=1794213472&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_20.30.46_6.jpg?v=1794213472&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1600" height="1200" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Tomas de aire Yamaha r6 2006-2007</h3>
+      <div class="kpg-card__price">100,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1009"
+        data-product-id="2009"
+        aria-label="Añadir Tomas de aire Yamaha r6 2006-2007 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li><li class="kpg-in" style="--i: 3"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/aleron-yamaha-r6-2006-2007">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251110-WA0025.jpg?v=1793014214&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251110-WA0025.jpg?v=1793014214&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251110-WA0025.jpg?v=1793014214&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251110-WA0025.jpg?v=1793014214&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251110-WA0025.jpg?v=1793014214&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="2048" height="1536" loading="lazy" alt="Alerón Yamaha r6 2006-2007"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251110-WA0005.jpg?v=1793014214&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251110-WA0005.jpg?v=1793014214&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251110-WA0005.jpg?v=1793014214&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251110-WA0005.jpg?v=1793014214&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/IMG-20251110-WA0005.jpg?v=1793014214&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="2048" height="1536" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Alerón Yamaha r6 2006-2007</h3>
+      <div class="kpg-card__price">140,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1012"
+        data-product-id="2012"
+        aria-label="Añadir Alerón Yamaha r6 2006-2007 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li></ul><div class="kpg-ptabs__more">
+              <a class="kpg-btn kpg-btn--outline" href="/apps/kpg/collections/yamaha">
+                Ver todo
+              </a>
+            </div></div><div
+          id="kpg-panel-tab_kawasaki"
+          role="tabpanel"
+          aria-labelledby="kpg-tab-tab_kawasaki"
+          hidden
+        >
+          <ul class="kpg-track" data-kpg-track role="list"><li class="kpg-in" style="--i: 0"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/alerones-kawasaki-zx6r-2008-2010">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/12.png?v=1795429941&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/12.png?v=1795429941&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/12.png?v=1795429941&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/12.png?v=1795429941&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/12.png?v=1795429941&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1920" height="1080" loading="lazy" alt="Alerones Kawasaki zx6r 2008-2010"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/13.png?v=1795429941&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/13.png?v=1795429941&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/13.png?v=1795429941&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/13.png?v=1795429941&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/13.png?v=1795429941&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1920" height="1080" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Alerones Kawasaki zx6r 2008-2010</h3>
+      <div class="kpg-card__price">120,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1000"
+        data-product-id="2000"
+        aria-label="Añadir Alerones Kawasaki zx6r 2008-2010 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li><li class="kpg-in" style="--i: 1"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/aleron-kawasaki-zx10r-2008-2010">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at11.39.31_2.jpg?v=1793014054&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at11.39.31_2.jpg?v=1793014054&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at11.39.31_2.jpg?v=1793014054&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at11.39.31_2.jpg?v=1793014054&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at11.39.31_2.jpg?v=1793014054&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="2048" height="1536" loading="lazy" alt="Alerón Kawasaki ZX10R 2008-2010"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at11.39.31_1.jpg?v=1793014054&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at11.39.31_1.jpg?v=1793014054&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at11.39.31_1.jpg?v=1793014054&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at11.39.31_1.jpg?v=1793014054&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at11.39.31_1.jpg?v=1793014054&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="2048" height="1536" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Alerón Kawasaki ZX10R 2008-2010</h3>
+      <div class="kpg-card__price">140,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1013"
+        data-product-id="2013"
+        aria-label="Añadir Alerón Kawasaki ZX10R 2008-2010 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li><li class="kpg-in" style="--i: 2"><div class="kpg-card">
+  <a class="kpg-card__link" href="/apps/kpg/products/aleron-kawasaki-zx10r-2021-2025">
+    <div class="kpg-card__media"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-07-07at18.22.15.jpg?v=1793013872&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-07-07at18.22.15.jpg?v=1793013872&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-07-07at18.22.15.jpg?v=1793013872&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-07-07at18.22.15.jpg?v=1793013872&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-07-07at18.22.15.jpg?v=1793013872&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1536" height="2048" loading="lazy" alt="Aleron Kawasaki ZX10R 2021-2025"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-07-07at18.22.15_1.jpg?v=1793013872&amp;width=900" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-07-07at18.22.15_1.jpg?v=1793013872&amp;width=360 360w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-07-07at18.22.15_1.jpg?v=1793013872&amp;width=540 540w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-07-07at18.22.15_1.jpg?v=1793013872&amp;width=720 720w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-07-07at18.22.15_1.jpg?v=1793013872&amp;width=900 900w" sizes="(min-width: 1100px) 24vw, (min-width: 750px) 32vw, 74vw" width="1536" height="2048" loading="lazy" alt=""></div>
+    <div class="kpg-card__body"><h3 class="kpg-card__title">Aleron Kawasaki ZX10R 2021-2025</h3>
+      <div class="kpg-card__price">140,00 €</div>
+    </div>
+  </a><button
+        type="button"
+        class="kpg-card__add"
+        data-kpg-quick-add="1014"
+        data-product-id="2014"
+        aria-label="Añadir Aleron Kawasaki ZX10R 2021-2025 al carrito"
+      >
+        <span class="kpg-card__add-icon" aria-hidden="true">
+          <svg class="kpg-i-plus" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2"/></svg>
+          <svg class="kpg-i-spin" viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 1 0 9 9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <svg class="kpg-i-check" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2"/></svg>
+        </span>
+        <span class="kpg-card__add-label" aria-hidden="true"><span class="kpg-l-add">Añadir</span><span class="kpg-l-done">Añadido</span></span>
+      </button></div>
+</li></ul><div class="kpg-ptabs__more">
+              <a class="kpg-btn kpg-btn--outline" href="/apps/kpg/collections/kawasaki">
+                Ver todo
+              </a>
+            </div></div></kpg-carousel>
+  </kpg-tabs>
+</div>
+</section><section class="shopify-section kpg-section"><div class="kpg-band kpg-band--gray kpg-band--rounded kpg-band--overlap">
+  <div class="kpg-wrap"><h2 class="kpg-h2 kpg-ba__title kpg-in">
+        Yamaha R7
+          <span class="kpg-ba__mark">con KPG<svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"><path d="M262 14C214 2 79 1 28 18 1 27 2 54 34 64c52 16 193 15 239-3 29-12 20-37-8-46-34-11-107-13-162-7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" pathLength="1"/></svg>
+          </span></h2><kpg-compare class="kpg-ba kpg-in" style="--i: 1; --pos: 50%; --kpg-ba-focus: 50% 60%;" data-start="50">
+      <div class="kpg-ba__frame"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-03_at_19.49.10.jpg?v=1793809140&amp;width=2000" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-03_at_19.49.10.jpg?v=1793809140&amp;width=600 600w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-03_at_19.49.10.jpg?v=1793809140&amp;width=900 900w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-03_at_19.49.10.jpg?v=1793809140&amp;width=1200 1200w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-03_at_19.49.10.jpg?v=1793809140&amp;width=1500 1500w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-03_at_19.49.10.jpg?v=1793809140&amp;width=2000 2000w" sizes="(min-width: 1600px) 1500px, 94vw" width="3024" height="2160" class="kpg-ba__img" loading="lazy" alt="Antes"><div class="kpg-ba__before"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/1.jpg?v=1793809361&amp;width=2000" srcset="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/1.jpg?v=1793809361&amp;width=600 600w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/1.jpg?v=1793809361&amp;width=900 900w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/1.jpg?v=1793809361&amp;width=1200 1200w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/1.jpg?v=1793809361&amp;width=1500 1500w, https://cdn.shopify.com/s/files/1/1102/4570/8108/files/1.jpg?v=1793809361&amp;width=2000 2000w" sizes="(min-width: 1600px) 1500px, 94vw" width="3024" height="2160" class="kpg-ba__img" loading="lazy" alt="Después"></div>
+        <div class="kpg-ba__label kpg-ba__label--before" aria-hidden="true"><small>Yamaha R7 2026</small><strong>Después</strong>
+        </div>
+        <div class="kpg-ba__label kpg-ba__label--after" aria-hidden="true"><small>Yamaha R7 2026</small><strong>Antes</strong>
+        </div>
+        <div class="kpg-ba__handle" aria-hidden="true">
+          <span class="kpg-ba__knob">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" stroke="currentColor" stroke-width="1.8"/></svg>
+          </span>
+        </div>
+        <input
+          class="kpg-ba__range"
+          type="range"
+          min="0"
+          max="100"
+          step="0.1"
+          value="50"
+          aria-label="Comparar Después y Antes"
+        >
+      </div>
+    </kpg-compare><div class="kpg-ba__cta">
+        <a class="kpg-btn kpg-btn--dark" href="/apps/kpg/collections/yamaha">Ver piezas Yamaha</a>
+      </div></div>
+</div>
+</section><section class="shopify-section kpg-section"><div class="kpg-band kpg-band--white kpg-band--rounded kpg-band--overlap">
+  <kpg-carousel class="kpg-wrap">
+    <div class="kpg-head"><h2 class="kpg-h2 kpg-in">Comprar por marca</h2><div class="kpg-arrows">
+        <button type="button" class="kpg-arrow" data-kpg-prev aria-label="Anterior">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+        <button type="button" class="kpg-arrow" data-kpg-next aria-label="Siguiente">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+      </div>
+    </div>
+    <ul class="kpg-track kpg-brands" data-kpg-track role="list"><li class="kpg-in" style="--i: 0" >
+          <a class="kpg-card kpg-brand" href="/apps/kpg/collections/yamaha">
+            <div class="kpg-brand__logo"><img
+                  src="/apps/kpg/assets/kpg-brand-yamaha.png"
+                  alt="Yamaha"
+                  loading="lazy"
+                  width="360"
+                  height="260"
+                ></div>
+            <div class="kpg-brand__foot">
+              <span class="kpg-brand__name">
+                Yamaha<sup>4</sup></span>
+              <svg class="kpg-brand__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+          </a>
+        </li><li class="kpg-in" style="--i: 1" >
+          <a class="kpg-card kpg-brand" href="/apps/kpg/collections/honda">
+            <div class="kpg-brand__logo"><img
+                  src="/apps/kpg/assets/kpg-brand-honda.png"
+                  alt="Honda"
+                  loading="lazy"
+                  width="360"
+                  height="260"
+                ></div>
+            <div class="kpg-brand__foot">
+              <span class="kpg-brand__name">
+                Honda<sup>6</sup></span>
+              <svg class="kpg-brand__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+          </a>
+        </li><li class="kpg-in" style="--i: 2" >
+          <a class="kpg-card kpg-brand" href="/apps/kpg/collections/kawasaki">
+            <div class="kpg-brand__logo"><img
+                  src="/apps/kpg/assets/kpg-brand-kawasaki.png"
+                  alt="Kawasaki"
+                  loading="lazy"
+                  width="360"
+                  height="260"
+                ></div>
+            <div class="kpg-brand__foot">
+              <span class="kpg-brand__name">
+                Kawasaki<sup>3</sup></span>
+              <svg class="kpg-brand__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+          </a>
+        </li><li class="kpg-in" style="--i: 3" >
+          <a class="kpg-card kpg-brand" href="/apps/kpg/collections/suzuki">
+            <div class="kpg-brand__logo"><img
+                  src="/apps/kpg/assets/kpg-brand-suzuki.png"
+                  alt="Suzuki"
+                  loading="lazy"
+                  width="360"
+                  height="260"
+                ></div>
+            <div class="kpg-brand__foot">
+              <span class="kpg-brand__name">
+                Suzuki<sup>1</sup></span>
+              <svg class="kpg-brand__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+          </a>
+        </li><li class="kpg-in" style="--i: 4" >
+          <a class="kpg-card kpg-brand" href="/apps/kpg/collections/ktm">
+            <div class="kpg-brand__logo"><img
+                  src="/apps/kpg/assets/kpg-brand-ktm.png"
+                  alt="KTM"
+                  loading="lazy"
+                  width="360"
+                  height="260"
+                ></div>
+            <div class="kpg-brand__foot">
+              <span class="kpg-brand__name">
+                KTM<sup>1</sup></span>
+              <svg class="kpg-brand__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+          </a>
+        </li><li class="kpg-in" style="--i: 5" >
+          <a class="kpg-card kpg-brand" href="/apps/kpg/collections/triumph">
+            <div class="kpg-brand__logo"><img
+                  src="/apps/kpg/assets/kpg-brand-triumph.png"
+                  alt="Triumph"
+                  loading="lazy"
+                  width="360"
+                  height="260"
+                ></div>
+            <div class="kpg-brand__foot">
+              <span class="kpg-brand__name">
+                Triumph<sup>1</sup></span>
+              <svg class="kpg-brand__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+          </a>
+        </li></ul>
+  </kpg-carousel>
+</div>
+</section><section class="shopify-section kpg-section"><div class="kpg-band kpg-band--gray kpg-band--rounded kpg-band--overlap kpg-story kpg-story--ribbons">
+  <div class="kpg-wrap kpg-story__grid">
+    <div class="kpg-story__left"><p class="kpg-eyebrow kpg-in">Nuestra historia</p><h2 class="kpg-story__title kpg-in" style="--i: 1">Piezas con
+          <span class="kpg-story__mark">carácter<svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C60 6 150 3 296 10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" pathLength="1"/></svg>
+          </span></h2><a class="kpg-btn kpg-btn--outline kpg-story__btn kpg-in" style="--i: 2" href="/apps/kpg/pages/proyectos">
+          Ver proyectos
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+        </a></div><div class="kpg-story__text kpg-in" style="--i: 2"><p>En el corazón de cada producto reside una historia única, impulsada por nuestra pasión por la calidad y la innovación. Cada artículo tiene un toque único.</p><p>Diseñamos cada pieza pensando en la moto y en quien la pilota, y la fabricamos mediante <strong>impresión 3D</strong>, con atención al detalle y un acabado cuidado.</p></div></div><div class="kpg-ribbons" aria-hidden="true"><div class="kpg-ribbon kpg-ribbon--1">
+          <div class="kpg-ribbon__track"><div class="kpg-ribbon__set"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-white.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-white.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-white.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-white.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-white.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-white.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"></div><div class="kpg-ribbon__set"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-white.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-white.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-white.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-white.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-white.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-white.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"></div></div>
+        </div><div class="kpg-ribbon kpg-ribbon--2">
+          <div class="kpg-ribbon__track"><div class="kpg-ribbon__set"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-black.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-black.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-black.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-black.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-black.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-black.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"></div><div class="kpg-ribbon__set"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-black.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-black.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-black.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-black.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-black.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-black.png?v=1793899541&amp;height=120" width="117" height="60" loading="lazy" alt="" class="kpg-ribbon__logo"></div></div>
+        </div></div></div>
+</section></main><section class="shopify-section kpg-section kpg-section--footer"><footer class="kpg-footer"><div class="kpg-footer__features">
+      <ul class="kpg-features" role="list"><li class="kpg-feature" >
+            <span class="kpg-feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 10h8M8 13h5"/></svg></span>
+            <span class="kpg-feature__text">
+              <strong>Atención personalizada</strong><span>Escríbenos desde la página de contacto o por Instagram.</span></span>
+          </li><li class="kpg-feature" >
+            <span class="kpg-feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8l8-4 8 4v8l-8 4-8-4V8z"/><path d="M4 8l8 4 8-4M12 12v8"/><path d="M8 6l8 4"/></svg></span>
+            <span class="kpg-feature__text">
+              <strong>Fabricación 3D</strong><span>Piezas diseñadas y fabricadas mediante impresión 3D.</span></span>
+          </li><li class="kpg-feature" >
+            <span class="kpg-feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <span class="kpg-feature__text">
+              <strong>Pago seguro</strong><span>Tarjeta, PayPal, Apple Pay, Google Pay y más.</span></span>
+          </li></ul>
+    </div><div class="kpg-footer__main">
+    <div class="kpg-wrap"><div class="kpg-footer__news">
           <div>
-            <div class="k-tag">${i.brand} · ${i.cat}</div>
-            <h3 style="font-size:15px;margin:6px 0 4px;">${i.name}</h3>
-            <p style="font-size:12px;color:#57606f;">Fitment: ${i.model}</p>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid rgba(0,0,0,0.08);">
-            <strong style="font-size:16px;">${i.price},00 €</strong>
-            <button type="button" class="add-btn" data-add="${i.id}">+ Añadir</button>
-          </div>
-        </div>
-      `).join('') || '<p style="color:#57606f;font-size:14px;">No hay piezas con ese filtro.</p>';
-      g.querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
-        const it = items.find(x => x.id === Number(b.dataset.add));
-        const ex = cart.find(x => x.id === it.id);
-        if (ex) ex.q++; else cart.push({ ...it, q: 1 });
-        syncCart();
-        document.getElementById('cartDrawer').classList.add('open');
-      });
-    }
-    render(); syncCart();
-
-    ['selBrand', 'selCat', 'kSearch'].forEach(id => document.getElementById(id).addEventListener('input', render));
-    document.querySelectorAll('.k-pill').forEach(b => b.onclick = () => {
-      document.querySelectorAll('.k-pill').forEach(x => x.classList.toggle('active', x === b));
-      document.getElementById('selBrand').value = b.dataset.brand;
-      render();
-    });
-    document.getElementById('openCartBtn').onclick = () => document.getElementById('cartDrawer').classList.add('open');
-    document.getElementById('closeCartBtn').onclick = () => document.getElementById('cartDrawer').classList.remove('open');
-  </script>
-</body>
-</html>
+            <h2 class="kpg-footer__news-title">Suscríbete</h2><p class="kpg-footer__news-text">Novedades y lanzamientos de KPG, directamente en tu correo.</p></div><form data-kpg-demo-form id="kpg-newsletter" class="kpg-footer__form"><input type="hidden" name="contact[tags]" value="newsletter"><div class="kpg-footer__field">
+                <label class="visually-hidden" for="kpg-newsletter-email">Correo electrónico</label>
+                <input
+                  id="kpg-newsletter-email"
+                  type="email"
+                  name="contact[email]"
+                  autocomplete="email"
+                  placeholder="Tu correo electrónico"
+                  required
+                >
+                <button type="submit" class="kpg-footer__submit">
+                  Suscribirme
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+                </button>
+              </div></form></div><div class="kpg-footer__cols">
+        <div class="kpg-footer__brand">
+          <a href="/apps/kpg" class="kpg-footer__logo" aria-label="KPG Race Parts"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/kpg-logo-white.png?v=1793899541&amp;height=112" width="109" height="56" alt="KPG Race Parts" loading="lazy"></a><p class="kpg-footer__about">Alerones y piezas aerodinámicas para motos deportivas. Diseño racing y fabricación propia.</p><a class="kpg-footer__social" href="https://www.instagram.com/kpg_raceparts/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+              @kpg_raceparts
+            </a></div><nav class="kpg-footer__col" aria-label="Menú">
+            <h3>Tienda</h3>
+            <ul role="list"><li><a href="/apps/kpg">Inicio</a></li><li><a href="/apps/kpg/collections/todos-los-productos">Catalogo</a></li><li><a href="/apps/kpg/pages/contacto">Contacto</a></li><li><a href="/apps/kpg/pages/proyectos">Proyectos</a></li></ul>
+          </nav><nav class="kpg-footer__col" aria-label="Ayuda">
+          <h3>Ayuda</h3>
+          <ul role="list"><li><a href="/apps/kpg/pages/contacto">Contacto</a></li></ul>
+        </nav>
+      </div>
+      <div class="kpg-footer__bottom">
+        <p class="kpg-footer__copy">© 2026 KPG Race Parts</p></div>
+    </div>
+  </div>
+</footer>
+</section><dialog class="kd-side kd-side--left menu-drawer" id="kd-menu" aria-label="Menú"><button type="button" class="kd-ico kd-close" data-kd-close aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><nav><ul role="list" class="kd-links"><li><a href="/apps/kpg">Inicio</a></li><li><a href="/apps/kpg/collections/todos-los-productos">Catalogo</a></li><li><a href="/apps/kpg/pages/contacto">Contacto</a></li><li><a href="/apps/kpg/pages/proyectos">Proyectos</a></li></ul></nav><div class="kpg-drawer__extra"><section class="kpg-drawer__block menu-drawer__animated-element" style="--menu-drawer-animation-index: 5;" aria-label="Lo más nuevo">
+        <p class="kpg-drawer__eyebrow">Lo más nuevo</p>
+        <ul class="kpg-drawer__picks" role="list"><li>
+              <a class="kpg-drawer__pick" href="/apps/kpg/products/combo-cbr-600-rr-2005-2006"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34.jpg?v=1794138989&amp;width=240" width="100" height="100" loading="eager" alt=""><span class="kpg-drawer__pick-title">Combo CBR 600 RR 2005-2006</span>
+                <span class="kpg-drawer__pick-price">200,00 €</span>
+              </a>
+            </li><li>
+              <a class="kpg-drawer__pick" href="/apps/kpg/products/alerones-kawasaki-zx6r-2008-2010"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/12.png?v=1795429941&amp;width=240" width="100" height="100" loading="eager" alt=""><span class="kpg-drawer__pick-title">Alerones Kawasaki zx6r 2008-2010</span>
+                <span class="kpg-drawer__pick-price">120,00 €</span>
+              </a>
+            </li><li>
+              <a class="kpg-drawer__pick" href="/apps/kpg/products/tomas-de-aire-honda-cbr-600-rr-2003-2004"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/7.png?v=1794993977&amp;width=240" width="100" height="100" loading="eager" alt=""><span class="kpg-drawer__pick-title">Tomas de aire Honda CBR 600 RR 2003-2004</span>
+                <span class="kpg-drawer__pick-price">60,00 €</span>
+              </a>
+            </li><li>
+              <a class="kpg-drawer__pick" href="/apps/kpg/products/aleron-honda-cbr-600-rr-2003-2004"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-02-13at12.37.48.jpg?v=1794472722&amp;width=240" width="100" height="100" loading="eager" alt=""><span class="kpg-drawer__pick-title">Aleron Honda CBR 600 RR 2003-2004</span>
+                <span class="kpg-drawer__pick-price">140,00 €</span>
+              </a>
+            </li><li>
+              <a class="kpg-drawer__pick" href="/apps/kpg/products/aleron-yamaha-r7-2026"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsAppImage2026-11-08at12.35.54.jpg?v=1794137998&amp;width=240" width="100" height="100" loading="eager" alt=""><span class="kpg-drawer__pick-title">Alerón Yamaha R7 2026</span>
+                <span class="kpg-drawer__pick-price">140,00 €</span>
+              </a>
+            </li><li>
+              <a class="kpg-drawer__pick" href="/apps/kpg/products/aleron-honda-cbr-600-rr-2005-2006"><img src="https://cdn.shopify.com/s/files/1/1102/4570/8108/files/WhatsApp_Image_2026-11-08_at_12.55.34_1.jpg?v=1794138988&amp;width=240" width="100" height="100" loading="eager" alt=""><span class="kpg-drawer__pick-title">Aleron Honda CBR 600 RR 2005-2006</span>
+                <span class="kpg-drawer__pick-price">140,00 €</span>
+              </a>
+            </li></ul>
+      </section><section class="kpg-drawer__block menu-drawer__animated-element" style="--menu-drawer-animation-index: 6;" aria-label="Comprar por marca">
+        <p class="kpg-drawer__eyebrow">Comprar por marca</p>
+        <ul class="kpg-drawer__brands" role="list"><li>
+              <a class="kpg-drawer__brand" href="/apps/kpg/collections/yamaha"><img src="/apps/kpg/assets/kpg-brand-yamaha.png" alt="" width="96" height="64" loading="lazy"><span class="kpg-drawer__brand-label">Yamaha<sup>4</sup></span>
+              </a>
+            </li><li>
+              <a class="kpg-drawer__brand" href="/apps/kpg/collections/honda"><img src="/apps/kpg/assets/kpg-brand-honda.png" alt="" width="96" height="64" loading="lazy"><span class="kpg-drawer__brand-label">Honda<sup>6</sup></span>
+              </a>
+            </li><li>
+              <a class="kpg-drawer__brand" href="/apps/kpg/collections/kawasaki"><img src="/apps/kpg/assets/kpg-brand-kawasaki.png" alt="" width="96" height="64" loading="lazy"><span class="kpg-drawer__brand-label">Kawasaki<sup>3</sup></span>
+              </a>
+            </li><li>
+              <a class="kpg-drawer__brand" href="/apps/kpg/collections/suzuki"><img src="/apps/kpg/assets/kpg-brand-suzuki.png" alt="" width="96" height="64" loading="lazy"><span class="kpg-drawer__brand-label">Suzuki<sup>1</sup></span>
+              </a>
+            </li><li>
+              <a class="kpg-drawer__brand" href="/apps/kpg/collections/ktm"><img src="/apps/kpg/assets/kpg-brand-ktm.png" alt="" width="96" height="64" loading="lazy"><span class="kpg-drawer__brand-label">KTM<sup>1</sup></span>
+              </a>
+            </li><li>
+              <a class="kpg-drawer__brand" href="/apps/kpg/collections/triumph"><img src="/apps/kpg/assets/kpg-brand-triumph.png" alt="" width="96" height="64" loading="lazy"><span class="kpg-drawer__brand-label">Triumph<sup>1</sup></span>
+              </a>
+            </li></ul>
+      </section><section class="kpg-drawer__cta menu-drawer__animated-element" style="--menu-drawer-animation-index: 7;">
+        <strong>¿Tu moto no aparece?</strong><p>Cuéntanos qué moto tienes y te ayudamos a encontrar la pieza.</p><a class="kpg-btn kpg-btn--light" href="/apps/kpg/pages/contacto">
+          Contactar
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8"/></svg>
+        </a>
+      </section><div class="kpg-drawer__foot menu-drawer__animated-element" style="--menu-drawer-animation-index: 8;"><a class="kpg-drawer__ig" href="https://www.instagram.com/kpg_raceparts/" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+          @kpg_raceparts
+        </a><span>Piezas 3D para tu moto</span>
+    </div>
+  </div></dialog><dialog class="kd-side" id="kd-cart" aria-label="Carrito"><button type="button" class="kd-ico kd-close" data-kd-close aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h2 class="kpg-h2">Carrito</h2><div data-kd-lines></div></dialog><dialog class="kd-side kd-side--top" id="kd-search" aria-label="Buscar"><button type="button" class="kd-ico kd-close" data-kd-close aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><input type="search" placeholder="Busca tu moto o una pieza" aria-label="Buscar"><ul role="list" data-kd-results></ul></dialog></body></html>
