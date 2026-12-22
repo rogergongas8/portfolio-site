@@ -145,7 +145,7 @@
     { key: 'aisearch',   name: 'Buscador IA', sub: 'Laravel · Composer · Shadow DOM · LLMs', url: './apps/buscador-ia/index.html' },
     { key: 'miaustico',  name: 'Miaustico',  sub: 'Next.js 16 · React 19 · Supabase Realtime', url: 'https://www.miaustico.com' },
     { key: 'casete',     name: 'Casete',     sub: 'SwiftUI · AppKit · macOS notch HUD', url: './casete/index.html' },
-    { key: 'kpg',        name: 'KPG Race Parts', sub: 'Shopify Horizon · Liquid · JS/CSS', url: 'https://kpgraceparts.es' }
+    { key: 'kpg',        name: 'KPG Race Parts', sub: 'Shopify Horizon · Liquid · JS/CSS', url: './apps/kpg/index.html' }
   ];
 
   const GAP_BANK = [

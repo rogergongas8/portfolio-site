@@ -19,7 +19,7 @@
     agentworld: { url: './apps/agentworld/index.html', host: 'agentworld.app', native: true, demo: true },
     bcnmap:     { url: 'https://bcnmap.vercel.app', host: 'bcnmap.vercel.app' },
     miaustico:  { url: 'https://www.miaustico.com', host: 'miaustico.com', note: '¿Iniciar sesión? Ábrela en una pestaña ↗' },
-    kpg:        { url: './apps/kpg/index.html', host: 'kpgraceparts.es', demo: true, label: 'Tema y catálogo reales · copia sin compra', real: 'https://kpgraceparts.es' },
+    kpg:        { url: './apps/kpg/index.html', host: 'kpgraceparts.es', demo: true, label: 'Tema y catálogo reales · copia sin compra' },
     casete:     { url: './casete/index.html', host: 'casete.app' }
   };
   /* English versions of these texts live in assets/mac/i18n.js */
