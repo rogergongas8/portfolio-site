@@ -21,22 +21,38 @@
   <meta name="twitter:description" content="Full stack (Laravel, Vue, React, Python) e integración de LLMs. Barcelona." />
   <meta name="twitter:image" content="https://roger-portfolio-three.vercel.app/assets/og.png" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","url":"https://roger-portfolio-three.vercel.app/","name":"Roger Gonzalbo Gaspar","jobTitle":"Software Engineer","worksFor":{"@type":"Organization","name":"Quadis"},"address":{"@type":"PostalAddress","addressLocality":"Barcelona","addressCountry":"ES"},"sameAs":["https://www.linkedin.com/in/rogergongas8","https://github.com/rogergongas8"],"knowsAbout":["React","TypeScript","Python","Laravel","Vue.js","LLM","Model Context Protocol","AI Governance","Prompt Injection Defense","Swift 6"]}</script>
-  <meta name="theme-color" content="#0D0C0A" id="metaThemeColor" />
-  <script>/* Restore the lamp (light theme) before first paint */try{if(localStorage.getItem('rg-theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.getElementById('metaThemeColor').setAttribute('content','#F2EEE7');}}catch(e){}</script>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D0C0A'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23D9B36C' stroke-opacity='0.65' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F5F0E6' font-family='system-ui,-apple-system,sans-serif' font-weight='800' font-size='24' letter-spacing='-1'%3ERG%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0E1012" id="metaThemeColor" />
+  <script>/* Restore the lamp (light theme) before first paint */try{if(localStorage.getItem('rg-theme')==='light'){document.documentElement.setAttribute('data-theme','light');document.getElementById('metaThemeColor').setAttribute('content','#E9EBED');}}catch(e){}</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E1012'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23FF4A12' stroke-opacity='1' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F2F4F5' font-family='system-ui,-apple-system,sans-serif' font-weight='800' font-size='24' letter-spacing='-1'%3ERG%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" /></noscript>
 
-  <link rel="stylesheet" href="./assets/css/site.css?v=20261221a" />
-  <link rel="stylesheet" href="./assets/css/wow.css?v=20261221a" />
-  <link rel="stylesheet" href="./assets/mac/apps.css?v=20261221a" />
-  <link rel="stylesheet" href="./assets/mac/system.css?v=20261221a" />
-  <link rel="stylesheet" href="./assets/css/phone-apps.css?v=20261221a" />
+  <link rel="stylesheet" href="./assets/css/site.css?v=20261222c" />
+  <link rel="stylesheet" href="./assets/css/wow.css?v=20261222c" />
+  <link rel="stylesheet" href="./assets/mac/apps.css?v=20261222c" />
+  <link rel="stylesheet" href="./assets/mac/system.css?v=20261222c" />
+  <link rel="stylesheet" href="./assets/css/phone-apps.css?v=20261222c" />
+  <link rel="stylesheet" href="./assets/css/hilo.css?v=20261222c" />
+  <script>
+    /* ¿Viaje o lectura? Se decide antes de pintar. ?modo=viaje|lectura manda y se recuerda. */
+    (function (d) {
+      try {
+        var m = /[?&]modo=(viaje|lectura)/.exec(location.search), v = m && m[1];
+        if (v) localStorage.setItem('rg-modo', v); else v = localStorage.getItem('rg-modo');
+        if (sessionStorage.getItem('rg-hilo-ko')) v = 'lectura';
+        if (!v) {
+          var c = navigator.connection, q = sessionStorage.getItem('rg-quality');
+          v = matchMedia('(prefers-reduced-motion: reduce)').matches || (c && c.saveData) || q === '0' || innerHeight < 480 ? 'lectura' : 'viaje';
+        }
+        if (v === 'viaje' && document.createElement('canvas').getContext('webgl2')) d.classList.add('hilo');
+      } catch (_) {}
+    })(document.documentElement);
+  </script>
 </head>
 <body>
   <div class="scroll-progress-bar" aria-hidden="true"><i id="scrollProgressFill"></i></div>
@@ -90,6 +106,127 @@
 
   <main id="top">
     <!-- =====================================================
+         EL DESPIECE: recorrido 3D (assets/js/hilo.js). Con html.hilo, estas escenas sustituyen a las
+         secciones de lectura de más abajo, que siguen siendo la versión sin WebGL / con movimiento reducido.
+         data-a / data-b: tramo del recorrido, en alturas de ventana.
+         ===================================================== -->
+    <div class="hilo-world" id="hiloWorld">
+      <canvas id="hiloCanvas" aria-hidden="true"></canvas>
+      <div class="hilo-beats" id="hiloBeats">
+      <div class="hilo-beat low left" data-a="2.15" data-b="3.6">
+        <div class="hilo-in">
+          <h2 class="hilo-h big" data-es="Antes de escribir código, preparaba motos de carreras." data-en="Before I wrote code, I prepared race bikes.">Antes de escribir código, preparaba motos de carreras.</h2>
+        </div>
+      </div>
+      <div class="hilo-beat low left" data-a="4.05" data-b="5.2">
+        <div class="hilo-in">
+          <h2 class="hilo-h" data-es="Seis temporadas en el Mundial FIM JuniorGP." data-en="Six seasons in the FIM JuniorGP World Championship.">Seis temporadas en el Mundial FIM JuniorGP.</h2>
+          <p class="hilo-p" data-es="Mecánico de competición con MotoGP Sports Entertainment Group, de 2019 a 2024." data-en="Racing mechanic with MotoGP Sports Entertainment Group, 2019 to 2024.">Mecánico de competición con MotoGP Sports Entertainment Group, de 2019 a 2024.</p>
+        </div>
+      </div>
+      <div class="hilo-beat low left" data-a="5.45" data-b="6.6">
+        <div class="hilo-in">
+          <h2 class="hilo-h" data-es="Para entender algo, primero lo desmonto." data-en="To understand something, I take it apart first.">Para entender algo, primero lo desmonto.</h2>
+          <p class="hilo-p" data-es="Pieza a pieza, hasta saber qué hace cada una. Con el software trabajo igual." data-en="Piece by piece, until I know what each one does. I work on software the same way.">Pieza a pieza, hasta saber qué hace cada una. Con el software trabajo igual.</p>
+        </div>
+      </div>
+      <div class="hilo-beat low right" data-a="6.7" data-b="7.6">
+        <div class="hilo-in">
+          <h2 class="hilo-h" data-es="La raya de pintura dice que está revisado." data-en="The paint mark means it’s been checked.">La raya de pintura dice que está revisado.</h2>
+          <p class="hilo-p" data-es="Nadie la ve desde la grada, y de ese tornillo depende la carrera." data-en="No one sees it from the stands, and the race depends on that bolt.">Nadie la ve desde la grada, y de ese tornillo depende la carrera.</p>
+        </div>
+      </div>
+      <div class="hilo-beat low left" data-a="7.8" data-b="8.7">
+        <div class="hilo-in">
+          <h2 class="hilo-h" data-es="En 2024 cambié el box por el código." data-en="In 2024 I swapped the pit box for code.">En 2024 cambié el box por el código.</h2>
+          <p class="hilo-p" data-es="Desarrollo de Aplicaciones Multiplataforma, en Monlau, Barcelona. El orden ya lo traía." data-en="Cross-platform app development at Monlau, Barcelona. The tidiness came with me.">Desarrollo de Aplicaciones Multiplataforma, en Monlau, Barcelona. El orden ya lo traía.</p>
+        </div>
+      </div>
+      <div class="hilo-beat low left" data-a="8.85" data-b="9.8">
+        <div class="hilo-in">
+          <h2 class="hilo-h" data-es="En 2025 entré en Quadis por los datos." data-en="In 2025 I joined Quadis through data.">En 2025 entré en Quadis por los datos.</h2>
+          <p class="hilo-p" data-es="Pipelines en Kestra con Python y SQL, sobre Oracle y Snowflake." data-en="Kestra pipelines in Python and SQL, on top of Oracle and Snowflake.">Pipelines en Kestra con Python y SQL, sobre Oracle y Snowflake.</p>
+        </div>
+      </div>
+      <div class="hilo-beat low right" data-a="9.9" data-b="11.1">
+        <div class="hilo-in">
+          <h2 class="hilo-h" data-es="Hoy soy Software Engineer y mantengo tres webs en producción." data-en="Today I’m a Software Engineer running three live websites.">Hoy soy Software Engineer y mantengo tres webs en producción.</h2>
+          <p class="hilo-p" data-es="quadis.es, quadisdream.es y mercedesocasion.com, con Laravel, PHP y Vue.js. También integro LLMs en la búsqueda de coches." data-en="quadis.es, quadisdream.es and mercedesocasion.com, with Laravel, PHP and Vue.js. I also bring LLMs into car search.">quadis.es, quadisdream.es y mercedesocasion.com, con Laravel, PHP y Vue.js. También integro LLMs en la búsqueda de coches.</p>
+          <div class="hilo-actions"><button type="button" class="pill-action solid" data-hilo-cv data-es="Ver trayectoria completa" data-en="See full career">Ver trayectoria completa</button><a class="pill-action" href="./assets/cv/Roger_Gonzalbo_CV_es_Design.pdf" download data-es-href="./assets/cv/Roger_Gonzalbo_CV_es_Design.pdf" data-en-href="./assets/cv/Roger_Gonzalbo_CV_en_Design.pdf" data-es="Descargar CV" data-en="Download CV">Descargar CV</a></div>
+        </div>
+      </div>
+      <div class="hilo-beat low left" data-a="11.25" data-b="12.15">
+        <div class="hilo-in">
+          <h2 class="hilo-h big" data-es="Lo que monto fuera del trabajo." data-en="What I build after hours.">Lo que monto fuera del trabajo.</h2>
+        </div>
+      </div>
+      <div class="hilo-beat proj right" data-a="12.25" data-b="13.25" data-proj="agentworld">
+        <div class="hilo-in">
+          <h3 class="hilo-h" data-es="AgentWorld" data-en="AgentWorld">AgentWorld</h3>
+          <p class="hilo-p" data-es="Hasta 9 agentes de código trabajando a la vez en tu Mac, cada uno en su copia del repositorio." data-en="Up to 9 coding agents working at once on your Mac, each on its own copy of the repo.">Hasta 9 agentes de código trabajando a la vez en tu Mac, cada uno en su copia del repositorio.</p>
+          <p class="hilo-tech">Swift 6 · SwiftUI · MCP</p>
+          <div class="hilo-actions"><button type="button" class="pill-action solid" data-hilo-case="agentworld" data-es="Ver el caso" data-en="Read the case">Ver el caso</button><a class="pill-action" href="https://github.com/rogergongas8/AgentWorld" target="_blank" rel="noopener noreferrer" data-es="GitHub ↗" data-en="GitHub ↗">GitHub ↗</a></div>
+        </div>
+      </div>
+      <div class="hilo-beat proj left" data-a="13.4" data-b="14.4" data-proj="qstack">
+        <div class="hilo-in">
+          <h3 class="hilo-h" data-es="qstack" data-en="qstack">qstack</h3>
+          <p class="hilo-p" data-es="Reglas que frenan a un agente de IA antes de que lea tus secretos o borre algo." data-en="Rules that stop an AI agent before it reads your secrets or deletes something.">Reglas que frenan a un agente de IA antes de que lea tus secretos o borre algo.</p>
+          <p class="hilo-tech">Python · MCP</p>
+          <div class="hilo-actions"><button type="button" class="pill-action solid" data-hilo-case="qstack" data-es="Ver el caso" data-en="Read the case">Ver el caso</button><a class="pill-action" href="./apps/qstack/index.html" target="_blank" rel="noopener noreferrer" data-es="Probar el laboratorio ↗" data-en="Try the lab ↗">Probar el laboratorio ↗</a></div>
+        </div>
+      </div>
+      <div class="hilo-beat proj right" data-a="14.55" data-b="15.55" data-proj="bcnmap">
+        <div class="hilo-in">
+          <h3 class="hilo-h" data-es="BcnMap" data-en="BcnMap">BcnMap</h3>
+          <p class="hilo-p" data-es="Metro, bus, Bicing y tiempo de Barcelona en un solo mapa, en directo." data-en="Barcelona’s metro, bus, bike share and weather on one live map.">Metro, bus, Bicing y tiempo de Barcelona en un solo mapa, en directo.</p>
+          <p class="hilo-tech">React · Laravel · deck.gl</p>
+          <div class="hilo-actions"><button type="button" class="pill-action solid" data-hilo-case="bcnmap" data-es="Ver el caso" data-en="Read the case">Ver el caso</button><a class="pill-action" href="https://bcnmap.vercel.app" target="_blank" rel="noopener noreferrer" data-es="bcnmap.vercel.app ↗" data-en="bcnmap.vercel.app ↗">bcnmap.vercel.app ↗</a></div>
+        </div>
+      </div>
+      <div class="hilo-beat proj left" data-a="15.7" data-b="16.7" data-proj="aisearch">
+        <div class="hilo-in">
+          <h3 class="hilo-h" data-es="Buscador de coches con IA" data-en="AI car search">Buscador de coches con IA</h3>
+          <p class="hilo-p" data-es="Escribes cómo vives y en 0,49 s lo traduce a filtros exactos del catálogo." data-en="Describe your life and in 0.49 s it becomes exact catalogue filters.">Escribes cómo vives y en 0,49 s lo traduce a filtros exactos del catálogo.</p>
+          <p class="hilo-tech">Laravel · Shadow DOM · LLMs</p>
+          <div class="hilo-actions"><button type="button" class="pill-action solid" data-hilo-case="aisearch" data-es="Ver el caso" data-en="Read the case">Ver el caso</button><a class="pill-action" href="./apps/buscador-ia/index.html" target="_blank" rel="noopener noreferrer" data-es="Probar la demo ↗" data-en="Try the demo ↗">Probar la demo ↗</a></div>
+        </div>
+      </div>
+      <div class="hilo-beat proj right" data-a="16.85" data-b="17.85" data-proj="miaustico">
+        <div class="hilo-in">
+          <h3 class="hilo-h" data-es="Miaustico" data-en="Miaustico">Miaustico</h3>
+          <p class="hilo-p" data-es="Gramática española con batallas en directo. Se usa en dos programas universitarios." data-en="Spanish grammar with live battles. Used in two university programmes.">Gramática española con batallas en directo. Se usa en dos programas universitarios.</p>
+          <p class="hilo-tech">Next.js · Supabase Realtime</p>
+          <div class="hilo-actions"><button type="button" class="pill-action solid" data-hilo-case="miaustico" data-es="Ver el caso" data-en="Read the case">Ver el caso</button><a class="pill-action" href="https://www.miaustico.com" target="_blank" rel="noopener noreferrer" data-es="miaustico.com ↗" data-en="miaustico.com ↗">miaustico.com ↗</a></div>
+        </div>
+      </div>
+      <div class="hilo-beat proj left" data-a="18.0" data-b="19.0" data-proj="casete">
+        <div class="hilo-in">
+          <h3 class="hilo-h" data-es="Casete" data-en="Casete">Casete</h3>
+          <p class="hilo-p" data-es="El notch del MacBook, convertido en reproductor, bandeja de archivos y calendario." data-en="The MacBook notch, turned into a player, file shelf and calendar.">El notch del MacBook, convertido en reproductor, bandeja de archivos y calendario.</p>
+          <p class="hilo-tech">SwiftUI · AppKit</p>
+          <div class="hilo-actions"><button type="button" class="pill-action solid" data-hilo-case="casete" data-es="Ver el caso" data-en="Read the case">Ver el caso</button><a class="pill-action" href="./casete/index.html" target="_blank" rel="noopener noreferrer" data-es="Web de Casete ↗" data-en="Casete site ↗">Web de Casete ↗</a></div>
+        </div>
+      </div>
+      <div class="hilo-beat proj right" data-a="19.15" data-b="20.15" data-proj="kpg">
+        <div class="hilo-in">
+          <h3 class="hilo-h" data-es="KPG Race Parts" data-en="KPG Race Parts">KPG Race Parts</h3>
+          <p class="hilo-p" data-es="Tienda de recambios de competición: del box al e-commerce." data-en="A motorsport parts store: from the pit box to e-commerce.">Tienda de recambios de competición: del box al e-commerce.</p>
+          <p class="hilo-tech">Shopify · Liquid</p>
+          <div class="hilo-actions"><button type="button" class="pill-action solid" data-hilo-case="kpg" data-es="Ver el caso" data-en="Read the case">Ver el caso</button><a class="pill-action" href="https://kpgraceparts.es" target="_blank" rel="noopener noreferrer" data-es="kpgraceparts.es ↗" data-en="kpgraceparts.es ↗">kpgraceparts.es ↗</a></div>
+        </div>
+      </div>
+      <div class="hilo-beat low left" data-a="20.3" data-b="21.2">
+        <div class="hilo-in">
+          <h2 class="hilo-h big" data-es="Y todo acaba en mi mesa." data-en="And it all ends up on my desk.">Y todo acaba en mi mesa.</h2>
+        </div>
+      </div>
+      </div>
+      <div class="hilo-flash" id="hiloFlash" aria-hidden="true"></div>
+      <div class="hilo-black" id="hiloBlack" aria-hidden="true"></div>
+    </div>
+
+    <!-- =====================================================
          HERO: TRUE 3D WEBGL CHARACTER + DISNEY LUXO LAMP WITH PHYSICS CORD
          ===================================================== -->
     <section class="hero-studio" aria-labelledby="heroHeading">
@@ -98,11 +235,11 @@
 
       <div class="hero-giant-wrap hero-anim">
         <h1 class="hero-giant-title" id="heroHeading"
-            data-es-html="<span class='muted-word'>HOLA, SOY</span> ROGER"
-            data-en-html="<span class='muted-word'>HI, I’M</span> ROGER">
-          <span class="muted-word">HOLA, SOY</span> ROGER
+            data-es-html="Hola, soy Roger"
+            data-en-html="Hi, I’m Roger">
+          Hola, soy Roger
         </h1>
-        <p class="hero-role" data-es="Software Engineer · Full Stack + IA · Barcelona" data-en="Software Engineer · Full Stack + AI · Barcelona">Software Engineer · Full Stack + IA · Barcelona</p>
+        <p class="hero-role" data-es="Software Engineer en Barcelona. Full stack e IA." data-en="Software Engineer in Barcelona. Full stack and AI.">Software Engineer en Barcelona. Full stack e IA.</p>
       </div>
 
       <!-- 3D PIXAR / DISNEY LUXO ARTICULATED STUDIO LAMP + PHYSICS PULL-CORD -->
@@ -110,54 +247,54 @@
         <svg class="pixar-lamp-svg" viewBox="0 0 240 410" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="lampMetal" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#EDE7DD"/>
-              <stop offset="48%" stop-color="#9B9286"/>
-              <stop offset="100%" stop-color="#2B2823"/>
+              <stop offset="0%" stop-color="#E6E9EB"/>
+              <stop offset="48%" stop-color="#8E959B"/>
+              <stop offset="100%" stop-color="#24282B"/>
             </linearGradient>
             <linearGradient id="lampShadeGrad" x1="90" y1="90" x2="175" y2="175" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#F7F3EB"/>
-              <stop offset="45%" stop-color="#C7BEB0"/>
-              <stop offset="100%" stop-color="#3C3832"/>
+              <stop offset="0%" stop-color="#F4F6F7"/>
+              <stop offset="45%" stop-color="#B9BFC4"/>
+              <stop offset="100%" stop-color="#34393D"/>
             </linearGradient>
             <radialGradient id="bulbInnerGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#FFFBEB"/>
-              <stop offset="55%" stop-color="#F5C469"/>
-              <stop offset="100%" stop-color="#C8821E" stop-opacity="0"/>
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="55%" stop-color="#FFE3B8"/>
+              <stop offset="100%" stop-color="#FFC98A" stop-opacity="0"/>
             </radialGradient>
             <linearGradient id="brassBead" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#F6E3B4"/>
-              <stop offset="50%" stop-color="#D9B36C"/>
-              <stop offset="100%" stop-color="#7D5B22"/>
+              <stop offset="0%" stop-color="#FFB499"/>
+              <stop offset="50%" stop-color="#FF4A12"/>
+              <stop offset="100%" stop-color="#A62B06"/>
             </linearGradient>
           </defs>
 
           <!-- Top Studio Mount + Articulated Luxo Spring Arms -->
           <rect x="164" y="6" width="52" height="10" rx="5" fill="url(#lampMetal)" />
-          <circle cx="190" cy="18" r="8" fill="#3C3832" stroke="#D8D0C3" stroke-width="1.5" />
+          <circle cx="190" cy="18" r="8" fill="#34393D" stroke="#C9CED2" stroke-width="1.5" />
 
           <!-- Upper Arm + Luxo Tension Spring -->
           <g id="lampArmGroup">
             <line x1="190" y1="18" x2="212" y2="72" stroke="url(#lampMetal)" stroke-width="7" stroke-linecap="round" />
-            <line x1="182" y1="22" x2="203" y2="74" stroke="#9B9286" stroke-width="2.2" stroke-dasharray="3 3" />
-            <circle cx="212" cy="72" r="9" fill="#2B2823" stroke="#E5DEC9" stroke-width="2" />
+            <line x1="182" y1="22" x2="203" y2="74" stroke="#8E959B" stroke-width="2.2" stroke-dasharray="3 3" />
+            <circle cx="212" cy="72" r="9" fill="#24282B" stroke="#DDE1E4" stroke-width="2" />
 
             <!-- Forearm -->
             <line x1="212" y1="72" x2="152" y2="116" stroke="url(#lampMetal)" stroke-width="6.5" stroke-linecap="round" />
-            <line x1="205" y1="65" x2="156" y2="105" stroke="#9B9286" stroke-width="2" stroke-dasharray="3 3" />
-            <circle cx="152" cy="116" r="8" fill="#2B2823" stroke="#E5DEC9" stroke-width="1.8" />
+            <line x1="205" y1="65" x2="156" y2="105" stroke="#8E959B" stroke-width="2" stroke-dasharray="3 3" />
+            <circle cx="152" cy="116" r="8" fill="#24282B" stroke="#DDE1E4" stroke-width="1.8" />
 
             <!-- Articulated Pixar Conical Lamp Head (nods with cord pull!) -->
             <g class="lamp-head-group" id="lampHeadGroup">
               <!-- Rear cap -->
-              <path d="M138 104 C150 96, 166 106, 162 122 L144 134 Z" fill="#3C3832" stroke="#D8D0C3" stroke-width="1.2" />
+              <path d="M138 104 C150 96, 166 106, 162 122 L144 134 Z" fill="#34393D" stroke="#C9CED2" stroke-width="1.2" />
               <!-- Warm Tungsten Bulb inside shade -->
               <circle cx="114" cy="154" r="28" fill="url(#bulbInnerGlow)" class="lamp-bulb-glow" />
-              <circle cx="118" cy="148" r="13" fill="#FEF3C7" class="lamp-bulb-glow" />
+              <circle cx="118" cy="148" r="13" fill="#FFF4E2" class="lamp-bulb-glow" />
               <!-- Sculpted Conical Pixar Shade angled toward Roger -->
               <path d="M148 110 L82 142 C76 146, 78 156, 86 162 L126 186 C134 190, 143 186, 144 178 L160 122 C161 115, 155 108, 148 110 Z"
-                    fill="url(#lampShadeGrad)" stroke="#FAF6EE" stroke-width="1.2" />
+                    fill="url(#lampShadeGrad)" stroke="#F6F8F9" stroke-width="1.2" />
               <!-- Shade Inner Rim -->
-              <ellipse cx="106" cy="164" rx="28" ry="11" transform="rotate(30 106 164)" fill="#1A1815" fill-opacity="0.62" stroke="#E5DEC9" stroke-width="1" />
+              <ellipse cx="106" cy="164" rx="28" ry="11" transform="rotate(30 106 164)" fill="#16191B" fill-opacity="0.62" stroke="#DDE1E4" stroke-width="1" />
               <!-- Brass Pull-Switch Socket -->
               <rect x="150" y="126" width="9" height="14" rx="3" fill="url(#brassBead)" />
             </g>
@@ -165,13 +302,13 @@
 
           <!-- VERLET-PHYSICS ANIMATED PULL CORD + BEAD CHAIN -->
           <path id="cordShadowPath" d="M155 138 Q155 210 155 275" stroke="rgba(0,0,0,0.32)" stroke-width="4" stroke-linecap="round" fill="none" />
-          <path id="cordMainPath" d="M155 138 Q155 210 155 275" stroke="#D8D0C3" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round" fill="none" />
+          <path id="cordMainPath" d="M155 138 Q155 210 155 275" stroke="#C9CED2" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round" fill="none" />
 
           <!-- Draggable Brass Pendant Handle -->
           <g id="cordPendant" class="cord-hit-handle" transform="translate(155, 275)">
             <circle cx="0" cy="0" r="24" fill="transparent" />
-            <path d="M-6 -6 L6 -6 L8 9 C8 14, -8 14, -8 9 Z" fill="url(#brassBead)" stroke="#FEF3C7" stroke-width="1.2" />
-            <circle cx="0" cy="-8" r="4" fill="#F6E3B4" />
+            <path d="M-6 -6 L6 -6 L8 9 C8 14, -8 14, -8 9 Z" fill="url(#brassBead)" stroke="#FFF4E2" stroke-width="1.2" />
+            <circle cx="0" cy="-8" r="4" fill="#FFB499" />
           </g>
         </svg>
 
@@ -195,13 +332,21 @@
             <span>Quadis · Barcelona</span>
           </div>
           <p class="hero-subcopy"
-             data-es-html="Software Engineer en <strong>Quadis</strong> (<strong>PHP, Laravel, JavaScript, Vue.js, Datos y LLMs</strong>). Fuera del trabajo construyo agentes de IA, utilidades nativas en <strong>SwiftUI</strong> y productos web en producción."
-             data-en-html="Software Engineer at <strong>Quadis</strong> (<strong>PHP, Laravel, JavaScript, Vue.js, Data &amp; LLMs</strong>). Off-hours I build AI agents, native <strong>SwiftUI</strong> apps, and live web products.">
-            Software Engineer en <strong>Quadis</strong> (<strong>PHP, Laravel, JavaScript, Vue.js, Datos y LLMs</strong>). Fuera del trabajo construyo agentes de IA, utilidades nativas en <strong>SwiftUI</strong> y productos web en producción.
+             data-es-html="Software Engineer en Quadis (PHP, Laravel, JavaScript, Vue.js, Datos y LLMs). Fuera del trabajo construyo agentes de IA, utilidades nativas en SwiftUI y productos web en producción."
+             data-en-html="Software Engineer at Quadis (PHP, Laravel, JavaScript, Vue.js, Data &amp; LLMs). Off-hours I build AI agents, native SwiftUI apps, and live web products.">
+            Software Engineer en Quadis (PHP, Laravel, JavaScript, Vue.js, Datos y LLMs). Fuera del trabajo construyo agentes de IA, utilidades nativas en SwiftUI y productos web en producción.
           </p>
         </div>
 
-        <div class="hero-cta-cluster">
+        <div class="hero-cta-cluster hilo-cta">
+          <button type="button" class="btn-primary-pill" id="hiloPull">
+            <span data-es="Entrar en el box" data-en="Step into the pit box">Entrar en el box</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 2.8a9.2 9.2 0 1 0 9.2 9.2"/></svg>
+          </button>
+          <button type="button" class="btn-secondary-pill" data-go="work" data-es="Ir a los proyectos" data-en="Skip to projects">Ir a los proyectos</button>
+        </div>
+
+        <div class="hero-cta-cluster lectura-cta">
           <a href="#work" class="btn-primary-pill">
             <span data-es="Ver proyectos" data-en="See projects">Ver proyectos</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
@@ -237,14 +382,14 @@
 
           <div class="editorial-sub-deck reveal-up">
             <p class="editorial-prose"
-               data-es-html="En mi día a día como <strong>Software Engineer en Quadis</strong> mantengo y evoluciono <strong>quadis.es, quadisdream.es y mercedesocasion.com</strong>, diseñando componentes de conversión, sistemas de filtrado sobre catálogos masivos e integraciones con <strong>modelos de lenguaje (LLMs)</strong> para búsqueda semántica y captación de leads."
-               data-en-html="In my day-to-day role as <strong>Software Engineer at Quadis</strong>, I maintain and evolve <strong>quadis.es, quadisdream.es, and mercedesocasion.com</strong>, shipping conversion UI, large-inventory filter engines, and pragmatic <strong>LLM integrations</strong> for vehicle search and lead qualification.">
-              En mi día a día como <strong>Software Engineer en Quadis</strong> mantengo y evoluciono <strong>quadis.es, quadisdream.es y mercedesocasion.com</strong>, diseñando componentes de conversión, sistemas de filtrado sobre catálogos masivos e integraciones con <strong>modelos de lenguaje (LLMs)</strong> para búsqueda semántica y captación de leads.
+               data-es-html="En mi día a día como Software Engineer en Quadis mantengo y evoluciono quadis.es, quadisdream.es y mercedesocasion.com, diseñando componentes de conversión, sistemas de filtrado sobre catálogos masivos e integraciones con modelos de lenguaje (LLMs) para búsqueda semántica y captación de leads."
+               data-en-html="In my day-to-day role as Software Engineer at Quadis, I maintain and evolve quadis.es, quadisdream.es, and mercedesocasion.com, shipping conversion UI, large-inventory filter engines, and pragmatic LLM integrations for vehicle search and lead qualification.">
+              En mi día a día como Software Engineer en Quadis mantengo y evoluciono quadis.es, quadisdream.es y mercedesocasion.com, diseñando componentes de conversión, sistemas de filtrado sobre catálogos masivos e integraciones con modelos de lenguaje (LLMs) para búsqueda semántica y captación de leads.
             </p>
             <p class="editorial-prose"
-               data-es-html="Fuera de Quadis programo por gusto y me pongo al día con IA y agentes. Mis proyectos propios cubren todo el camino: estudio <strong>Figma y UX/UI</strong> y lo aplico al diseño de cada interfaz; las construyo en <strong>React, Next.js y TypeScript</strong>, <strong>Vue y Nuxt</strong> o <strong>Laravel</strong>, y llevo algunas a macOS nativo con <strong>Swift y SwiftUI</strong>."
-               data-en-html="Outside Quadis I code for the love of it and keep up with AI and agents. My own projects cover the whole path: I study <strong>Figma and UX/UI</strong> and apply it to every interface I design; I build them in <strong>React, Next.js and TypeScript</strong>, <strong>Vue and Nuxt</strong> or <strong>Laravel</strong>, and take some native on macOS with <strong>Swift and SwiftUI</strong>.">
-              Fuera de Quadis programo por gusto y me pongo al día con IA y agentes. Mis proyectos propios cubren todo el camino: estudio <strong>Figma y UX/UI</strong> y lo aplico al diseño de cada interfaz; las construyo en <strong>React, Next.js y TypeScript</strong>, <strong>Vue y Nuxt</strong> o <strong>Laravel</strong>, y llevo algunas a macOS nativo con <strong>Swift y SwiftUI</strong>.
+               data-es-html="Fuera de Quadis programo por gusto y me pongo al día con IA y agentes. Mis proyectos propios cubren todo el camino: estudio Figma y UX/UI y lo aplico al diseño de cada interfaz; las construyo en React, Next.js y TypeScript, Vue y Nuxt o Laravel, y llevo algunas a macOS nativo con Swift y SwiftUI."
+               data-en-html="Outside Quadis I code for the love of it and keep up with AI and agents. My own projects cover the whole path: I study Figma and UX/UI and apply it to every interface I design; I build them in React, Next.js and TypeScript, Vue and Nuxt or Laravel, and take some native on macOS with Swift and SwiftUI.">
+              Fuera de Quadis programo por gusto y me pongo al día con IA y agentes. Mis proyectos propios cubren todo el camino: estudio Figma y UX/UI y lo aplico al diseño de cada interfaz; las construyo en React, Next.js y TypeScript, Vue y Nuxt o Laravel, y llevo algunas a macOS nativo con Swift y SwiftUI.
             </p>
           </div>
 
@@ -580,7 +725,7 @@
             </div>
             <div class="river-node-col"><span class="river-node-dot tabular">01</span></div>
             <div class="river-copy">
-              <div class="river-context" data-es="OPEN SOURCE MIT · MACOS 13+" data-en="OPEN SOURCE MIT · MACOS 13+">OPEN SOURCE MIT · MACOS 13+</div>
+              <div class="river-context" data-es="Open source MIT, macOS 13+" data-en="Open source MIT, macOS 13+">Open source MIT, macOS 13+</div>
               <h3 class="river-title" data-es="AgentWorld — Varios agentes de código en paralelo" data-en="AgentWorld — Coding agents side by side">AgentWorld — Varios agentes de código en paralelo</h3>
               <dl class="case-points">
                 <div class="case-row"><dt data-es="Problema" data-en="Problem">Problema</dt><dd data-es="Trabajar con varios agentes de código a la vez (Claude Code, Codex, Gemini CLI…) acaba en terminales sueltas y agentes que pisan los mismos archivos." data-en="Running several coding agents at once (Claude Code, Codex, Gemini CLI…) means scattered terminals and agents editing the same files.">Trabajar con varios agentes de código a la vez (Claude Code, Codex, Gemini CLI…) acaba en terminales sueltas y agentes que pisan los mismos archivos.</dd></div>
@@ -613,7 +758,7 @@
             </div>
             <div class="river-node-col"><span class="river-node-dot tabular">02</span></div>
             <div class="river-copy">
-              <div class="river-context" data-es="OPEN SOURCE · GOBERNANZA IA Y CIBERSEGURIDAD" data-en="OPEN SOURCE · AI GOVERNANCE &amp; CYBERSECURITY">OPEN SOURCE · GOBERNANZA IA Y CIBERSEGURIDAD</div>
+              <div class="river-context" data-es="Open source, gobernanza de IA y ciberseguridad" data-en="Open source, AI governance &amp; cybersecurity">Open source, gobernanza de IA y ciberseguridad</div>
               <h3 class="river-title" data-es="qstack — Gobernanza, políticas y Red-Team para agentes IA" data-en="qstack — Governance, policy firewall &amp; Red-Team for AI agents">qstack — Gobernanza, políticas y Red-Team para agentes IA</h3>
               <dl class="case-points">
                 <div class="case-row"><dt data-es="Problema" data-en="Problem">Problema</dt><dd data-es="Un agente de código con acceso a terminal, archivos y MCP puede leer .env, ejecutar comandos destructivos o caer en Prompt Injection oculto en un PR; y una instrucción en Markdown no detiene nada." data-en="A coding agent with shell, file and MCP access can read .env secrets, run destructive commands or fall for hidden Prompt Injection inside a PR—and a Markdown prompt stops none of it.">Un agente de código con acceso a terminal, archivos y MCP puede leer .env, ejecutar comandos destructivos o caer en Prompt Injection oculto en un PR; y una instrucción en Markdown no detiene nada.</dd></div>
@@ -646,7 +791,7 @@
             </div>
             <div class="river-node-col"><span class="river-node-dot tabular">03</span></div>
             <div class="river-copy">
-              <div class="river-context" data-es="TMB · BICING · TIEMPO REAL" data-en="TMB · BICING · REAL TIME">TMB · BICING · TIEMPO REAL</div>
+              <div class="river-context" data-es="TMB y Bicing en tiempo real" data-en="TMB and Bicing in real time">TMB y Bicing en tiempo real</div>
               <h3 class="river-title" data-es="BcnMap — Cómo moverse por Barcelona ahora" data-en="BcnMap — Getting around Barcelona right now">BcnMap — Cómo moverse por Barcelona ahora</h3>
               <dl class="case-points">
                 <div class="case-row"><dt data-es="Problema" data-en="Problem">Problema</dt><dd data-es="Para moverte por Barcelona tienes que mirar varias apps: metro, bus, Bicing y el tiempo." data-en="Getting around Barcelona means checking several apps: metro, bus, Bicing and the weather.">Para moverte por Barcelona tienes que mirar varias apps: metro, bus, Bicing y el tiempo.</dd></div>
@@ -670,7 +815,7 @@
             </div>
             <div class="river-node-col"><span class="river-node-dot tabular">04</span></div>
             <div class="river-copy">
-              <div class="river-context" data-es="AUTOMOCIÓN · LARAVEL + WEB COMPONENT" data-en="AUTOMOTIVE · LARAVEL + WEB COMPONENT">AUTOMOCIÓN · LARAVEL + WEB COMPONENT</div>
+              <div class="river-context" data-es="Automoción, Laravel y Web Component" data-en="Automotive, Laravel and Web Component">Automoción, Laravel y Web Component</div>
               <h3 class="river-title" data-es="Buscador de coches con IA" data-en="AI car search">Buscador de coches con IA</h3>
               <dl class="case-points">
                 <div class="case-row"><dt data-es="Problema" data-en="Problem">Problema</dt><dd data-es="Los compradores buscan coche con frases («un SUV híbrido para la familia por menos de 350 €/mes»), pero los catálogos solo entienden filtros." data-en="Buyers describe the car they want in plain words (&quot;a family hybrid SUV under €350/month&quot;), but catalogues only understand filters.">Los compradores buscan coche con frases («un SUV híbrido para la familia por menos de 350 €/mes»), pero los catálogos solo entienden filtros.</dd></div>
@@ -703,7 +848,7 @@
             </div>
             <div class="river-node-col"><span class="river-node-dot tabular">05</span></div>
             <div class="river-copy">
-              <div class="river-context" data-es="EN USO · 2 PROGRAMAS UNIVERSITARIOS" data-en="IN USE · 2 UNIVERSITY PROGRAMMES">EN USO · 2 PROGRAMAS UNIVERSITARIOS</div>
+              <div class="river-context" data-es="En uso en 2 programas universitarios" data-en="In use in 2 university programmes">En uso en 2 programas universitarios</div>
               <h3 class="river-title" data-es="Miaustico — Práctica de idiomas en clase" data-en="Miaustico — Language practice in class">Miaustico — Práctica de idiomas en clase</h3>
               <dl class="case-points">
                 <div class="case-row"><dt data-es="Problema" data-en="Problem">Problema</dt><dd data-es="Practicar gramática en clase de idiomas suele ser repetitivo, y pedir cuentas con email a los alumnos frena que lo usen." data-en="Grammar drills in language classes tend to be repetitive, and asking students to sign up with an email puts them off.">Practicar gramática en clase de idiomas suele ser repetitivo, y pedir cuentas con email a los alumnos frena que lo usen.</dd></div>
@@ -735,7 +880,7 @@
             </div>
             <div class="river-node-col"><span class="river-node-dot tabular">06</span></div>
             <div class="river-copy">
-              <div class="river-context" data-es="APP NATIVA · MACOS 14+" data-en="NATIVE APP · MACOS 14+">APP NATIVA · MACOS 14+</div>
+              <div class="river-context" data-es="App nativa, macOS 14+" data-en="Native app, macOS 14+">App nativa, macOS 14+</div>
               <h3 class="river-title" data-es="Casete — El notch del MacBook, útil" data-en="Casete — Putting the MacBook notch to work">Casete — El notch del MacBook, útil</h3>
               <dl class="case-points">
                 <div class="case-row"><dt data-es="Problema" data-en="Problem">Problema</dt><dd data-es="El notch del MacBook es espacio muerto en la pantalla." data-en="The MacBook notch is dead space on the screen.">El notch del MacBook es espacio muerto en la pantalla.</dd></div>
@@ -758,7 +903,7 @@
             </div>
             <div class="river-node-col"><span class="river-node-dot tabular">07</span></div>
             <div class="river-copy">
-              <div class="river-context" data-es="CLIENTE · E-COMMERCE SHOPIFY" data-en="CLIENT · SHOPIFY E-COMMERCE">CLIENTE · E-COMMERCE SHOPIFY</div>
+              <div class="river-context" data-es="Cliente, e-commerce en Shopify" data-en="Client, Shopify e-commerce">Cliente, e-commerce en Shopify</div>
               <h3 class="river-title" data-es="KPG Race Parts — Tienda de recambios de competición" data-en="KPG Race Parts — Motorsport parts store">KPG Race Parts — Tienda de recambios de competición</h3>
               <dl class="case-points">
                 <div class="case-row"><dt data-es="Problema" data-en="Problem">Problema</dt><dd data-es="Una tienda de recambios de competición necesitaba mostrar productos técnicos mejor de lo que permite una plantilla estándar." data-en="A motorsport parts shop needed to present technical products better than a stock theme allows.">Una tienda de recambios de competición necesitaba mostrar productos técnicos mejor de lo que permite una plantilla estándar.</dd></div>
@@ -850,7 +995,7 @@
             <button type="button" class="station-node active" data-cv-box="quadis-se" role="tab" id="tab-quadis-se" aria-controls="cvStageCard" aria-selected="true" tabindex="0">
               <span class="station-num">01</span>
               <span class="station-meta">
-                <span class="station-date tabular" data-es="06/2026 – ACTUALIDAD · QUADIS" data-en="06/2026 – PRESENT · QUADIS">06/2026 – ACTUALIDAD · QUADIS</span>
+                <span class="station-date tabular" data-es="06/2026 – actualidad, Quadis" data-en="06/2026 – present, Quadis">06/2026 – actualidad, Quadis</span>
                 <span class="station-title" style="display:block;">Software Engineer</span>
                 <span class="station-sub" style="display:block;">PHP, Laravel, JavaScript, Vue.js &amp; LLMs</span>
               </span>
@@ -859,7 +1004,7 @@
             <button type="button" class="station-node" data-cv-box="quadis-data" role="tab" id="tab-quadis-data" aria-controls="cvStageCard" aria-selected="false" tabindex="-1">
               <span class="station-num">02</span>
               <span class="station-meta">
-                <span class="station-date tabular">06/2025 – 05/2026 · QUADIS</span>
+                <span class="station-date tabular">06/2025 – 05/2026, Quadis</span>
                 <span class="station-title" style="display:block;">Web &amp; Data Engineering Intern</span>
                 <span class="station-sub" style="display:block;">Kestra, Python, SQL, Oracle, Snowflake, Azure</span>
               </span>
@@ -868,7 +1013,7 @@
             <button type="button" class="station-node" data-cv-box="ai-arch" role="tab" id="tab-ai-arch" aria-controls="cvStageCard" aria-selected="false" tabindex="-1">
               <span class="station-num">03</span>
               <span class="station-meta">
-                <span class="station-date tabular" data-es="IA APLICADA · 2026" data-en="APPLIED AI · 2026">IA APLICADA · 2026</span>
+                <span class="station-date tabular" data-es="IA aplicada, 2026" data-en="Applied AI, 2026">IA aplicada, 2026</span>
                 <span class="station-title" style="display:block;" data-es="Inteligencia artificial y MCP" data-en="Artificial intelligence &amp; MCP">Inteligencia artificial y MCP</span>
                 <span class="station-sub" style="display:block;">Claude, Bedrock, MCP, Ollama, Groq, Gemini</span>
               </span>
@@ -877,7 +1022,7 @@
             <button type="button" class="station-node" data-cv-box="beyond-quadis" role="tab" id="tab-beyond-quadis" aria-controls="cvStageCard" aria-selected="false" tabindex="-1">
               <span class="station-num">04</span>
               <span class="station-meta">
-                <span class="station-date tabular" data-es="PRODUCTOS PROPIOS Y CLIENTES" data-en="OWN PRODUCTS &amp; CLIENTS">PRODUCTOS PROPIOS Y CLIENTES</span>
+                <span class="station-date tabular" data-es="Productos propios y clientes" data-en="Own products &amp; clients">Productos propios y clientes</span>
                 <span class="station-title" style="display:block;" data-es="Fuera de Quadis: macOS, SaaS y clientes" data-en="Beyond Quadis: macOS, SaaS &amp; clients">Fuera de Quadis: macOS, SaaS y clientes</span>
                 <span class="station-sub" style="display:block;">Swift 6, SwiftUI, React/Next.js, Nuxt, Shopify</span>
               </span>
@@ -886,7 +1031,7 @@
             <button type="button" class="station-node" data-cv-box="motogp" role="tab" id="tab-motogp" aria-controls="cvStageCard" aria-selected="false" tabindex="-1">
               <span class="station-num">05</span>
               <span class="station-meta">
-                <span class="station-date tabular" data-es="03/2019 – 12/2024 · 6 TEMPORADAS" data-en="03/2019 – 12/2024 · 6 SEASONS">03/2019 – 12/2024 · 6 TEMPORADAS</span>
+                <span class="station-date tabular" data-es="03/2019 – 12/2024, 6 temporadas" data-en="03/2019 – 12/2024, 6 seasons">03/2019 – 12/2024, 6 temporadas</span>
                 <span class="station-title" style="display:block;" data-es="Mecánico en FIM JuniorGP" data-en="FIM JuniorGP Mechanic">Mecánico en FIM JuniorGP</span>
                 <span class="station-sub" style="display:block;">MotoGP Sports Entertainment Group</span>
               </span>
@@ -895,7 +1040,7 @@
             <button type="button" class="station-node" data-cv-box="edu-certs" role="tab" id="tab-edu-certs" aria-controls="cvStageCard" aria-selected="false" tabindex="-1">
               <span class="station-num">06</span>
               <span class="station-meta">
-                <span class="station-date tabular" data-es="MONLAU · CURSOS · IDIOMAS" data-en="MONLAU · COURSES · LANGUAGES">MONLAU · CURSOS · IDIOMAS</span>
+                <span class="station-date tabular" data-es="Monlau, cursos e idiomas" data-en="Monlau, courses and languages">Monlau, cursos e idiomas</span>
                 <span class="station-title" style="display:block;" data-es="Formación, Figma UX/UI e idiomas" data-en="Education, Figma UX/UI &amp; languages">Formación, Figma UX/UI e idiomas</span>
                 <span class="station-sub" style="display:block;" data-es="CFGS DAM · Motorsport · ES/CA nativos · EN B2" data-en="CFGS DAM · Motorsport · ES/CA native · EN B2">CFGS DAM · Motorsport · ES/CA nativos · EN B2</span>
               </span>
@@ -951,8 +1096,8 @@
             <span class="status-dot" aria-hidden="true"></span>
             <span data-es="Abierto a nuevas oportunidades · Barcelona / Remoto" data-en="Open to new opportunities · Barcelona / Remote">Abierto a nuevas oportunidades · Barcelona / Remoto</span>
           </div>
-          <h2 class="footer-cta-title" id="contactHeading" data-es-html="¿Tienes un puesto o un proyecto en mente? <em>Hablemos.</em>" data-en-html="Got a role or a project in mind? <em>Let’s talk.</em>">
-            ¿Tienes un puesto o un proyecto en mente? <em>Hablemos.</em>
+          <h2 class="footer-cta-title" id="contactHeading" data-es-html="¿Tienes un puesto o un proyecto en mente? Hablemos." data-en-html="Got a role or a project in mind? Let’s talk.">
+            ¿Tienes un puesto o un proyecto en mente? Hablemos.
           </h2>
           <p class="contact-sub"
              data-es="Respondo rápido por correo o LinkedIn. Si buscas un ingeniero Full-Stack con foco en producto, interfaces cuidadas e integración práctica de IA, escríbeme directamente."
@@ -1005,6 +1150,16 @@
     </div>
   </footer>
 
+  <nav class="hilo-rail" id="hiloRail" aria-label="Capítulos" data-es-aria-label="Capítulos" data-en-aria-label="Chapters">
+    <span class="hilo-rail-line" aria-hidden="true"><b></b></span>
+    <ol><li><button type="button" class="hilo-knot" data-go="top"><i aria-hidden="true"></i><span data-es="Inicio" data-en="Start">Inicio</span></button></li><li><button type="button" class="hilo-knot" data-go="u:2.9"><i aria-hidden="true"></i><span data-es="La moto" data-en="The bike">La moto</span></button></li><li><button type="button" class="hilo-knot" data-go="u:6.1"><i aria-hidden="true"></i><span data-es="El despiece" data-en="The teardown">El despiece</span></button></li><li><button type="button" class="hilo-knot" data-go="cv"><i aria-hidden="true"></i><span data-es="Quadis" data-en="Quadis">Quadis</span></button></li><li><button type="button" class="hilo-knot" data-go="work"><i aria-hidden="true"></i><span data-es="Proyectos" data-en="Projects">Proyectos</span></button></li><li><button type="button" class="hilo-knot" data-go="mac"><i aria-hidden="true"></i><span data-es="El MacBook" data-en="The MacBook">El MacBook</span></button></li><li><button type="button" class="hilo-knot" data-go="contact"><i aria-hidden="true"></i><span data-es="Contacto" data-en="Contact">Contacto</span></button></li></ol>
+  </nav>
+  <button type="button" class="hilo-mode" id="hiloMode"><span class="m-read" data-es="Modo lectura" data-en="Reading mode">Modo lectura</span><span class="m-trip" data-es="Ver en 3D" data-en="View in 3D">Ver en 3D</span></button>
+  <dialog class="hilo-dossier" id="hiloDossier" aria-label="Detalle" data-es-aria-label="Detalle" data-en-aria-label="Details">
+    <button type="button" class="hilo-close" id="hiloClose" data-es="Cerrar" data-en="Close">Cerrar</button>
+    <div class="hilo-dossier-body" id="hiloDossierBody"></div>
+  </dialog>
+
   <div class="toast" id="copyToast" role="status" aria-live="polite">roger.gonzalbo8@gmail.com copiado</div>
 
   <!-- Three.js r160 + GSAP 3.12.5 + ScrollTrigger -->
@@ -1015,11 +1170,15 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 
   <script src="./assets/js/quality.js?v=02f1eed7" defer></script>
-  <script src="./assets/js/site.js?v=20261221a" defer></script>
+  <script src="./assets/js/hilo-boot.js?v=20261222c" defer></script>
+  <script src="./assets/js/site.js?v=20261222c" defer></script>
   <script src="./assets/js/motion.js?v=20261221a" defer></script>
   <script src="./assets/mac/system.js?v=20261221a" defer></script>
   <script src="./assets/js/phone-apps.js?v=20261221a" defer></script>
-  <script src="./assets/js/wow.js?v=20261221a" defer></script>
+  <script src="./assets/js/wow.js?v=20261222c" defer></script>
+  <script src="./assets/js/hilo-box.js?v=20261222c" defer></script>
+  <script src="./assets/js/hilo-scenes.js?v=20261222c" defer></script>
+  <script src="./assets/js/hilo.js?v=20261222c" defer></script>
   <script src="./assets/js/lazy-media.js" defer></script>
 </body>
 </html>

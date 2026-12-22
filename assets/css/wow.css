@@ -22,7 +22,7 @@
 }
 .nav-util-btn:hover { color: var(--ink); border-color: var(--border-strong); background: var(--surface-2); }
 .nav-util-btn:active { transform: scale(0.95); }
-.nav-util-btn.sound-on { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 42%, var(--border)); }
+.nav-util-btn.sound-on { color: var(--ink); border-color: var(--border-strong); }
 .nav-util-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
 
 /* Floating AI Assistant Pill (bottom-left: never collides with MacBook controls or toast on right) */
@@ -40,8 +40,8 @@
   background: var(--glass-strong);
   backdrop-filter: blur(22px) saturate(165%);
   -webkit-backdrop-filter: blur(22px) saturate(165%);
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border-strong));
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(217, 179, 108, 0.12);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(226, 233, 240, 0.12);
   color: var(--ink);
   font-size: 13px;
   font-weight: 700;

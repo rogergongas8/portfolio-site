@@ -187,6 +187,7 @@
   function jumpCv(tabId) {
     closeModals();
     document.getElementById(tabId)?.click();
+    if (window.Hilo?.openCv()) return;
     jumpSection('cv');
   }
 

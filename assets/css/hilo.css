@@ -1,0 +1,211 @@
+/* EL DESPIECE: el portfolio como recorrido 3D por un box. Todo cuelga de html.hilo; sin esa clase
+   la página es la versión de lectura de siempre. */
+.hilo-world, .hilo-rail, .hilo-cta, .hilo-mode .m-read { display: none; }
+
+.hilo-mode {
+  position: fixed; right: 22px; bottom: 22px; z-index: 81;
+  min-height: 38px; padding: 0 15px; border-radius: 999px;
+  border: 1px solid var(--border-strong); background: var(--glass-strong); color: var(--ink);
+  font-size: 12.5px; font-weight: 600;
+  transition: opacity 240ms ease, visibility 240ms, border-color 180ms ease;
+}
+.hilo-mode:hover { border-color: var(--accent); }
+.stage-sticky.zoomed-max:not(.offstage) { --mode-hide: 1; }
+
+html.hilo { scroll-behavior: auto; }
+html.hilo .story-bridge-sec, html.hilo .journey-work-sec, html.hilo .career-path-sec,
+html.hilo .scroll-progress-bar, html.hilo .lectura-cta, html.hilo .hilo-mode .m-trip { display: none; }
+html.hilo .hilo-mode .m-read { display: inline; }
+html.hilo .hilo-cta { display: flex; }
+html.hilo .hilo-world { display: block; }
+
+/* ---------- Recorrido: el documento es solo distancia ---------- */
+.hilo-track { position: relative; width: 1px; pointer-events: none; }
+.hilo-track > i { position: absolute; left: 0; width: 1px; height: 1px; }
+html.hilo .stage-track, html.hilo .hilo-live-track { pointer-events: none; }
+html.hilo .stage-track { height: 260vh; height: 260lvh; }
+
+/* ---------- Escenas fijas ---------- */
+html.hilo .hero-studio, html.hilo .stage-sticky, html.hilo .site-footer, html.hilo .phone-live {
+  position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; min-height: 0; max-height: none; margin: 0;
+}
+html.hilo .stage-sticky { bottom: auto; pointer-events: auto; }
+/* Aparcadas a la izquierda: a la derecha ensancharían la página en móvil */
+html.hilo .is-off { transform: translate3d(-200vw, 0, 0) !important; visibility: hidden !important; pointer-events: none !important; }
+#hiloCanvas { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 1; display: block; background: #08090A; visibility: hidden; }
+html.hilo .hero-studio { z-index: 2; height: 100svh; overflow: visible; }
+html.hilo .stage-sticky { z-index: 3; background: var(--bg); }
+html.hilo .phone-live { z-index: 3; background: var(--bg); }
+html.hilo .site-footer { z-index: 4; }
+.hilo-flash, .hilo-black { position: fixed; inset: 0; z-index: 9; pointer-events: none; opacity: 0; visibility: hidden; }
+.hilo-flash { background: #F4F6F7; }
+.hilo-black { background: #000; }
+
+/* El avatar se dibuja en un lienzo a pantalla completa para poder entrar en la pupila */
+html.hilo #rogerWebglCanvas {
+  position: absolute; inset: 0; z-index: 10; width: 100%; height: 100vh; height: 100lvh;
+  pointer-events: none; filter: none; transform: none; opacity: 0;
+}
+html.hilo .hero-3d-stage.is-ready + #rogerWebglCanvas { opacity: var(--eye-o, 1); }
+html.hilo .hero-studio.past-intro #rogerWebglCanvas { transition: none; }
+html.hilo .hero-studio.solo > *:not(#rogerWebglCanvas) { visibility: hidden !important; pointer-events: none !important; }
+html.hilo .hero-studio.solo .lamp-cord-badge, html.hilo .hero-studio.solo .cord-hit-handle, html.hilo .hero-studio.solo .stack-node { pointer-events: none !important; }
+html.hilo .stack-constellation { opacity: var(--hero-o, 1) !important; }
+
+/* ---------- Dentro: penumbra hasta que se encienden las luces del box; después, luz de taller ---------- */
+.hilo-beats, html.hilo-in .site-header, html.hilo-in .hilo-rail, html.hilo-in .hilo-mode, html.hilo-in .ai-fab {
+  --bg: #0E1012; --surface: #1A1E21; --surface-2: #23282C; --glass: rgba(18, 21, 24, 0.72); --glass-strong: rgba(14, 16, 18, 0.92);
+  --ink: #F2F4F5; --body: #CBD1D5; --muted: #98A0A7; --subtle: #626A71; --border: rgba(226, 233, 240, 0.10); --border-strong: rgba(226, 233, 240, 0.20);
+  --accent: #FF6A3D; --accent-soft: rgba(255, 106, 61, 0.13); --cta-bg: #F2F4F5; --cta-ink: #0E1012; --veil: 8, 9, 10;
+}
+html.hilo-luz .hilo-beats, html.hilo-in.hilo-luz .site-header, html.hilo-in.hilo-luz .hilo-rail, html.hilo-in.hilo-luz .hilo-mode, html.hilo-in.hilo-luz .ai-fab {
+  --bg: #E2E5E7; --surface: #F6F7F8; --surface-2: #FFFFFF; --glass: rgba(248, 249, 250, 0.78); --glass-strong: rgba(250, 251, 251, 0.94);
+  --ink: #111416; --body: #30363B; --muted: #525B62; --subtle: #8A939A; --border: rgba(17, 22, 26, 0.10); --border-strong: rgba(17, 22, 26, 0.20);
+  --accent: #B8330A; --accent-soft: rgba(184, 51, 10, 0.09); --cta-bg: #111416; --cta-ink: #F6F7F8; --veil: 226, 229, 231; --shadow-elev: 0 6px 22px rgba(17, 22, 26, 0.10);
+}
+
+/* ---------- Textos ---------- */
+.hilo-beats { position: fixed; inset: 0; height: 100vh; height: 100svh; z-index: 10; pointer-events: none; color: var(--ink); overflow: hidden; }
+.hilo-beat {
+  position: absolute; inset: 0; display: flex; padding: 96px clamp(24px, 6vw, 104px) clamp(104px, 15vh, 150px);
+  visibility: hidden; opacity: 0; will-change: transform, opacity;
+}
+.hilo-in { position: relative; max-width: 620px; }
+.hilo-in:has(.big) { max-width: 760px; }
+/* Velo del color del fondo: la escena pasa por detrás sin comerse la lectura */
+.hilo-in::before {
+  content: ""; position: absolute; z-index: -1; inset: -90px -130px; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(var(--veil), 0.86) 30%, rgba(var(--veil), 0.55) 60%, rgba(var(--veil), 0));
+}
+.hilo-beat.low { align-items: flex-end; }
+.hilo-beat.left { justify-content: flex-start; }
+.hilo-beat.right { justify-content: flex-end; }
+.hilo-beat.center { align-items: center; justify-content: center; text-align: center; }
+.hilo-beat.center .hilo-in { max-width: 880px; }
+.hilo-beat.proj { align-items: center; padding-bottom: 96px; }
+.hilo-beat.proj .hilo-in { width: min(400px, 31vw); }
+.hilo-h { margin: 0; font-size: clamp(30px, 3.5vw, 54px); line-height: 1.04; font-weight: 640; font-stretch: 114%; letter-spacing: -0.034em; color: var(--ink); }
+.hilo-h.big { font-size: clamp(36px, 5vw, 78px); line-height: 1; letter-spacing: -0.042em; }
+.hilo-p { margin: 18px 0 0; max-width: 44ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; color: var(--body); }
+.hilo-beat.center .hilo-p { margin-inline: auto; }
+.hilo-tech { margin: 14px 0 0; font-size: 14px; font-weight: 500; color: var(--muted); }
+.hilo-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.hilo-beat.on .hilo-actions { pointer-events: auto; }
+.hilo-beat .pill-action { min-height: 44px; }
+.hilo-beat .pill-action:not(.solid) { background: var(--glass); }
+
+/* ---------- El hilo como mapa: cada nudo es un capítulo ---------- */
+html.hilo .hilo-rail {
+  display: block; position: fixed; left: 50%; bottom: 18px; z-index: 80; width: min(560px, 44vw); transform: translateX(-50%);
+  border-radius: 999px; background: var(--glass); border: 1px solid var(--border);
+  transition: opacity 260ms ease, visibility 260ms;
+}
+.hilo-rail ol { position: relative; list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; }
+.hilo-rail-line { position: absolute; left: 22px; right: 22px; bottom: 21px; height: 1px; background: var(--border-strong); }
+.hilo-rail-line b { position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+.hilo-knot { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
+/* Cada capítulo es un tornillo; al dejarlo atrás queda marcado */
+.hilo-knot i { position: relative; width: 13px; height: 12px; background: var(--subtle); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); transition: transform 260ms var(--ease-out), background-color 200ms ease; }
+.hilo-knot i::after { content: ""; position: absolute; left: 50%; top: -20%; width: 3px; height: 140%; background: var(--mark, #FF4A12); transform: translateX(-50%) rotate(38deg) scaleY(0); transform-origin: 50% 100%; transition: transform 320ms var(--ease-out); }
+.hilo-knot.done i, .hilo-knot[aria-current] i { background: var(--ink); }
+.hilo-knot.done i::after { transform: translateX(-50%) rotate(38deg); }
+.hilo-knot[aria-current] i { transform: scale(1.35); }
+.hilo-knot span {
+  position: absolute; bottom: 36px; left: 50%; transform: translate(-50%, 4px); white-space: nowrap;
+  font-size: 12.5px; font-weight: 600; color: var(--ink); opacity: 0; pointer-events: none;
+  padding: 3px 10px; border-radius: 999px; background: var(--glass-strong); line-height: 1.4;
+  transition: opacity 180ms ease, transform 220ms var(--ease-out);
+}
+.hilo-knot[aria-current] span, .hilo-knot:hover span, .hilo-knot:focus-visible span { opacity: 1; transform: translate(-50%, 0); }
+.hilo-rail ol:has(.hilo-knot:hover) .hilo-knot[aria-current]:not(:hover) span { opacity: 0; }
+html.hilo-mac .hilo-rail, html.hilo-mac .hilo-mode { opacity: 0; visibility: hidden; }
+
+/* ---------- Salida: de vuelta a la cara de Roger ---------- */
+html.hilo .site-footer { display: flex; border: 0; padding: 92px 0 84px; height: 100svh; pointer-events: none; }
+html.hilo .site-footer a, html.hilo .site-footer button { pointer-events: auto; }
+html.hilo .site-footer > .container { display: flex; flex-direction: column; }
+html.hilo .contact-shell { flex: 1; align-content: space-between; }
+html.hilo .contact-lead { align-self: center; margin-top: 5vh; }
+html.hilo .skip-link.mac-kb-entry { position: fixed; }
+html.hilo .contact-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; gap: clamp(22px, 4vh, 44px); }
+html.hilo .contact-lead { max-width: 560px; }
+html.hilo .contact-sub { margin-bottom: 20px; }
+html.hilo .contact-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html.hilo .footer-colophon-right { display: none; }
+html.hilo .footer-colophon { margin-top: 20px; padding-top: 0; border: 0; }
+
+/* ---------- Ficha: parar y leer ---------- */
+.hilo-dossier {
+  width: min(1180px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 48px); margin: auto; padding: 0;
+  border: 1px solid var(--border-strong); border-radius: 14px; background: var(--bg-alt); color: var(--ink);
+  overflow: auto; overscroll-behavior: contain; box-shadow: var(--shadow-elev);
+}
+.hilo-dossier::backdrop { background: rgba(8, 9, 10, 0.70); }
+.hilo-dossier[open] { animation: hiloDossier 420ms var(--ease-out); }
+@keyframes hiloDossier { from { opacity: 0; transform: perspective(900px) translateZ(-180px); } }
+.hilo-close {
+  position: sticky; top: 14px; z-index: 5; float: right; margin: 14px 14px 0 0; min-height: 44px; padding: 0 18px; border-radius: 999px;
+  background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 700;
+}
+.hilo-dossier-body { clear: both; padding: 6px clamp(18px, 4vw, 56px) clamp(28px, 4vw, 56px); }
+.hilo-dossier .river-stop { margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 52px); align-items: start; }
+.hilo-dossier .river-node-col { display: none; }
+.hilo-dossier .river-stop .river-visual, .hilo-dossier .river-stop .river-copy { grid-column: auto; grid-row: auto; }
+.hilo-dossier .container { padding: 0; }
+.hilo-dossier .chapter-next { display: none; }
+.hilo-dossier .reveal-up, .hilo-dossier .river-visual, .hilo-dossier .river-visual img { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+
+@media (max-width: 900px) {
+  .hilo-dossier .river-stop { grid-template-columns: minmax(0, 1fr); }
+  html.hilo .hilo-rail { width: min(320px, 38vw); }
+}
+@media (min-width: 721px) and (max-width: 900px) { .nav-pill .brand-meta, .nav-pill #cmdkTrigger { display: none; } }
+/* Tableta en vertical: pantalla arriba, texto debajo */
+@media (min-width: 721px) and (max-aspect-ratio: 9/10) {
+  .hilo-beat.proj { align-items: flex-end; justify-content: flex-start; padding-bottom: 130px; }
+  .hilo-beat.proj .hilo-in { width: 100%; }
+  html.hilo .hero-3d-stage { width: 104vw; bottom: -1vh; }
+  html.hilo .contact-lead { align-self: start; }
+  html.hilo .contact-cards { grid-template-columns: minmax(0, 1fr); max-width: 380px; }
+}
+@media (max-height: 760px) and (min-width: 721px) {
+  html.hilo .hero-studio { padding-top: 76px; }
+  html.hilo .stack-constellation { display: none; }
+  html.hilo .footer-cta-title { font-size: 38px; }
+  html.hilo .footer-colophon { display: none; }
+}
+@media (max-width: 720px) {
+  .hilo-beat { padding: 76px 20px 96px; }
+  .hilo-in::before { inset: -70px 0; } /* más ancha que la pantalla ensancharía la página */
+  .hilo-beat.low.right { justify-content: flex-start; }
+  .hilo-beat.proj { align-items: flex-end; justify-content: flex-start; padding-bottom: 88px; }
+  .hilo-beat.proj .hilo-in { width: 100%; }
+  .hilo-beat.proj .hilo-p { margin-top: 10px; }
+  .hilo-beat.proj .hilo-tech { margin-top: 8px; }
+  .hilo-beat.proj .hilo-actions { margin-top: 16px; }
+  .hilo-h { font-size: clamp(27px, 7.8vw, 36px); }
+  .hilo-h.big { font-size: clamp(36px, 11vw, 52px); }
+  html.hilo .hilo-rail { left: 50%; bottom: 8px; width: calc(100vw - 32px); }
+  .hilo-knot span { display: none; }
+  html.hilo .ai-fab { bottom: 60px; transition: opacity 200ms ease, visibility 200ms; }
+  html.hilo-in .ai-fab { opacity: 0; visibility: hidden; }
+  .hilo-mode { right: 14px; bottom: 14px; }
+  html.hilo .hilo-mode { bottom: 62px; }
+  html.hilo-in .hilo-mode { opacity: 0; visibility: hidden; }
+  html.hilo .hero-studio { padding-bottom: 112px; }
+  html.hilo .hilo-cta { flex-direction: row; flex-wrap: nowrap; }
+  html.hilo .hilo-cta > * { flex: 1; padding: 0 12px; white-space: nowrap; }
+  html.hilo .hilo-live-track { height: 190lvh; }
+  html.hilo .phone-live { display: flex; align-items: center; padding: 64px 0 60px; height: 100svh; }
+  html.hilo .phone-live-sub { display: none; }
+  html.hilo .site-footer { padding: 70px 0 118px; }
+  html.hilo .site-footer::before { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, var(--bg) 34%); }
+  html.hilo .site-footer > .container { position: relative; }
+  html.hilo .contact-shell { grid-template-rows: 1fr; }
+  html.hilo .contact-lead { align-self: end; margin: 0; width: 100%; }
+  html.hilo .contact-sub, html.hilo .footer-colophon, html.hilo .contact-cards { display: none; }
+  html.hilo .footer-cta-title { font-size: 31px; }
+  html.hilo .contact-actions { margin-bottom: 0; width: 100%; }
+  html.hilo .contact-actions .btn-primary-pill { width: 100%; }
+  html.hilo .contact-actions .btn-secondary-pill { width: auto; flex: 1; }
+}

@@ -546,12 +546,30 @@
               const mesh = new THREE.Mesh(geo, mat);
               scene.add(mesh);
 
+              let dive = null;
               const resizeWebGL = () => {
+                if (dive) {
+                  /* Viaje: el lienzo ocupa la ventana y la cámara encuadra el rectángulo virtual del avatar */
+                  renderer.setSize(dive.vw, dive.vh, false);
+                  return;
+                }
                 const w = hero3dStage.clientWidth || 720;
                 const h = hero3dStage.clientHeight || 720;
                 renderer.setSize(w, h, false);
               };
               window.addEventListener('resize', resizeWebGL);
+
+              /* assets/js/hilo.js entra y sale por la pupila: rect = {x, y, w} del avatar en px de ventana,
+                 calm = 0..1 (1: mirada y cuerpo quietos, para que la pupila no se mueva del centro) */
+              window.__heroDive = {
+                set(rect, vw, vh, calm) {
+                  const resized = !dive || dive.vw !== vw || dive.vh !== vh;
+                  dive = { rect, vw, vh, calm };
+                  if (resized) resizeWebGL();
+                  camera.setViewOffset(rect.w, rect.w, -rect.x, -rect.y, vw, vh);
+                  wake3D();
+                }
+              };
 
               /* Autonomous micro-saccades when mouse rests */
               (function scheduleMicroGaze() {
@@ -568,7 +586,7 @@
               let scrollLook = 0;
               const updateScrollLook = () => {
                 const h = hero3dStage.offsetHeight || 700;
-                const next = Math.max(0, Math.min(1, window.scrollY / (h * 0.9)));
+                const next = dive ? 0 : Math.max(0, Math.min(1, window.scrollY / (h * 0.9)));
                 if (Math.abs(next - scrollLook) > 0.002) { scrollLook = next; wake3D(); }
               };
               window.addEventListener('scroll', updateScrollLook, { passive: true });
@@ -592,8 +610,9 @@
                 const idleActive = (now - lastPointerMoveAt) > 1900;
                 /* Idle breathing costs a full-screen shader pass per frame: 30 fps on mid, off on low */
                 const animateIdle = !prefersReduced && tier > 0;
-                const goalX = gazeOverride ? gazeOverride.x : (idleActive ? autoGazeX : pointerNX);
-                const goalY = (gazeOverride ? gazeOverride.y : (idleActive ? autoGazeY : pointerNY)) * (1 - scrollLook) + scrollLook * 0.85;
+                const free = 1 - (dive ? dive.calm : 0);
+                const goalX = free * (gazeOverride ? gazeOverride.x : (idleActive ? autoGazeX : pointerNX));
+                const goalY = free * (gazeOverride ? gazeOverride.y : (idleActive ? autoGazeY : pointerNY)) * (1 - scrollLook) + scrollLook * 0.85;
 
                 eyeX += (goalX - eyeX) * 0.22;
                 eyeY += (goalY - eyeY) * 0.22;
@@ -604,11 +623,11 @@
                 blinkAmt += (blinkTarget - blinkAmt) * 0.36;
                 lampMix += (shaderLampTarget - lampMix) * 0.085;
 
-                const breath = animateIdle ? Math.sin(t * 1.65) : 0;
-                const swayBodyY = animateIdle ? Math.sin(t * 0.74) * 0.022 : 0;
-                const swayBodyZ = animateIdle ? Math.cos(t * 0.52) * 0.012 : 0;
-                const swayHeadY = animateIdle ? Math.sin(t * 0.74 - 0.42) * 0.015 : 0;
-                const swayHeadX = animateIdle ? Math.cos(t * 0.62 - 0.30) * 0.010 : 0;
+                const breath = animateIdle ? Math.sin(t * 1.65) * free : 0;
+                const swayBodyY = animateIdle ? Math.sin(t * 0.74) * 0.022 * free : 0;
+                const swayBodyZ = animateIdle ? Math.cos(t * 0.52) * 0.012 * free : 0;
+                const swayHeadY = animateIdle ? Math.sin(t * 0.74 - 0.42) * 0.015 * free : 0;
+                const swayHeadX = animateIdle ? Math.cos(t * 0.62 - 0.30) * 0.010 * free : 0;
 
                 uniforms.uEyeOffset.value.set(eyeX * 0.0126, -eyeY * 0.0080);
                 uniforms.uBlink.value = blinkAmt;
@@ -665,6 +684,7 @@
               }, { passive: true });
 
               const trigger3DBlink = (dbl = false) => {
+                if (dive && dive.calm > 0.2) return;
                 blinkTarget = 1;
                 wake3D();
                 setTimeout(() => {
@@ -1185,7 +1205,7 @@
       const cvStations = {
         'quadis-se': {
           es: {
-            kicker: 'ESTACIÓN 01 · EXPERIENCIA ACTUAL EN QUADIS',
+            kicker: 'Experiencia actual en Quadis',
             title: 'Software Engineer en Quadis',
             period: '06/2026 – Actualidad · Barcelona, España',
             summary: 'Desarrollo full-stack y mantenimiento evolutivo de las plataformas web principales del mayor grupo de concesionarios de automoción.',
@@ -1197,7 +1217,7 @@
             tags: ['PHP', 'Laravel', 'JavaScript', 'Vue.js', 'REST APIs', 'UX/UI', 'LLMs']
           },
           en: {
-            kicker: 'STATION 01 · CURRENT ROLE AT QUADIS',
+            kicker: 'Current role at Quadis',
             title: 'Software Engineer at Quadis',
             period: '06/2026 – Present · Barcelona, Spain',
             summary: 'Full-stack engineering and evolution of the flagship web platforms for Spain’s leading automotive dealership group.',
@@ -1211,7 +1231,7 @@
         },
         'quadis-data': {
           es: {
-            kicker: 'ESTACIÓN 02 · DESARROLLO WEB E INGENIERÍA DE DATOS',
+            kicker: 'Desarrollo web e ingeniería de datos',
             title: 'Software Development Intern · Quadis',
             period: '06/2025 – 05/2026 · Barcelona, España',
             summary: 'Un año uniendo el desarrollo web en PHP/Laravel con la automatización de pipelines de datos corporativos en la nube.',
@@ -1223,7 +1243,7 @@
             tags: ['Laravel', 'PHP', 'Kestra', 'Python', 'SQL', 'Oracle', 'Snowflake', 'Streamlit', 'Docker', 'Azure']
           },
           en: {
-            kicker: 'STATION 02 · WEB & DATA ENGINEERING',
+            kicker: 'Web & data engineering',
             title: 'Software Development Intern · Quadis',
             period: '06/2025 – 05/2026 · Barcelona, Spain',
             summary: 'Combining Laravel/PHP web development with automated enterprise data pipelines in production.',
@@ -1237,7 +1257,7 @@
         },
         'ai-arch': {
           es: {
-            kicker: 'ESTACIÓN 03 · IA APLICADA Y CIBERSEGURIDAD (2026)',
+            kicker: 'IA aplicada y ciberseguridad (2026)',
             title: 'Gobernanza de IA, MCP y Seguridad Aplicada',
             period: 'qstack · Claude · Amazon Bedrock · MCP · Ollama · Groq',
             summary: 'Diseño sistemas con IA centrados en fronteras deterministas de seguridad, latencia medida, coste predecible y cero alucinación sobre datos de negocio.',
@@ -1249,7 +1269,7 @@
             tags: ['qstack Governance', 'Prompt Injection Defense', 'Claude', 'Amazon Bedrock', 'MCP', 'Python', 'Ollama', 'Groq']
           },
           en: {
-            kicker: 'STATION 03 · APPLIED AI & CYBERSECURITY (2026)',
+            kicker: 'Applied AI & cybersecurity (2026)',
             title: 'AI Governance, MCP & Applied Security',
             period: 'qstack · Claude · Amazon Bedrock · MCP · Ollama · Groq',
             summary: 'Architecting pragmatic LLM systems around deterministic security boundaries, measured latency, predictable cost, and zero business-data hallucination.',
@@ -1263,7 +1283,7 @@
         },
         'beyond-quadis': {
           es: {
-            kicker: 'ESTACIÓN 04 · MÁS ALLÁ DEL TRABAJO DIARIO',
+            kicker: 'Más allá del trabajo diario',
             title: 'Productos propios & clientes',
             period: 'macOS nativo · Full-Stack moderno · E-commerce',
             summary: 'Fuera de Quadis utilizo otros ecosistemas para lanzar aplicaciones de escritorio, SaaS y proyectos comerciales completos.',
@@ -1274,7 +1294,7 @@
             tags: ['Swift 6', 'SwiftUI & AppKit', 'React & Next.js 16', 'Nuxt', 'TypeScript', 'Supabase', 'Shopify Liquid']
           },
           en: {
-            kicker: 'STATION 04 · BEYOND MY DAY JOB',
+            kicker: 'Beyond my day job',
             title: 'Independent Products & Clients',
             period: 'Native macOS · Modern Full-Stack · E-commerce',
             summary: 'Outside Quadis I build native Apple apps, modern full-stack products, and e-commerce for real clients.',
@@ -1287,7 +1307,7 @@
         },
         'motogp': {
           es: {
-            kicker: 'ESTACIÓN 05 · ORIGEN EN LA ALTA COMPETICIÓN',
+            kicker: 'Origen en la alta competición',
             title: 'Mecánico de Competición · MotoGP Sports Entertainment Group',
             period: '03/2019 – 12/2024 · FIM JuniorGP World Championship',
             summary: 'Seis temporadas en el Mundial JuniorGP donde cada segundo en box y cada ajuste técnico tienen impacto directo en pista.',
@@ -1298,7 +1318,7 @@
             tags: ['FIM JuniorGP', '6 Temporadas', 'Precisión bajo presión', 'Trabajo en equipo']
           },
           en: {
-            kicker: 'STATION 05 · CHAMPIONSHIP PADDOCK ROOTS',
+            kicker: 'Championship paddock roots',
             title: 'Racing Mechanic · MotoGP Sports Entertainment Group',
             period: '03/2019 – 12/2024 · FIM JuniorGP World Championship',
             summary: 'Six seasons in the JuniorGP World Championship working against the clock with zero margin for mechanical error.',
@@ -1311,7 +1331,7 @@
         },
         'edu-certs': {
           es: {
-            kicker: 'ESTACIÓN 06 · FORMACIÓN, DISEÑO & IDIOMAS',
+            kicker: 'Formación, diseño e idiomas',
             title: 'Monlau FP, Diseño UX/UI & Idiomas',
             period: 'Barcelona · Formación reglada y continua',
             summary: 'Base sólida en desarrollo multiplataforma complementada con diseño de interfaces e inglés técnico.',
@@ -1324,7 +1344,7 @@
             tags: ['CFGS DAM', 'Figma UX/UI Advanced', 'Español Nativo', 'Català Natiu', 'English B2 IT']
           },
           en: {
-            kicker: 'STATION 06 · EDUCATION, UX/UI & LANGUAGES',
+            kicker: 'Education, UX/UI & languages',
             title: 'Monlau FP, UX/UI Design & Languages',
             period: 'Barcelona · Formal education & courses',
             summary: 'Multiplatform software engineering degree paired with advanced Figma UX/UI training.',
@@ -1605,7 +1625,7 @@
           envScene.add(m);
         };
         addSoftbox(12, 7, 0xFFF8EC, 3.4, [0, 7.5, 1.5], [0, 0, 0]);
-        addSoftbox(8, 5, 0xFFE3B0, 2.7, [-7.5, 3.5, 4.5], [0, 0, 0]);
+        addSoftbox(8, 5, 0xFFFFFF, 2.4, [-7.5, 3.5, 4.5], [0, 0, 0]);
         addSoftbox(8, 5, 0xEAEFF7, 2.5, [7.5, 4.2, -3.5], [0, 0, 0]);
         addSoftbox(10, 3, 0xE6D2AF, 1.5, [0, -1.5, 7.5], [0, 0, 0]);
         mbScene.environment = pmrem.fromScene(envScene, 0.035).texture;
@@ -1646,7 +1666,7 @@
           envMapIntensity: 0.9
         });
         const keyBacklightMat = new THREE.MeshBasicMaterial({
-          color: 0xFFEAD0,
+          color: 0xF2F6FA,
           transparent: true,
           opacity: 0.0
         });
@@ -1922,15 +1942,15 @@
         lidPivot.add(lcdBackingMesh);
 
         /* Dynamic Studio Lights (Key + Rim + Back Edge Silhouette Kicker) */
-        const keyLight = new THREE.DirectionalLight(0xFFF3DC, 2.4);
+        const keyLight = new THREE.DirectionalLight(0xFFFFFF, 2.4);
         keyLight.position.set(-3.5, 5.4, 4.2);
         mbScene.add(keyLight);
 
-        const rimLight = new THREE.DirectionalLight(0xF5EBDD, 2.2);
+        const rimLight = new THREE.DirectionalLight(0xEEF3F8, 2.2);
         rimLight.position.set(4.2, 4.0, -3.8);
         mbScene.add(rimLight);
 
-        const backEdgeLight = new THREE.DirectionalLight(0xE8D6B5, 1.45);
+        const backEdgeLight = new THREE.DirectionalLight(0xDCE6F0, 1.45);
         backEdgeLight.position.set(-2.2, 2.8, -4.8);
         mbScene.add(backEdgeLight);
 
@@ -2226,7 +2246,8 @@
         /* Deterministic nav active-state spy (immune to ScrollTrigger refresh & details toggle) */
         const navSections = ['stage', 'work', 'cv', 'contact']
           .map(id => ({ id, el: document.getElementById(id) }))
-          .filter(s => s.el);
+          .filter(s => s.el)
+          .sort((a, b) => a.el.getBoundingClientRect().top - b.el.getBoundingClientRect().top);
         let lastNavId = null;
         let navTick = false;
         function syncActiveNav() {
