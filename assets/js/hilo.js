@@ -29,7 +29,9 @@
   } catch (e) { window.HiloFail(e && e.message); return; }
 
 
-  const projects = $$('.hilo-beat[data-proj]').map((b) => ({ key: b.dataset.proj, img: `./assets/hilo/${b.dataset.proj}.webp`, video: tier() > 0 ? `./assets/hilo/${b.dataset.proj}.mp4` : null }));
+  const projects = $$('.hilo-beat[data-proj]').map((b) => ({ key: b.dataset.proj, wall: b.classList.contains('wall'), img: `./assets/hilo/${b.dataset.proj}.webp`,
+    video: tier() > 0 ? `./assets/hilo/${b.dataset.proj}${!b.classList.contains('wall') && (tier() < 2 || phone.matches) ? '-sm' : ''}.mp4` : null }));
+  const projAt = S.schedule(projects), extra = projAt.extra;
   /* Distancia de cámara con la que el buje del disco calca la pupila ya ampliada */
   const irisAt = (r) => world.hubDist(r / (vh / 2));
   const build = () => {
@@ -63,12 +65,14 @@
     beats.forEach((b) => { b.shown = null; });
   }
 
-  const pU = (i) => S.U.proj0 + S.U.projStep * i;
+  const pU = projAt;
 
   /* ---------------------------------------------------------------
      Textos
      --------------------------------------------------------------- */
   const beats = $$('.hilo-beat').map((el) => ({ el, a: +el.dataset.a, b: +el.dataset.b, proj: el.classList.contains('proj'), shown: null }));
+  /* Los textos de proyecto se colocan donde para la cámara; lo que viene detrás se corre con ellos */
+  beats.forEach((b) => { const i = projects.findIndex((p) => p.key === b.el.dataset.proj); if (i >= 0) { const w = projects[i].wall ? 0.42 : 0.5; b.a = pU(i) - w; b.b = pU(i) + w; } else if (b.a > S.U.proj0) { b.a += extra; b.b += extra; } });
   function drawBeats(u) {
     for (const b of beats) {
       const on = u > b.a && u < b.b;
@@ -160,7 +164,9 @@
       scene.style.pointerEvents = exit > 0.1 ? 'none' : '';
     }
     cls('hilo-mac', atMac && u > uMac - 0.03 && !phone.matches);
-    cls('hilo-luz', u > 3.6 && u < uMac - 0.02);
+    const lit = S.shutter(u);
+    cls('hilo-luz', lit > 0.06 && u < uMac - 0.02);
+    cls('hilo-luz-top', lit > 0.955 && u < uMac - 0.02);
     cls('hilo-in', (u > 1.0 && u < uMac - 0.02) || (u > uEnd - 0.7 && u < uEnd + 0.35));
 
     /* Salida por la misma pupila */
@@ -225,7 +231,7 @@
   });
   $('#hiloPull')?.addEventListener('click', () => go(2.9, 4.6));
 
-  const stops = () => [0, 2.9, 4.65, 6.1, 7.15, 8.3, 9.3, 10.5, 11.7, ...projects.map((_, i) => pU(i)), macRest(), uEnd + 1.15];
+  const stops = () => [0, 2.9, 4.65, 6.1, 7.15, 8.3, 9.3, 10.5, 11.7, ...projects.map((p, i) => pU(i)), macRest(), uEnd + 1.15];
   document.addEventListener('keydown', (e) => {
     if (!['ArrowRight', 'ArrowLeft'].includes(e.key) || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.defaultPrevented) return;
     if (document.querySelector('dialog[open]') || e.target.closest('input, textarea, select, [contenteditable], [role="tab"], .mb-screen')) return;

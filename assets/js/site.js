@@ -770,22 +770,6 @@
         sync();
       });
 
-      const copyToast = document.getElementById('copyToast');
-      let toastTimer = null;
-      function showToast(msg) {
-        if (!copyToast) return;
-        copyToast.textContent = msg;
-        copyToast.classList.add('visible');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => copyToast.classList.remove('visible'), 2500);
-      }
-      document.querySelectorAll('.copy-email-btn').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          try { await navigator.clipboard.writeText('roger.gonzalbo8@gmail.com'); } catch (_) {}
-          showToast(currentLang === 'es' ? 'roger.gonzalbo8@gmail.com copiado' : 'roger.gonzalbo8@gmail.com copied');
-        });
-      });
-
       /* macOS Screen + Clock + Wallpaper + Dock Fisheye (Native 120Hz OS cursor for 100% sub-pixel precision!) */
       const mbScreen = document.getElementById('mbScreen');
 

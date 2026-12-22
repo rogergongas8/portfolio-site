@@ -1,6 +1,6 @@
 /* =====================================================
    WOW LAYER: Tactile Web Audio, Global Command Palette (⌘K),
-   Roger’s Assistant + Job-Fit Analyzer, and Live GitHub Desktop Widget
+   Roger’s Assistant, and Live GitHub Desktop Widget
    ===================================================== */
 (function () {
   'use strict';
@@ -133,11 +133,10 @@
     const t = e.target;
     if (!(t instanceof Element)) return;
     if (t.closest('.work-filter-btn, .station-node, .lang-btn')) RGAudio.tick();
-    else if (t.closest('.copy-email-btn')) RGAudio.chime();
   });
 
   /* =====================================================
-     2. KNOWLEDGE BASE & JOB-FIT ANALYZER
+     2. KNOWLEDGE BASE
      ===================================================== */
   const PROJECTS_META = [
     { key: 'agentworld', name: 'AgentWorld', sub: 'Swift 6 · SwiftUI · git worktrees · MCP', url: 'https://github.com/rogergongas8/AgentWorld' },
@@ -147,20 +146,6 @@
     { key: 'miaustico',  name: 'Miaustico',  sub: 'Next.js 16 · React 19 · Supabase Realtime', url: 'https://www.miaustico.com' },
     { key: 'casete',     name: 'Casete',     sub: 'SwiftUI · AppKit · macOS notch HUD', url: './casete/index.html' },
     { key: 'kpg',        name: 'KPG Race Parts', sub: 'Shopify Horizon · Liquid · JS/CSS', url: 'https://kpgraceparts.es' }
-  ];
-
-  const SKILL_BANK = [
-    { id: 'laravel',    label: 'Laravel / PHP',   rx: /\b(laravel|php|composer|eloquent|blade|reverb)\b/i, proof: ['aisearch', 'bcnmap'] },
-    { id: 'vue',        label: 'Vue / Nuxt',      rx: /\b(vue(\.?js)?|nuxt|pinia)\b/i, proof: ['aisearch'] },
-    { id: 'react',      label: 'React / Next.js', rx: /\b(react|next(\.?js)?|zustand)\b/i, proof: ['miaustico', 'bcnmap'] },
-    { id: 'ts',         label: 'TypeScript / JS', rx: /\b(typescript|javascript|es6|node(\.?js)?|web component|shadow dom)\b/i, proof: ['miaustico', 'aisearch'] },
-    { id: 'ai',         label: 'LLMs / IA / MCP', rx: /\b(llm|llms|ai|ia|claude|openai|gemini|groq|ollama|bedrock|mcp|agent|agentes|rag|prompt)\b/i, proof: ['qstack', 'agentworld', 'aisearch'] },
-    { id: 'sec',        label: 'Seguridad IA / AppSec', rx: /\b(security|seguridad|ciberseguridad|cybersecurity|owasp|csp|xss|guardrail|guardrails|governance|gobernanza|injection|appsec)\b/i, proof: ['qstack', 'agentworld'] },
-    { id: 'python',     label: 'Python / Datos',  rx: /\b(python|sql|postgres|postgresql|supabase|neon|snowflake|oracle|kestra|etl|data|datos|redis)\b/i, proof: ['qstack', 'bcnmap'] },
-    { id: 'swift',      label: 'Swift / macOS',   rx: /\b(swift|swiftui|appkit|macos|ios|apple)\b/i, proof: ['agentworld', 'casete'] },
-    { id: 'ui',         label: 'UX/UI / Figma',   rx: /\b(figma|ux|ui|css|tailwind|design system|responsive|frontend)\b/i, proof: ['kpg', 'miaustico'] },
-    { id: 'devops',     label: 'Git / Docker / Cloud', rx: /\b(git|github|docker|azure|vercel|linux|ci\/cd|rest|api|apis)\b/i, proof: ['agentworld', 'qstack'] },
-    { id: 'shopify',    label: 'Shopify / Liquid', rx: /\b(shopify|liquid|ecommerce|e-commerce)\b/i, proof: ['kpg'] }
   ];
 
   const GAP_BANK = [
@@ -213,7 +198,6 @@
           `In full honesty: Roger doesn’t claim production experience in ${names}. His real focus is PHP/Laravel, Vue.js, React/Next.js, TypeScript, Python & SQL (Oracle, Snowflake, PostgreSQL, Kestra), native Swift 6, and practical, secure AI/MCP integration.`
         ),
         links: [
-          { label: T('Analizar una oferta', 'Analyze a job description'), action: () => switchAiTab('fit') },
           { label: T('Ver proyectos', 'See projects'), action: () => jumpSection('work') }
         ]
       };
@@ -288,11 +272,10 @@
     if (/contact|disponib|remoto|barcelona|idioma|ingles|english|contrat|hire|cv|salario/.test(s)) {
       return {
         text: T(
-          'Roger vive en Barcelona (CET) y está abierto a nuevas oportunidades presenciales, híbridas o remotas. Habla español y catalán nativos e inglés B2 (certificado OpenEDG). Responde en menos de 24 h por correo (roger.gonzalbo8@gmail.com) o LinkedIn.',
-          'Roger is based in Barcelona (CET) and open to on-site, hybrid, or remote roles. He speaks native Spanish & Catalan and professional B2 English (OpenEDG certified). He replies within 24 h via email (roger.gonzalbo8@gmail.com) or LinkedIn.'
+          'Roger vive en Barcelona (CET) y trabaja como Software Engineer en Quadis. Habla español y catalán nativos e inglés B2 (certificado OpenEDG).',
+          'Roger is based in Barcelona (CET) and works as a Software Engineer at Quadis. He speaks native Spanish & Catalan and professional B2 English (OpenEDG certified).'
         ),
         links: [
-          { label: T('Copiar email', 'Copy email'), action: () => document.querySelector('.copy-email-btn')?.click() },
           { label: T('Descargar CV', 'Download CV'), action: () => document.getElementById('cvNavLink')?.click() }
         ]
       };
@@ -300,24 +283,14 @@
 
     return {
       text: T(
-        'Roger Gonzalbo es Software Engineer en Quadis (Barcelona) con experiencia en Full-Stack (Laravel, PHP, Vue.js, React/Next.js), ingeniería de datos (Python, SQL, Snowflake, Kestra), apps nativas en Swift 6 e integración gobernada de IA y MCP (AgentWorld, qstack, Buscador IA). Pregúntame por su stack, sus proyectos o pega una oferta en «Analizar oferta».',
-        'Roger Gonzalbo is a Software Engineer at Quadis (Barcelona) experienced in Full-Stack (Laravel, PHP, Vue.js, React/Next.js), data engineering (Python, SQL, Snowflake, Kestra), native Swift 6 apps, and governed AI & MCP integrations (AgentWorld, qstack, AI Car Search). Ask about his stack, projects, or paste a role in "Job-fit analyzer".'
+        'Roger Gonzalbo es Software Engineer en Quadis (Barcelona) con experiencia en Full-Stack (Laravel, PHP, Vue.js, React/Next.js), ingeniería de datos (Python, SQL, Snowflake, Kestra), apps nativas en Swift 6 e integración gobernada de IA y MCP (AgentWorld, qstack, Buscador IA). Pregúntame por su stack o sus proyectos.',
+        'Roger Gonzalbo is a Software Engineer at Quadis (Barcelona) experienced in Full-Stack (Laravel, PHP, Vue.js, React/Next.js), data engineering (Python, SQL, Snowflake, Kestra), native Swift 6 apps, and governed AI & MCP integrations (AgentWorld, qstack, AI Car Search). Ask about his stack or projects.'
       ),
       links: [
         { label: T('Ver proyectos', 'See projects'), action: () => jumpSection('work') },
         { label: T('Ver experiencia', 'See experience'), action: () => jumpSection('cv') }
       ]
     };
-  }
-
-  function analyzeJob(text) {
-    const hits = SKILL_BANK.filter(s => s.rx.test(text));
-    const gaps = GAP_BANK.filter(g => g.rx.test(text));
-    const total = hits.length + gaps.length;
-    const score = total === 0 ? 78 : Math.min(98, Math.max(35, Math.round((hits.length / total) * 100)));
-    const proofKeys = [...new Set(hits.flatMap(x => x.proof))].slice(0, 3);
-    const proofs = proofKeys.length ? proofKeys : ['agentworld', 'qstack', 'aisearch'];
-    return { score, hits, gaps, proofs };
   }
 
   /* =====================================================
@@ -344,27 +317,8 @@
   const aiMessages = h('div', { class: 'ai-messages' });
   const aiInput = h('input', { class: 'ai-input', type: 'text', autocomplete: 'off' });
   const aiPromptsWrap = h('div', { class: 'ai-prompts' });
-  const fitTextarea = h('textarea', { class: 'fit-textarea' });
-  const fitOut = h('div', {});
 
   const chatPane = h('div', { class: 'ai-pane active', 'data-pane': 'chat' }, aiPromptsWrap, aiMessages);
-  const fitPane = h('div', { class: 'ai-pane', 'data-pane': 'fit' },
-    fitTextarea,
-    h('div', { class: 'fit-actions' },
-      h('button', { type: 'button', class: 'btn-primary-pill', style: 'min-height:40px;padding:0 18px;font-size:13px;', onclick: runFitAnalysis },
-        h('span', { id: 'fitRunLbl', text: 'Analizar encaje' })
-      ),
-      h('button', { type: 'button', class: 'btn-secondary-pill', style: 'min-height:40px;padding:0 14px;font-size:12.5px;', onclick: () => {
-        fitTextarea.value = T(
-          'Buscamos Full-Stack Developer con experiencia en Laravel/PHP, Vue o React, TypeScript, bases de datos SQL/PostgreSQL e integración práctica y segura de LLMs en producto.',
-          'We are looking for a Full-Stack Engineer experienced with Laravel/PHP, Vue or React, TypeScript, SQL/PostgreSQL, and shipping practical, secure LLM integrations in production.'
-        );
-        runFitAnalysis();
-      } }, h('span', { id: 'fitSampleLbl', text: 'Probar con oferta de ejemplo' }))
-    ),
-    fitOut
-  );
-
   const aiForm = h('form', { class: 'ai-form', onsubmit: (e) => {
     e.preventDefault();
     const val = aiInput.value.trim();
@@ -373,8 +327,6 @@
     pushChat(val);
   } }, aiInput, h('button', { type: 'submit', class: 'ai-send', id: 'aiSendBtn', text: 'Enviar' }));
 
-  const tabChatBtn = h('button', { type: 'button', class: 'ai-tab active', onclick: () => switchAiTab('chat') });
-  const tabFitBtn = h('button', { type: 'button', class: 'ai-tab', onclick: () => switchAiTab('fit') });
   const aiTitleEl = h('div', { class: 'ai-head-title' });
   const aiSubEl = h('div', { class: 'ai-head-sub' });
 
@@ -386,13 +338,12 @@
       ),
       h('button', { type: 'button', class: 'ai-close', 'aria-label': 'Cerrar', text: '×', onclick: closeModals })
     ),
-    h('div', { class: 'ai-tabs' }, tabChatBtn, tabFitBtn),
-    h('div', { class: 'ai-body' }, chatPane, fitPane),
+    h('div', { class: 'ai-body' }, chatPane),
     aiForm
   );
   aiBackdrop.append(aiModal);
 
-  const aiFab = h('button', { type: 'button', class: 'ai-fab', id: 'aiFab', onclick: () => openAi('chat') },
+  const aiFab = h('button', { type: 'button', class: 'ai-fab', id: 'aiFab', onclick: () => openAi() },
     h('span', { class: 'ai-fab-spark', 'aria-hidden': 'true', text: '✦' }),
     h('span', { id: 'aiFabLbl', text: 'Pregunta sobre mí' }),
     h('span', { class: 'ai-fab-kbd', text: '⌘K' })
@@ -407,17 +358,6 @@
   cmdkBackdrop.addEventListener('click', (e) => { if (e.target === cmdkBackdrop) closeModals(); });
   aiBackdrop.addEventListener('click', (e) => { if (e.target === aiBackdrop) closeModals(); });
 
-  function switchAiTab(mode) {
-    RGAudio.tick();
-    tabChatBtn.classList.toggle('active', mode === 'chat');
-    tabFitBtn.classList.toggle('active', mode === 'fit');
-    chatPane.classList.toggle('active', mode === 'chat');
-    fitPane.classList.toggle('active', mode === 'fit');
-    aiForm.style.display = mode === 'chat' ? 'flex' : 'none';
-    if (mode === 'fit') setTimeout(() => fitTextarea.focus(), 60);
-    else setTimeout(() => aiInput.focus(), 60);
-  }
-
   function pushChat(question) {
     RGAudio.tick();
     aiMessages.append(h('div', { class: 'ai-msg user', text: question }));
@@ -430,48 +370,15 @@
     if (body) body.scrollTop = body.scrollHeight;
   }
 
-  function runFitAnalysis() {
-    const raw = fitTextarea.value.trim();
-    if (!raw) { fitTextarea.focus(); return; }
-    RGAudio.chime();
-    const { score, hits, gaps, proofs } = analyzeJob(raw);
-    fitOut.textContent = '';
-    const verdict = score >= 80
-      ? T('Encaje muy alto con el perfil de Roger.', 'Very strong match with Roger’s profile.')
-      : score >= 60
-        ? T('Buen encaje en el núcleo del stack, con algún requisito extra.', 'Solid core match with a few extra requirements.')
-        : T('Encaje parcial: transparencia ante todo.', 'Partial match — honest breakdown below.');
-    const hitChips = hits.length
-      ? hits.map(x => h('span', { class: 'fit-chip-hit', text: '✓ ' + x.label }))
-      : [h('span', { class: 'fit-chip-miss', text: T('Pega requisitos técnicos para detectar tecnologías exactas', 'Paste technical requirements to detect exact skills') })];
-    const gapChips = gaps.map(g => h('span', { class: 'fit-chip-miss', text: '· ' + g.label }));
-    const proofLinks = proofs.map(k => {
-      const m = PROJECTS_META.find(p => p.key === k);
-      return m ? h('button', { type: 'button', class: 'ai-msg-link', text: m.name + ' ↗', onclick: () => jumpProject(k) }) : null;
-    });
-    fitOut.append(h('div', { class: 'fit-result' },
-      h('div', { class: 'fit-score-row' },
-        h('div', {}, h('strong', { text: verdict }), h('div', { style: 'font-size:12px;color:var(--muted);margin-top:2px;', text: T('Basado en experiencia real y proyectos en producción', 'Based on real experience and shipped projects') })),
-        h('span', { class: 'fit-score-num tabular', text: `${score}%` })
-      ),
-      h('div', { class: 'fit-bar' }, h('i', { style: `width:${score}%` })),
-      h('div', { class: 'fit-chips' }, ...hitChips, ...gapChips),
-      h('div', {},
-        h('div', { style: 'font-size:11px;font-family:var(--font-mono);color:var(--muted);margin-bottom:6px;text-transform:uppercase;', text: T('Proyectos relevantes como prueba:', 'Relevant proof projects:') }),
-        h('div', { class: 'ai-msg-links', style: 'margin-top:0;' }, proofLinks)
-      )
-    ));
-  }
-
-  function openAi(mode) {
+  function openAi() {
     closeModals();
     syncWowCopy();
     aiBackdrop.classList.add('open');
-    switchAiTab(mode || 'chat');
+    setTimeout(() => aiInput.focus(), 60);
     if (!aiMessages.children.length) {
       aiMessages.append(h('div', { class: 'ai-msg bot', text: T(
-        'Hola. Pregúntame lo que quieras sobre la experiencia de Roger, sus proyectos (Full-Stack, IA, seguridad o macOS) o pega una oferta de trabajo en «Analizar oferta».',
-        'Hi! Ask me anything about Roger’s experience, his projects (Full-Stack, AI, security, or macOS), or paste a job description in "Job-fit analyzer".'
+        'Hola. Pregúntame lo que quieras sobre la experiencia de Roger y sus proyectos (Full-Stack, IA, seguridad o macOS).',
+        'Hi! Ask me anything about Roger’s experience and projects (Full-Stack, AI, security, or macOS).'
       ) }));
     }
     RGAudio.pop();
@@ -483,9 +390,8 @@
 
   function buildCommands() {
     return [
-      { group: T('Destacado', 'Featured'), title: T('Preguntar sobre Roger', 'Ask about Roger'), sub: T('Respuestas rápidas sobre experiencia, stack y proyectos', 'Instant answers on experience, stack & projects'), tag: 'Chat', run: () => openAi('chat') },
-      { group: T('Destacado', 'Featured'), title: T('Analizar encaje con una oferta', 'Job-fit analyzer'), sub: T('Pega una oferta y comprueba el encaje real', 'Paste a job description and check real fit'), tag: 'Recruiter', run: () => openAi('fit') },
-      { group: T('Destacado', 'Featured'), title: T('Resumen ejecutivo en 30 segundos', '30-second recruiter summary'), sub: T('Full-Stack en Quadis · LLMs/MCP · Swift 6 · FIM JuniorGP', 'Full-Stack at Quadis · LLMs/MCP · Swift 6 · FIM JuniorGP'), tag: '30s', run: () => { openAi('chat'); pushChat(T('Resumen de Roger', 'Roger summary')); } },
+      { group: T('Destacado', 'Featured'), title: T('Preguntar sobre Roger', 'Ask about Roger'), sub: T('Respuestas rápidas sobre experiencia, stack y proyectos', 'Instant answers on experience, stack & projects'), tag: 'Chat', run: () => openAi() },
+      { group: T('Destacado', 'Featured'), title: T('Resumen ejecutivo en 30 segundos', '30-second summary'), sub: T('Full-Stack en Quadis · LLMs/MCP · Swift 6 · FIM JuniorGP', 'Full-Stack at Quadis · LLMs/MCP · Swift 6 · FIM JuniorGP'), tag: '30s', run: () => { openAi(); pushChat(T('Resumen de Roger', 'Roger summary')); } },
       ...PROJECTS_META.map(p => ({
         group: T('Proyectos', 'Projects'),
         title: p.name,
@@ -495,12 +401,11 @@
       })),
       { group: T('Acciones', 'Actions'), title: T('Encender / apagar la lámpara', 'Toggle lamp (Light / Dark)'), sub: T('Cambia entre modo oscuro y modo claro', 'Switch between dark and light theme'), tag: T('Tema', 'Theme'), run: () => { closeModals(); document.getElementById('lampHintBadge')?.click(); } },
       { group: T('Acciones', 'Actions'), title: T('Activar / silenciar sonido táctil', 'Toggle tactile sound FX'), sub: soundEnabled ? T('Actualmente activado', 'Currently on') : T('Actualmente silenciado', 'Currently muted'), tag: T('Audio', 'Audio'), run: () => { RGAudio.toggle(); renderCmdk(); } },
-      { group: T('Acciones', 'Actions'), title: T('Copiar email (roger.gonzalbo8@gmail.com)', 'Copy email (roger.gonzalbo8@gmail.com)'), sub: T('Copia directa al portapapeles', 'Copies directly to clipboard'), tag: 'Email', run: () => { closeModals(); document.querySelector('.copy-email-btn')?.click(); } },
       { group: T('Acciones', 'Actions'), title: T('Descargar CV en PDF', 'Download CV (PDF)'), sub: T('Versión de diseño en 1 página', '1-page designed resume'), tag: 'PDF', run: () => { closeModals(); document.getElementById('cvNavLink')?.click(); } },
       { group: T('Navegación', 'Navigation'), title: T('Ir a Demo 3D (MacBook)', 'Go to 3D Demo (MacBook)'), sub: '#stage', tag: '§', run: () => jumpSection('stage') },
       { group: T('Navegación', 'Navigation'), title: T('Ir a Proyectos', 'Go to Projects'), sub: '#work', tag: '§', run: () => jumpSection('work') },
       { group: T('Navegación', 'Navigation'), title: T('Ir a Experiencia y CV', 'Go to Experience & CV'), sub: '#cv', tag: '§', run: () => jumpSection('cv') },
-      { group: T('Navegación', 'Navigation'), title: T('Ir a Contacto', 'Go to Contact'), sub: '#contact', tag: '§', run: () => jumpSection('contact') }
+      { group: T('Navegación', 'Navigation'), title: T('Ir al final', 'Go to the end'), sub: '#contact', tag: '§', run: () => jumpSection('contact') }
     ];
   }
 
@@ -578,20 +483,15 @@
 
   function syncWowCopy() {
     document.getElementById('aiFabLbl').textContent = T('Pregunta sobre mí', 'Ask about Roger');
-    cmdkInput.placeholder = T('Busca proyectos, acciones o escribe "oferta"…', 'Search projects, actions, or type "job"…');
+    cmdkInput.placeholder = T('Busca proyectos o acciones…', 'Search projects or actions…');
     aiTitleEl.textContent = T('Asistente de Roger', 'Roger’s Assistant');
     aiSubEl.textContent = T('Experiencia en Quadis, CV y 7 proyectos en producción', 'Quadis experience, CV & 7 shipped projects');
-    tabChatBtn.textContent = T('Preguntar', 'Ask');
-    tabFitBtn.textContent = T('Analizar oferta', 'Job-fit analyzer');
     aiInput.placeholder = T('Ej.: ¿Qué experiencia tiene con Laravel, IA o seguridad?', 'e.g. What has he built with Laravel, AI, or security?');
     document.getElementById('aiSendBtn').textContent = T('Enviar', 'Send');
-    fitTextarea.placeholder = T('Pega aquí la descripción de una oferta de trabajo para ver el encaje real…', 'Paste a job description here to see an honest skill match…');
-    document.getElementById('fitRunLbl').textContent = T('Analizar encaje', 'Analyze fit');
-    document.getElementById('fitSampleLbl').textContent = T('Probar con oferta de ejemplo', 'Try sample role');
     aiPromptsWrap.textContent = '';
     const prompts = lang() === 'en'
-      ? ['AI & security projects?', 'Laravel, Vue & React stack?', 'Why FIM JuniorGP → Software?', 'Availability & languages?']
-      : ['¿Qué ha hecho con IA y seguridad?', '¿Stack Laravel, Vue y React?', '¿Por qué FIM JuniorGP → Software?', '¿Disponibilidad e idiomas?'];
+      ? ['AI & security projects?', 'Laravel, Vue & React stack?', 'Why FIM JuniorGP → Software?', 'Languages & certifications?']
+      : ['¿Qué ha hecho con IA y seguridad?', '¿Stack Laravel, Vue y React?', '¿Por qué FIM JuniorGP → Software?', '¿Idiomas y certificaciones?'];
     prompts.forEach(p => aiPromptsWrap.append(h('button', { type: 'button', class: 'ai-prompt-chip', text: p, onclick: () => pushChat(p) })));
     syncSoundBtn();
   }

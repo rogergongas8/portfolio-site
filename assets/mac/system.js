@@ -253,8 +253,7 @@
       { label: 'Buscar…', hint: '⌘K', run: openSpotlight },
       '-',
       { label: '¿Quién es Roger?', run: () => WM().open('about') },
-      { label: 'Atajos de este Mac', run: () => toast('Atajos', '⌘K abre Spotlight · doble clic en la barra de título hace zoom · Esc minimiza') },
-      { label: 'Contactar con Roger', run: () => WM().open('mail') }
+      { label: 'Atajos de este Mac', run: () => toast('Atajos', '⌘K abre Spotlight · doble clic en la barra de título hace zoom · Esc minimiza') }
     ]);
 
     function aboutApp(k) {
@@ -296,8 +295,7 @@
         { kind: 'App', label: 'Ajustes del Sistema', sub: 'Fondo, idioma, Night Shift', icon: './assets/macos/settings.webp', run: () => WM().open('settings'), keys: 'ajustes settings preferencias idioma fondo' },
         { kind: 'Sistema', label: 'Acerca de este Mac', sub: 'Quién es Roger', icon: AVATAR, run: () => WM().open('about'), keys: 'acerca about roger quien' },
         { kind: 'Documento', label: 'CV de Roger (PDF)', sub: 'Descargar', icon: './assets/macos/finder.webp', run: () => { const a = h('a', { href: CV_URL, download: '' }); document.body.append(a); a.click(); a.remove(); }, keys: 'cv curriculum resume pdf' },
-        { kind: 'Acción', label: 'Escribir a Roger', sub: EMAIL, icon: './assets/macos/mail.webp', run: () => WM().open('mail'), keys: 'mail correo email contacto escribir' },
-        { kind: 'Acción', label: 'Contratar a Roger', sub: 'La mejor búsqueda que harás hoy', icon: AVATAR, run: () => { WM().open('mail'); toast('Buena elección', 'Te abro el correo ya escrito a medias'); }, keys: 'contratar hire job trabajo oferta fichar' }
+        { kind: 'App', label: 'Mail', sub: EMAIL, icon: './assets/macos/mail.webp', run: () => WM().open('mail'), keys: 'mail correo email contacto escribir' }
       ];
       if (!n) return all.slice(0, 7);
       return all.filter(x => x.keys.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(n) || x.label.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(n)).slice(0, 8);
@@ -313,7 +311,7 @@
       const render = () => {
         items = spotlightItems(input.value); sel = Math.min(sel, Math.max(0, items.length - 1));
         list.textContent = '';
-        if (!items.length) { list.append(h('p', { class: 'sp-none', text: 'Sin resultados. Prueba con «contratar».' })); return; }
+        if (!items.length) { list.append(h('p', { class: 'sp-none', text: 'Sin resultados.' })); return; }
         items.forEach((it, i) => {
           const b = h('button', { type: 'button', role: 'option', class: 'sp-item' + (i === sel ? ' on' : ''), 'aria-selected': String(i === sel) },
             h('img', { src: it.icon, alt: '', width: 28, height: 28 }), h('span', { class: 'sp-txt' }, h('strong', { text: it.label }), h('small', { text: it.sub })), h('em', { text: it.kind }));
@@ -348,10 +346,9 @@
       nc = h('aside', { class: 'nc', 'aria-label': 'Centro de notificaciones' },
         h('div', { class: 'nc-widget' }, h('small', { text: 'Barcelona' }), h('strong', { text: day.charAt(0).toUpperCase() + day.slice(1) }), h('span', { text: 'Soleado, como casi siempre' })),
         note('./assets/macos/apps/qstack.svg', 'qstack · Seguridad IA', '¿Cae tu agente en Prompt Injection?', 'Abre el laboratorio Red-Team o ejecuta redteam en Terminal', () => WM().open('qstack')),
-        note('./assets/macos/terminal.webp', 'Terminal', 'Comandos de auditoría y easter eggs', 'Prueba redteam, qstack o sudo hire roger', () => WM().open('terminal')),
+        note('./assets/macos/terminal.webp', 'Terminal', 'Comandos de auditoría y easter eggs', 'Prueba redteam, qstack o neofetch', () => WM().open('terminal')),
         note('./assets/macos/apps/trash-full.svg', 'Papelera', 'La Papelera no está vacía', 'Mejor no mires lo que hay dentro', () => WM().open('trash')),
-        note('./assets/macos/apps/aisearch.svg', 'Buscador IA', 'Prueba a escribir como hablas', '«Algo 4x4 para esquiar, que no sea diésel»', () => WM().open('aisearch')),
-        note('./assets/macos/mail.webp', 'Mail', 'Roger está a un correo de distancia', EMAIL, () => WM().open('mail')));
+        note('./assets/macos/apps/aisearch.svg', 'Buscador IA', 'Prueba a escribir como hablas', '«Algo 4x4 para esquiar, que no sea diésel»', () => WM().open('aisearch')));
       screenRoot.append(nc);
     }
     document.addEventListener('pointerdown', (e) => { if (nc && !e.target.closest('.nc') && !e.target.closest('#macClock')) { nc.remove(); nc = null; } }, true);

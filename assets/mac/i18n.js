@@ -18,7 +18,7 @@
     ['Los tres pilares de este portfolio', 'The three pillars of this portfolio'], ['Entrar en pantalla completa', 'Enter Full Screen'],
     ['Mostrar escritorio', 'Show Desktop'], ['Centro de notificaciones', 'Notification Center'], ['Minimizar', 'Minimize'], ['Maximizar', 'Maximize'],
     ['Cerrar todas', 'Close All'], ['No hay ventanas abiertas', 'No open windows'], ['Buscar…', 'Search…'], ['¿Quién es Roger?', 'Who is Roger?'],
-    ['Atajos de este Mac', 'Keyboard Shortcuts'], ['Atajos', 'Shortcuts'], ['Contactar con Roger', 'Contact Roger'],
+    ['Atajos de este Mac', 'Keyboard Shortcuts'], ['Atajos', 'Shortcuts'],
     ['⌘K abre Spotlight · doble clic en la barra de título hace zoom · Esc minimiza', '⌘K opens Spotlight · double-click a title bar to zoom · Esc minimizes'],
     // About This Mac
     ['Ingeniero de software · Barcelona', 'Software engineer · Barcelona'], ['Ahora', 'Now'], ['Memoria', 'Memory'],
@@ -43,19 +43,18 @@
     ['Notas', 'Notes'], ['Sobre mí, stack y contacto', 'About me, stack and contact'], ['Prueba: help', 'Try: help'],
     ['Favoritos con todos los proyectos', 'Favourites with every project'], ['Proyectos y documentos', 'Projects and documents'],
     ['Fondo, idioma, Night Shift', 'Wallpaper, language, Night Shift'], ['Quién es Roger', 'Who Roger is'], ['CV de Roger (PDF)', 'Roger’s CV (PDF)'],
-    ['Descargar', 'Download'], ['Escribir a Roger', 'Email Roger'], ['Contratar a Roger', 'Hire Roger'], ['La mejor búsqueda que harás hoy', 'The best search you’ll make today'],
-    ['Buena elección', 'Good choice'], ['Te abro el correo ya escrito a medias', 'Opening an email that’s already half written'],
-    ['Sin resultados. Prueba con «contratar».', 'No results. Try “hire”.'],
+    ['Descargar', 'Download'],
+    ['Sin resultados.', 'No results.'],
     // Notification Center
     ['Soleado, como casi siempre', 'Sunny, as usual'],
     ['qstack · Seguridad IA', 'qstack · AI Security'],
     ['¿Cae tu agente en Prompt Injection?', 'Does your agent fall for Prompt Injection?'],
     ['Abre el laboratorio Red-Team o ejecuta redteam en Terminal', 'Open the Red-Team lab or run redteam in Terminal'],
     ['Comandos de auditoría y easter eggs', 'Security audit commands & easter eggs'],
-    ['Prueba redteam, qstack o sudo hire roger', 'Try redteam, qstack or sudo hire roger'],
-    ['Hay comandos escondidos', 'There are hidden commands'], ['Prueba neofetch o sudo hire roger', 'Try neofetch or sudo hire roger'],
+    ['Prueba redteam, qstack o neofetch', 'Try redteam, qstack or neofetch'],
+    ['Hay comandos escondidos', 'There are hidden commands'],
     ['La Papelera no está vacía', 'The Trash isn’t empty'], ['Mejor no mires lo que hay dentro', 'Better not look inside'], ['Prueba a escribir como hablas', 'Type the way you talk'],
-    ['«Algo 4x4 para esquiar, que no sea diésel»', '“Something 4x4 for skiing, not diesel”'], ['Roger está a un correo de distancia', 'Roger is one email away'],
+    ['«Algo 4x4 para esquiar, que no sea diésel»', '“Something 4x4 for skiing, not diesel”'],
     // Force Quit, power, lock screen
     ['Forzar salida de aplicaciones', 'Force Quit Applications'], ['Forzar salida', 'Force Quit'], ['Cancelar', 'Cancel'],
     ['Si una app no responde, selecciónala y pulsa Forzar salida. (Spoiler: todas responden.)', 'If an app doesn’t respond, select it and click Force Quit. (Spoiler: they all respond.)'],
@@ -96,19 +95,15 @@
     ['Roger Gonzalbo. Laravel, Vue y LLMs en Quadis.', 'Roger Gonzalbo. Laravel, Vue and LLMs at Quadis.'],
     ['Fuera de horas: agentes de IA y utilidades nativas para macOS.', 'After hours: AI agents and native macOS utilities.'],
     ['Seis temporadas de mecánico en el Mundial JuniorGP.', 'Six seasons as a mechanic in the JuniorGP World Championship.'],
-    ['Correo:', 'Email:'], ['[sudo] contraseña para recruiter: ••••••••', '[sudo] password for recruiter: ••••••••'], ['✓ Permisos concedidos.', '✓ Permission granted.'],
-    ['Preparando correo para Roger…', 'Drafting an email to Roger…'],
-    ['Buen intento. Aquí no hay permisos de administrador. (¿Has probado sudo hire roger?)', 'Nice try. No admin rights here. (Have you tried sudo hire roger?)'],
+    ['Correo:', 'Email:'], ['✓ Permisos concedidos.', '✓ Permission granted.'],
+    ['Buen intento. Aquí no hay permisos de administrador.', 'Nice try. No admin rights here.'],
     ['OS: macOS Sequoia (edición portfolio)', 'OS: macOS Sequoia (portfolio edition)'], ['Uptime: 6 temporadas en JuniorGP + Quadis', 'Uptime: 6 JuniorGP seasons + Quadis'],
     ['Shell: zsh + mucho café', 'Shell: zsh + lots of coffee'], ['IA: Claude · MCP · Ollama · Groq', 'AI: Claude · MCP · Ollama · Groq'],
-    ['🍺  roger ya está instalado y actualizado. Ejecuta: sudo hire roger', '🍺  roger is already installed and up to date. Run: sudo hire roger'],
+    ['🍺  roger ya está instalado y actualizado.', '🍺  roger is already installed and up to date.'],
     ['Uso: brew install roger', 'Usage: brew install roger'], ['Cerrando sesión…', 'Logging out…'], ['Ni se te ocurra. 😅', 'Don’t even think about it. 😅'],
     ['rm: aquí no se borra nada', 'rm: nothing gets deleted here'], ['☕  Rellenando… listo. Productividad +20 %.', '☕  Refilling… done. Productivity +20%.'],
     // Finder
     ['Documentos', 'Documents'], ['CV Diseño (ES)', 'Designed CV (ES)'], ['CV ATS (ES)', 'ATS CV (ES)'], ['Design CV (EN)', 'Designed CV (EN)'],
-    // Mail
-    ['Nuevo mensaje', 'New Message'], ['Hola Roger', 'Hi Roger'], ['Para:', 'To:'], ['Asunto:', 'Subject:'], ['Asunto', 'Subject'], ['Mensaje', 'Message'], ['Enviar', 'Send'],
-    ['Cuéntame qué necesitas…', 'Tell me what you need…'], ['Se abrirá tu app de correo con el mensaje listo.', 'Your email app will open with the message ready.'],
     // Desktop, Casete notch, misc
     ['Bandeja vacía', 'Shelf empty'], ['Buscador IA', 'AI Car Search'], ['Abrir en vivo ↗', 'Open live ↗'], ['Cargando en vivo…', 'Loading live…']
   ];
@@ -116,7 +111,7 @@
     ['Acerca de {0}', 'About {0}'], ['Ocultar {0}', 'Hide {0}'], ['Salir de {0}', 'Quit {0}'], ['Reciente: {0}', 'Recent: {0}'],
     ['✓ {0} (minimizada)', '✓ {0} (minimized)'], ['{0} (minimizada)', '{0} (minimized)'], ['{0} archivos', '{0} files'],
     ['Abriendo {0}…', 'Opening {0}…'], ['open: no encuentro «{0}». Prueba: {1}', 'open: can’t find “{0}”. Try: {1}'],
-    ['Contacto: {0}', 'Contact: {0}'], ['↓ {0}', '↓ {0}']
+    ['Correo: {0}', 'Email: {0}'], ['↓ {0}', '↓ {0}']
   ];
 
   const maps = { en: new Map(), es: new Map() };

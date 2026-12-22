@@ -27,7 +27,10 @@
   $('#contact').id = 'contactScene';
 
   const stage = $('#stage');
-  const main = el('hilo-track', 2160);
+  /* Lo que acorta el muro de proyectos: igual que schedule() en hilo-scenes.js */
+  const list = [...document.querySelectorAll('.hilo-beat[data-proj]')], isWall = (b) => !!b && b.classList.contains('wall');
+  const extra = list.reduce((n, b, i) => n - (isWall(b) && isWall(list[i + 1]) ? 0.35 : 0), 0);
+  const main = el('hilo-track', 2160 + extra * 100);
   mark(main, 'cv', 10.45);
   mark(main, 'work', 12.75);
   stage.before(main);
@@ -48,7 +51,7 @@
 
   /* El menú sigue el orden de la historia */
   const bar = $('#navLinksBar');
-  ['cv', 'work', 'stage', 'contact'].forEach((k) => bar.append(bar.querySelector(`[data-nav="${k}"]`)));
+  ['cv', 'work', 'stage'].forEach((k) => bar.append(bar.querySelector(`[data-nav="${k}"]`)));
 
   window.HiloFail = (why) => {
     if (window.console) console.warn('[hilo] modo lectura:', why);

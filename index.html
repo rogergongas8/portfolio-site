@@ -32,12 +32,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" /></noscript>
 
-  <link rel="stylesheet" href="./assets/css/site.css?v=20261222c" />
-  <link rel="stylesheet" href="./assets/css/wow.css?v=20261222c" />
-  <link rel="stylesheet" href="./assets/mac/apps.css?v=20261222c" />
-  <link rel="stylesheet" href="./assets/mac/system.css?v=20261222c" />
-  <link rel="stylesheet" href="./assets/css/phone-apps.css?v=20261222c" />
-  <link rel="stylesheet" href="./assets/css/hilo.css?v=20261222c" />
+  <link rel="stylesheet" href="./assets/css/site.css?v=20261222v" />
+  <link rel="stylesheet" href="./assets/css/wow.css?v=20261222v" />
+  <link rel="stylesheet" href="./assets/mac/apps.css?v=20261222v" />
+  <link rel="stylesheet" href="./assets/mac/system.css?v=20261222v" />
+  <link rel="stylesheet" href="./assets/css/phone-apps.css?v=20261222v" />
+  <link rel="stylesheet" href="./assets/css/hilo.css?v=20261222v" />
   <script>
     /* ¿Viaje o lectura? Se decide antes de pintar. ?modo=viaje|lectura manda y se recuerda. */
     (function (d) {
@@ -75,7 +75,6 @@
         <a href="#stage" class="nav-link hide-mobile" data-nav="stage" data-es="Demo 3D" data-en="3D demo">Demo 3D</a>
         <a href="#work" class="nav-link" data-nav="work" data-es="Proyectos" data-en="Projects">Proyectos</a>
         <a href="#cv" class="nav-link" data-nav="cv" data-es="Experiencia" data-en="Experience">Experiencia</a>
-        <a href="#contact" class="nav-link" data-nav="contact" data-es="Contacto" data-en="Contact">Contacto</a>
       </div>
 
       <div class="nav-actions">
@@ -113,7 +112,7 @@
     <div class="hilo-world" id="hiloWorld">
       <canvas id="hiloCanvas" aria-hidden="true"></canvas>
       <div class="hilo-beats" id="hiloBeats">
-      <div class="hilo-beat low left" data-a="2.15" data-b="3.6">
+      <div class="hilo-beat low left" data-a="2.15" data-b="3.3">
         <div class="hilo-in">
           <h2 class="hilo-h big" data-es="Antes de escribir código, preparaba motos de carreras." data-en="Before I wrote code, I prepared race bikes.">Antes de escribir código, preparaba motos de carreras.</h2>
         </div>
@@ -160,58 +159,65 @@
           <h2 class="hilo-h big" data-es="Lo que monto fuera del trabajo." data-en="What I build after hours.">Lo que monto fuera del trabajo.</h2>
         </div>
       </div>
-      <div class="hilo-beat proj right" data-a="12.25" data-b="13.25" data-proj="agentworld">
+      <div class="hilo-beat proj right lead" data-a="12.25" data-b="13.25" data-proj="agentworld">
         <div class="hilo-in">
           <h3 class="hilo-h" data-es="AgentWorld" data-en="AgentWorld">AgentWorld</h3>
-          <p class="hilo-p" data-es="Hasta 9 agentes de código trabajando a la vez en tu Mac, cada uno en su copia del repositorio." data-en="Up to 9 coding agents working at once on your Mac, each on its own copy of the repo.">Hasta 9 agentes de código trabajando a la vez en tu Mac, cada uno en su copia del repositorio.</p>
+          <p class="hilo-p why" data-es="Varios agentes de código a la vez acaban en terminales sueltas y pisándose los archivos." data-en="Several coding agents at once end up in scattered terminals, overwriting each other’s files.">Varios agentes de código a la vez acaban en terminales sueltas y pisándose los archivos.</p>
+          <p class="hilo-p" data-es="AgentWorld reúne hasta 9 en tu Mac y da a cada uno su copia del repositorio." data-en="AgentWorld runs up to 9 on your Mac and gives each its own copy of the repo.">AgentWorld reúne hasta 9 en tu Mac y da a cada uno su copia del repositorio.</p>
           <p class="hilo-tech">Swift 6 · SwiftUI · MCP</p>
           <div class="hilo-actions"><button type="button" class="pill-action solid" data-hilo-case="agentworld" data-es="Ver el caso" data-en="Read the case">Ver el caso</button><a class="pill-action" href="https://github.com/rogergongas8/AgentWorld" target="_blank" rel="noopener noreferrer" data-es="GitHub ↗" data-en="GitHub ↗">GitHub ↗</a></div>
         </div>
       </div>
-      <div class="hilo-beat proj left" data-a="13.4" data-b="14.4" data-proj="qstack">
+      <div class="hilo-beat proj left lead" data-a="13.4" data-b="14.4" data-proj="qstack">
         <div class="hilo-in">
           <h3 class="hilo-h" data-es="qstack" data-en="qstack">qstack</h3>
-          <p class="hilo-p" data-es="Reglas que frenan a un agente de IA antes de que lea tus secretos o borre algo." data-en="Rules that stop an AI agent before it reads your secrets or deletes something.">Reglas que frenan a un agente de IA antes de que lea tus secretos o borre algo.</p>
+          <p class="hilo-p why" data-es="Un agente con acceso a tu terminal puede leer tus claves o borrar archivos. Pedirle que no lo haga no basta." data-en="An agent with terminal access can read your secrets or delete files. Asking it not to isn’t enough.">Un agente con acceso a tu terminal puede leer tus claves o borrar archivos. Pedirle que no lo haga no basta.</p>
+          <p class="hilo-p" data-es="qstack lo frena con reglas fijas, antes de que actúe." data-en="qstack stops it with fixed rules, before it acts.">qstack lo frena con reglas fijas, antes de que actúe.</p>
           <p class="hilo-tech">Python · MCP</p>
           <div class="hilo-actions"><button type="button" class="pill-action solid" data-hilo-case="qstack" data-es="Ver el caso" data-en="Read the case">Ver el caso</button><a class="pill-action" href="./apps/qstack/index.html" target="_blank" rel="noopener noreferrer" data-es="Probar el laboratorio ↗" data-en="Try the lab ↗">Probar el laboratorio ↗</a></div>
         </div>
       </div>
-      <div class="hilo-beat proj right" data-a="14.55" data-b="15.55" data-proj="bcnmap">
+      <div class="hilo-beat proj right lead" data-a="14.55" data-b="15.55" data-proj="bcnmap">
         <div class="hilo-in">
           <h3 class="hilo-h" data-es="BcnMap" data-en="BcnMap">BcnMap</h3>
-          <p class="hilo-p" data-es="Metro, bus, Bicing y tiempo de Barcelona en un solo mapa, en directo." data-en="Barcelona’s metro, bus, bike share and weather on one live map.">Metro, bus, Bicing y tiempo de Barcelona en un solo mapa, en directo.</p>
+          <p class="hilo-p why" data-es="Moverte por Barcelona obliga a mirar varias apps: metro, bus, Bicing y el tiempo." data-en="Getting around Barcelona means checking several apps: metro, bus, bike share and weather.">Moverte por Barcelona obliga a mirar varias apps: metro, bus, Bicing y el tiempo.</p>
+          <p class="hilo-p" data-es="BcnMap lo junta todo en un solo mapa, en directo." data-en="BcnMap puts it all on one live map.">BcnMap lo junta todo en un solo mapa, en directo.</p>
           <p class="hilo-tech">React · Laravel · deck.gl</p>
           <div class="hilo-actions"><button type="button" class="pill-action solid" data-hilo-case="bcnmap" data-es="Ver el caso" data-en="Read the case">Ver el caso</button><a class="pill-action" href="https://bcnmap.vercel.app" target="_blank" rel="noopener noreferrer" data-es="bcnmap.vercel.app ↗" data-en="bcnmap.vercel.app ↗">bcnmap.vercel.app ↗</a></div>
         </div>
       </div>
-      <div class="hilo-beat proj left" data-a="15.7" data-b="16.7" data-proj="aisearch">
+      <div class="hilo-beat proj left lead" data-a="15.7" data-b="16.7" data-proj="aisearch">
         <div class="hilo-in">
           <h3 class="hilo-h" data-es="Buscador de coches con IA" data-en="AI car search">Buscador de coches con IA</h3>
-          <p class="hilo-p" data-es="Escribes cómo vives y en 0,49 s lo traduce a filtros exactos del catálogo." data-en="Describe your life and in 0.49 s it becomes exact catalogue filters.">Escribes cómo vives y en 0,49 s lo traduce a filtros exactos del catálogo.</p>
+          <p class="hilo-p why" data-es="La gente busca coche con frases, pero los catálogos solo entienden filtros." data-en="People describe the car they want, but catalogues only understand filters.">La gente busca coche con frases, pero los catálogos solo entienden filtros.</p>
+          <p class="hilo-p" data-es="Este buscador convierte la frase en filtros exactos en 0,49 s." data-en="This search turns the sentence into exact filters in 0.49 s.">Este buscador convierte la frase en filtros exactos en 0,49 s.</p>
           <p class="hilo-tech">Laravel · Shadow DOM · LLMs</p>
           <div class="hilo-actions"><button type="button" class="pill-action solid" data-hilo-case="aisearch" data-es="Ver el caso" data-en="Read the case">Ver el caso</button><a class="pill-action" href="./apps/buscador-ia/index.html" target="_blank" rel="noopener noreferrer" data-es="Probar la demo ↗" data-en="Try the demo ↗">Probar la demo ↗</a></div>
         </div>
       </div>
-      <div class="hilo-beat proj right" data-a="16.85" data-b="17.85" data-proj="miaustico">
+      <div class="hilo-beat proj wall" data-a="16.85" data-b="17.85" data-proj="miaustico">
         <div class="hilo-in">
           <h3 class="hilo-h" data-es="Miaustico" data-en="Miaustico">Miaustico</h3>
-          <p class="hilo-p" data-es="Gramática española con batallas en directo. Se usa en dos programas universitarios." data-en="Spanish grammar with live battles. Used in two university programmes.">Gramática española con batallas en directo. Se usa en dos programas universitarios.</p>
+          <p class="hilo-p why" data-es="Practicar gramática se hace repetitivo, y pedir un email a cada alumno frena su uso." data-en="Grammar practice gets repetitive, and asking every student for an email slows adoption.">Practicar gramática se hace repetitivo, y pedir un email a cada alumno frena su uso.</p>
+          <p class="hilo-p" data-es="Entran con un PIN y compiten en directo. Se usa en dos programas universitarios." data-en="They join with a PIN and compete live. Used in two university programmes.">Entran con un PIN y compiten en directo. Se usa en dos programas universitarios.</p>
           <p class="hilo-tech">Next.js · Supabase Realtime</p>
           <div class="hilo-actions"><button type="button" class="pill-action solid" data-hilo-case="miaustico" data-es="Ver el caso" data-en="Read the case">Ver el caso</button><a class="pill-action" href="https://www.miaustico.com" target="_blank" rel="noopener noreferrer" data-es="miaustico.com ↗" data-en="miaustico.com ↗">miaustico.com ↗</a></div>
         </div>
       </div>
-      <div class="hilo-beat proj left" data-a="18.0" data-b="19.0" data-proj="casete">
+      <div class="hilo-beat proj wall" data-a="18.0" data-b="19.0" data-proj="casete">
         <div class="hilo-in">
           <h3 class="hilo-h" data-es="Casete" data-en="Casete">Casete</h3>
-          <p class="hilo-p" data-es="El notch del MacBook, convertido en reproductor, bandeja de archivos y calendario." data-en="The MacBook notch, turned into a player, file shelf and calendar.">El notch del MacBook, convertido en reproductor, bandeja de archivos y calendario.</p>
+          <p class="hilo-p why" data-es="El notch del MacBook es espacio muerto en la pantalla." data-en="The MacBook notch is dead space on the screen.">El notch del MacBook es espacio muerto en la pantalla.</p>
+          <p class="hilo-p" data-es="Casete lo convierte en reproductor, bandeja de archivos y calendario." data-en="Casete turns it into a player, file shelf and calendar.">Casete lo convierte en reproductor, bandeja de archivos y calendario.</p>
           <p class="hilo-tech">SwiftUI · AppKit</p>
           <div class="hilo-actions"><button type="button" class="pill-action solid" data-hilo-case="casete" data-es="Ver el caso" data-en="Read the case">Ver el caso</button><a class="pill-action" href="./casete/index.html" target="_blank" rel="noopener noreferrer" data-es="Web de Casete ↗" data-en="Casete site ↗">Web de Casete ↗</a></div>
         </div>
       </div>
-      <div class="hilo-beat proj right" data-a="19.15" data-b="20.15" data-proj="kpg">
+      <div class="hilo-beat proj wall" data-a="19.15" data-b="20.15" data-proj="kpg">
         <div class="hilo-in">
           <h3 class="hilo-h" data-es="KPG Race Parts" data-en="KPG Race Parts">KPG Race Parts</h3>
-          <p class="hilo-p" data-es="Tienda de recambios de competición: del box al e-commerce." data-en="A motorsport parts store: from the pit box to e-commerce.">Tienda de recambios de competición: del box al e-commerce.</p>
+          <p class="hilo-p why" data-es="Una plantilla estándar no enseña bien una pieza de competición." data-en="A standard template doesn’t show a race part properly.">Una plantilla estándar no enseña bien una pieza de competición.</p>
+          <p class="hilo-p" data-es="La tienda lleva 9 secciones propias sobre Shopify, hechas para producto técnico." data-en="The store has 9 custom Shopify sections, built for technical products.">La tienda lleva 9 secciones propias sobre Shopify, hechas para producto técnico.</p>
           <p class="hilo-tech">Shopify · Liquid</p>
           <div class="hilo-actions"><button type="button" class="pill-action solid" data-hilo-case="kpg" data-es="Ver el caso" data-en="Read the case">Ver el caso</button><a class="pill-action" href="https://kpgraceparts.es" target="_blank" rel="noopener noreferrer" data-es="kpgraceparts.es ↗" data-en="kpgraceparts.es ↗">kpgraceparts.es ↗</a></div>
         </div>
@@ -351,8 +357,8 @@
             <span data-es="Ver proyectos" data-en="See projects">Ver proyectos</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
           </a>
-          <a href="mailto:roger.gonzalbo8@gmail.com" class="btn-secondary-pill">
-            <span data-es="Escríbeme" data-en="Email me">Escríbeme</span>
+          <a href="#cv" class="btn-secondary-pill">
+            <span data-es="Ver experiencia" data-en="See experience">Ver experiencia</span>
           </a>
           <a href="#stage" class="hero-text-link hide-mobile" id="enterMacCta">
             <span data-es="o abre mi MacBook 3D ↓" data-en="or open my 3D MacBook ↓">o abre mi MacBook 3D ↓</span>
@@ -680,7 +686,7 @@
               <li><button type="button" class="ph-app" data-live-open="casete"><img src="./assets/macos/apps/casete.svg?v=2" alt="" width="60" height="60" loading="lazy" decoding="async"><span>Casete</span></button></li>
           </ul>
           <div class="ph-dock">
-            <a class="ph-app" href="mailto:roger.gonzalbo8@gmail.com" aria-label="Escríbeme por correo" data-es-aria-label="Escríbeme por correo" data-en-aria-label="Email me"><img src="./assets/macos/mail.webp" alt="" width="60" height="60" loading="lazy" decoding="async"></a>
+            <a class="ph-app" href="mailto:roger.gonzalbo8@gmail.com" aria-label="Correo" data-es-aria-label="Correo" data-en-aria-label="Mail"><img src="./assets/macos/mail.webp" alt="" width="60" height="60" loading="lazy" decoding="async"></a>
             <a class="ph-app" href="./assets/cv/Roger_Gonzalbo_CV_es_Design.pdf" data-es-href="./assets/cv/Roger_Gonzalbo_CV_es_Design.pdf" data-en-href="./assets/cv/Roger_Gonzalbo_CV_en_Design.pdf" download aria-label="Descargar CV en PDF" data-es-aria-label="Descargar CV en PDF" data-en-aria-label="Download CV as PDF"><img src="./assets/macos/finder.webp" alt="" width="60" height="60" loading="lazy" decoding="async"></a>
             <a class="ph-app" href="https://github.com/rogergongas8" target="_blank" rel="noopener noreferrer" aria-label="GitHub (se abre en otra pestaña)" data-es-aria-label="GitHub (se abre en otra pestaña)" data-en-aria-label="GitHub (opens in a new tab)"><img src="./assets/macos/terminal.webp" alt="" width="60" height="60" loading="lazy" decoding="async"></a>
           </div>
@@ -1081,7 +1087,7 @@
         <a class="chapter-next" href="#contact">
           <span class="chapter-next-k" data-es="Para terminar" data-en="To wrap up">Para terminar</span>
           <span class="chapter-next-bar" aria-hidden="true"><i></i></span>
-          <span class="chapter-next-t" data-es="¿Hablamos?" data-en="Let’s talk?">¿Hablamos?</span>
+          <span class="chapter-next-t" data-es="Dónde estoy hoy" data-en="Where I am today">Dónde estoy hoy</span>
           <span class="chapter-next-arrow" aria-hidden="true">↓</span>
         </a>
       </div>
@@ -1092,51 +1098,13 @@
     <div class="container">
       <div class="contact-shell">
         <div class="contact-lead">
-          <div class="hero-loc-pill open-to-work">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span data-es="Abierto a nuevas oportunidades · Barcelona / Remoto" data-en="Open to new opportunities · Barcelona / Remote">Abierto a nuevas oportunidades · Barcelona / Remoto</span>
-          </div>
-          <h2 class="footer-cta-title" id="contactHeading" data-es-html="¿Tienes un puesto o un proyecto en mente? Hablemos." data-en-html="Got a role or a project in mind? Let’s talk.">
-            ¿Tienes un puesto o un proyecto en mente? Hablemos.
-          </h2>
-          <p class="contact-sub"
-             data-es="Respondo rápido por correo o LinkedIn. Si buscas un ingeniero Full-Stack con foco en producto, interfaces cuidadas e integración práctica de IA, escríbeme directamente."
-             data-en="I reply quickly by email or LinkedIn. If you’re looking for a Full-Stack engineer focused on product craft, sharp UI and practical AI integration, reach out directly.">
-            Respondo rápido por correo o LinkedIn. Si buscas un ingeniero Full-Stack con foco en producto, interfaces cuidadas e integración práctica de IA, escríbeme directamente.
-          </p>
-
-          <div class="action-row contact-actions">
-            <a href="mailto:roger.gonzalbo8@gmail.com?subject=Hola%20Roger" class="btn-primary-pill" style="min-height:48px;">
-              <span data-es="Enviar correo" data-en="Send email">Enviar correo</span>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-            <button type="button" class="btn-secondary-pill copy-email-btn" style="min-height:48px;">
-              <span data-es="Copiar email" data-en="Copy email">Copiar email</span>
-            </button>
-            <a href="/assets/cv/Roger_Gonzalbo_CV_es_Design.pdf" download
-               data-es-href="/assets/cv/Roger_Gonzalbo_CV_es_Design.pdf" data-en-href="/assets/cv/Roger_Gonzalbo_CV_en_Design.pdf"
-               class="btn-secondary-pill" style="min-height:48px;">
-              <span data-es="Descargar CV ↓" data-en="Download CV ↓">Descargar CV ↓</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="contact-cards">
-          <a href="mailto:roger.gonzalbo8@gmail.com" class="contact-channel">
-            <span class="contact-ch-label" data-es="Correo directo" data-en="Direct email">Correo directo</span>
-            <strong class="contact-ch-value">roger.gonzalbo8@gmail.com</strong>
-            <span class="contact-ch-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a href="https://www.linkedin.com/in/rogergongas8" target="_blank" rel="noopener noreferrer" class="contact-channel">
-            <span class="contact-ch-label">LinkedIn</span>
-            <strong class="contact-ch-value">linkedin.com/in/rogergongas8</strong>
-            <span class="contact-ch-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a href="https://github.com/rogergongas8" target="_blank" rel="noopener noreferrer" class="contact-channel">
-            <span class="contact-ch-label">GitHub</span>
-            <strong class="contact-ch-value">github.com/rogergongas8</strong>
-            <span class="contact-ch-arrow" aria-hidden="true">↗</span>
-          </a>
+          <h2 class="footer-cta-title" id="contactHeading" data-es="Sigo desmontando cosas." data-en="Still taking things apart.">Sigo desmontando cosas.</h2>
+          <p class="contact-sub" data-es="Hoy, como Software Engineer en Quadis, en Barcelona." data-en="These days, as a Software Engineer at Quadis, in Barcelona.">Hoy, como Software Engineer en Quadis, en Barcelona.</p>
+          <ul class="end-links">
+            <li><a href="https://github.com/rogergongas8" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/rogergongas8" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="mailto:roger.gonzalbo8@gmail.com" data-es="Correo" data-en="Email">Correo</a></li>
+          </ul>
         </div>
       </div>
 
@@ -1152,7 +1120,7 @@
 
   <nav class="hilo-rail" id="hiloRail" aria-label="Capítulos" data-es-aria-label="Capítulos" data-en-aria-label="Chapters">
     <span class="hilo-rail-line" aria-hidden="true"><b></b></span>
-    <ol><li><button type="button" class="hilo-knot" data-go="top"><i aria-hidden="true"></i><span data-es="Inicio" data-en="Start">Inicio</span></button></li><li><button type="button" class="hilo-knot" data-go="u:2.9"><i aria-hidden="true"></i><span data-es="La moto" data-en="The bike">La moto</span></button></li><li><button type="button" class="hilo-knot" data-go="u:6.1"><i aria-hidden="true"></i><span data-es="El despiece" data-en="The teardown">El despiece</span></button></li><li><button type="button" class="hilo-knot" data-go="cv"><i aria-hidden="true"></i><span data-es="Quadis" data-en="Quadis">Quadis</span></button></li><li><button type="button" class="hilo-knot" data-go="work"><i aria-hidden="true"></i><span data-es="Proyectos" data-en="Projects">Proyectos</span></button></li><li><button type="button" class="hilo-knot" data-go="mac"><i aria-hidden="true"></i><span data-es="El MacBook" data-en="The MacBook">El MacBook</span></button></li><li><button type="button" class="hilo-knot" data-go="contact"><i aria-hidden="true"></i><span data-es="Contacto" data-en="Contact">Contacto</span></button></li></ol>
+    <ol><li><button type="button" class="hilo-knot" data-go="top"><i aria-hidden="true"></i><span data-es="Inicio" data-en="Start">Inicio</span></button></li><li><button type="button" class="hilo-knot" data-go="u:2.9"><i aria-hidden="true"></i><span data-es="La moto" data-en="The bike">La moto</span></button></li><li><button type="button" class="hilo-knot" data-go="u:6.1"><i aria-hidden="true"></i><span data-es="El despiece" data-en="The teardown">El despiece</span></button></li><li><button type="button" class="hilo-knot" data-go="cv"><i aria-hidden="true"></i><span data-es="Quadis" data-en="Quadis">Quadis</span></button></li><li><button type="button" class="hilo-knot" data-go="work"><i aria-hidden="true"></i><span data-es="Proyectos" data-en="Projects">Proyectos</span></button></li><li><button type="button" class="hilo-knot" data-go="mac"><i aria-hidden="true"></i><span data-es="El MacBook" data-en="The MacBook">El MacBook</span></button></li><li><button type="button" class="hilo-knot" data-go="contact"><i aria-hidden="true"></i><span data-es="Hoy" data-en="Today">Hoy</span></button></li></ol>
   </nav>
   <button type="button" class="hilo-mode" id="hiloMode"><span class="m-read" data-es="Modo lectura" data-en="Reading mode">Modo lectura</span><span class="m-trip" data-es="Ver en 3D" data-en="View in 3D">Ver en 3D</span></button>
   <dialog class="hilo-dossier" id="hiloDossier" aria-label="Detalle" data-es-aria-label="Detalle" data-en-aria-label="Details">
@@ -1160,25 +1128,24 @@
     <div class="hilo-dossier-body" id="hiloDossierBody"></div>
   </dialog>
 
-  <div class="toast" id="copyToast" role="status" aria-live="polite">roger.gonzalbo8@gmail.com copiado</div>
 
   <!-- Three.js r160 + GSAP 3.12.5 + ScrollTrigger -->
-  <script src="./assets/mac/i18n.js?v=20261221a" defer></script>
-  <script src="./assets/mac/apps.js?v=20261221a" defer></script>
+  <script src="./assets/mac/i18n.js?v=20261222v" defer></script>
+  <script src="./assets/mac/apps.js?v=20261222v" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 
   <script src="./assets/js/quality.js?v=02f1eed7" defer></script>
-  <script src="./assets/js/hilo-boot.js?v=20261222c" defer></script>
-  <script src="./assets/js/site.js?v=20261222c" defer></script>
+  <script src="./assets/js/hilo-boot.js?v=20261222v" defer></script>
+  <script src="./assets/js/site.js?v=20261222v" defer></script>
   <script src="./assets/js/motion.js?v=20261221a" defer></script>
-  <script src="./assets/mac/system.js?v=20261221a" defer></script>
+  <script src="./assets/mac/system.js?v=20261222v" defer></script>
   <script src="./assets/js/phone-apps.js?v=20261221a" defer></script>
-  <script src="./assets/js/wow.js?v=20261222c" defer></script>
-  <script src="./assets/js/hilo-box.js?v=20261222c" defer></script>
-  <script src="./assets/js/hilo-scenes.js?v=20261222c" defer></script>
-  <script src="./assets/js/hilo.js?v=20261222c" defer></script>
+  <script src="./assets/js/wow.js?v=20261222v" defer></script>
+  <script src="./assets/js/hilo-box.js?v=20261222v" defer></script>
+  <script src="./assets/js/hilo-scenes.js?v=20261222v" defer></script>
+  <script src="./assets/js/hilo.js?v=20261222v" defer></script>
   <script src="./assets/js/lazy-media.js" defer></script>
 </body>
 </html>

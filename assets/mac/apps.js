@@ -147,13 +147,13 @@
     { id: 'n1', text: 'Sobre mí\nRoger Gonzalbo, ingeniero de software en Barcelona. Trabajo en Quadis con Laravel, PHP y Vue, y fuera de la jornada construyo agentes de IA y apps nativas para macOS.\n\nAntes de programar fui mecánico de competición seis temporadas en el Mundial JuniorGP: de ahí viene mi obsesión por los detalles que nadie ve.' },
     { id: 'n2', text: 'Stack\nSwift 6 y SwiftUI, Laravel y PHP, Vue y Nuxt, React y Next.js, TypeScript, Python, Postgres, Docker y Vercel.\nIA y seguridad: Claude, MCP, qstack, Ollama, Groq y OpenRouter.' },
     { id: 'n3', text: 'Proyectos\n• qstack: gobernanza IA, firewall de políticas MCP y laboratorio Red-Team.\n• AgentWorld: sala de control de agentes CLI para macOS.\n• Buscador IA: frases reales a filtros de catálogo (0 % alucinación).\n• BcnMap: Barcelona en directo con asistente de movilidad.\n• Miaustico: app para practicar los pasados en español.\n• KPG Race Parts: tienda Shopify a medida.\n• Casete: HUD en el notch del MacBook.' },
-    { id: 'n4', text: 'Contacto\n' + EMAIL + '\n' + LINKEDIN.replace('https://www.', '') + '\n\nEscribe aquí lo que quieras: esta nota se guarda en tu navegador.' }
+    { id: 'n4', text: 'Enlaces\n' + EMAIL + '\n' + LINKEDIN.replace('https://www.', '') + '\n\nEscribe aquí lo que quieras: esta nota se guarda en tu navegador.' }
   ];
   const DEFAULT_NOTES_EN = [
     { id: 'n1', text: 'About me\nRoger Gonzalbo, software engineer in Barcelona. I work at Quadis with Laravel, PHP and Vue, and after hours I build AI agents and native macOS apps.\n\nBefore coding I spent six seasons as a racing mechanic in the JuniorGP World Championship: that is where my obsession with the details nobody sees comes from.' },
     { id: 'n2', text: 'Stack\nSwift 6 and SwiftUI, Laravel and PHP, Vue and Nuxt, React and Next.js, TypeScript, Python, Postgres, Docker and Vercel.\nAI & Security: Claude, MCP, qstack, Ollama, Groq and OpenRouter.' },
     { id: 'n3', text: 'Projects\n• qstack: AI agent governance, MCP policy firewall and Red-Team lab.\n• AgentWorld: a control room for CLI coding agents on macOS.\n• AI car search: plain sentences into catalogue filters (0% hallucination).\n• BcnMap: live Barcelona with a mobility assistant.\n• Miaustico: an app to practise Spanish past tenses.\n• KPG Race Parts: a custom Shopify store.\n• Casete: a HUD in the MacBook notch.' },
-    { id: 'n4', text: 'Contact\n' + EMAIL + '\n' + LINKEDIN.replace('https://www.', '') + '\n\nWrite whatever you like here: this note is saved in your browser.' }
+    { id: 'n4', text: 'Links\n' + EMAIL + '\n' + LINKEDIN.replace('https://www.', '') + '\n\nWrite whatever you like here: this note is saved in your browser.' }
   ];
   function loadNotes() { try { const v = JSON.parse(localStorage.getItem(NOTE_KEY)); if (Array.isArray(v) && v.length) return v; } catch (_) {} return (document.documentElement.lang === 'en' ? DEFAULT_NOTES_EN : DEFAULT_NOTES).map(n => ({ ...n })); }
   function saveNotes(n) { try { localStorage.setItem(NOTE_KEY, JSON.stringify(n)); } catch (_) {} }
@@ -226,8 +226,7 @@
         cv: () => CVS.forEach(([f, n]) => link('↓ ' + n, './assets/cv/' + f)),
         open: a => { const k = find((a || '').toLowerCase()); if (k) { line('Abriendo ' + ctx.projects[k].menu + '…'); setTimeout(() => ctx.open(k), 350); } else line('open: no encuentro «' + (a || '') + '». Prueba: ' + names.join(', ')); },
         sudo: a => {
-          if (/^hire\s+roger/i.test(a || '')) { ['[sudo] contraseña para recruiter: ••••••••', '✓ Permisos concedidos.', 'Preparando correo para Roger…'].forEach((t, i) => setTimeout(() => line(t, i === 1 ? 'tm-ok' : ''), i * 420)); setTimeout(() => ctx.open('mail'), 1400); }
-          else line('Buen intento. Aquí no hay permisos de administrador. (¿Has probado sudo hire roger?)');
+          line('Buen intento. Aquí no hay permisos de administrador.'); void a;
         },
         neofetch: () => [
           ['  ██████   ██████    ', 'roger@macbook'],
@@ -238,9 +237,9 @@
           ['                     ', 'Shell: zsh + mucho café'],
           ['                     ', 'Stack: Laravel · PHP · Vue · Swift · TypeScript'],
           ['                     ', 'IA: Claude · MCP · Ollama · Groq'],
-          ['                     ', 'Contacto: ' + EMAIL]
+          ['                     ', 'Correo: ' + EMAIL]
         ].forEach(([a, b]) => line(a + T(b), 'tm-neo')),
-        brew: a => line(/install\s+roger/i.test(a || '') ? '🍺  roger ya está instalado y actualizado. Ejecuta: sudo hire roger' : 'Uso: brew install roger'),
+        brew: a => line(/install\s+roger/i.test(a || '') ? '🍺  roger ya está instalado y actualizado.' : 'Uso: brew install roger'),
         exit: () => { line('Cerrando sesión…'); setTimeout(() => window.MacWM?.close('terminal'), 400); },
         rm: a => line(/-rf\s+\/?$/.test((a || '').trim()) ? 'Ni se te ocurra. 😅' : 'rm: aquí no se borra nada'),
         coffee: () => line('☕  Rellenando… listo. Productividad +20 %.')
@@ -283,15 +282,10 @@
 
   /* ---------- Mail ---------- */
   const mail = {
-    menu: 'Mail', bar: 'Nuevo mensaje',
+    menu: 'Mail', bar: 'Roger Gonzalbo',
     build(el) {
-      const subj = h('input', { class: 'ml-in', value: T('Hola Roger'), 'aria-label': 'Asunto' });
-      const body = h('textarea', { class: 'ml-body', 'aria-label': 'Mensaje', placeholder: 'Cuéntame qué necesitas…' });
-      const send = h('button', { type: 'button', class: 'ml-send', text: 'Enviar', onclick: () => { location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subj.value) + '&body=' + encodeURIComponent(body.value); } });
-      el.append(h('div', { class: 'ml' },
-        h('div', { class: 'ml-row' }, h('label', { text: 'Para:' }), h('span', { class: 'ml-to', text: EMAIL })),
-        h('div', { class: 'ml-row' }, h('label', { text: 'Asunto:' }), subj), body,
-        h('div', { class: 'ml-foot' }, h('small', { text: 'Se abrirá tu app de correo con el mensaje listo.' }), send)));
+      const row = (k, t, u) => h('div', { class: 'ml-row' }, h('label', { text: k }), h('a', { class: 'ml-to', href: u, target: '_blank', rel: 'noopener noreferrer', text: t }));
+      el.append(h('div', { class: 'ml' }, row('Correo:', EMAIL, 'mailto:' + EMAIL), row('LinkedIn:', LINKEDIN.replace('https://www.', ''), LINKEDIN)));
     }
   };
 

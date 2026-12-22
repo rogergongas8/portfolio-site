@@ -58,7 +58,7 @@ html.hilo .stack-constellation { opacity: var(--hero-o, 1) !important; }
   --ink: #F2F4F5; --body: #CBD1D5; --muted: #98A0A7; --subtle: #626A71; --border: rgba(226, 233, 240, 0.10); --border-strong: rgba(226, 233, 240, 0.20);
   --accent: #FF6A3D; --accent-soft: rgba(255, 106, 61, 0.13); --cta-bg: #F2F4F5; --cta-ink: #0E1012; --veil: 8, 9, 10;
 }
-html.hilo-luz .hilo-beats, html.hilo-in.hilo-luz .site-header, html.hilo-in.hilo-luz .hilo-rail, html.hilo-in.hilo-luz .hilo-mode, html.hilo-in.hilo-luz .ai-fab {
+html.hilo-luz .hilo-beats, html.hilo-in.hilo-luz-top .site-header, html.hilo-in.hilo-luz .hilo-rail, html.hilo-in.hilo-luz .hilo-mode, html.hilo-in.hilo-luz .ai-fab {
   --bg: #E2E5E7; --surface: #F6F7F8; --surface-2: #FFFFFF; --glass: rgba(248, 249, 250, 0.78); --glass-strong: rgba(250, 251, 251, 0.94);
   --ink: #111416; --body: #30363B; --muted: #525B62; --subtle: #8A939A; --border: rgba(17, 22, 26, 0.10); --border-strong: rgba(17, 22, 26, 0.20);
   --accent: #B8330A; --accent-soft: rgba(184, 51, 10, 0.09); --cta-bg: #111416; --cta-ink: #F6F7F8; --veil: 226, 229, 231; --shadow-elev: 0 6px 22px rgba(17, 22, 26, 0.10);
@@ -88,6 +88,25 @@ html.hilo-luz .hilo-beats, html.hilo-in.hilo-luz .site-header, html.hilo-in.hilo
 .hilo-h.big { font-size: clamp(36px, 5vw, 78px); line-height: 1; letter-spacing: -0.042em; }
 .hilo-p { margin: 18px 0 0; max-width: 44ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; color: var(--body); }
 .hilo-beat.center .hilo-p { margin-inline: auto; }
+.hilo-beat.lead .hilo-h { font-size: clamp(36px, 4.1vw, 72px); letter-spacing: -0.045em; line-height: 0.98; }
+/* Muro: el texto va en una franja bajo la pantalla */
+@media (min-width: 721px) and (min-aspect-ratio: 9/10) {
+  /* Principales: texto arriba y, debajo, el objeto del proyecto; el fondo ya es liso y no hace falta velo */
+  .hilo-beat.lead { align-items: flex-start; padding-top: max(112px, 19vh); }
+  .hilo-beat.lead .hilo-in::before { display: none; }
+  .hilo-beat.lead[data-proj="aisearch"] .hilo-h { font-size: clamp(32px, 3.7vw, 62px); }
+  .hilo-beat.wall { align-items: flex-end; justify-content: center; padding-bottom: 92px; }
+  .hilo-beat.wall .hilo-in { width: min(1120px, 100%); max-width: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: clamp(24px, 3.6vw, 56px); align-items: center; }
+  .hilo-beat.wall .hilo-in::before { inset: -34px -90px -60px; background: linear-gradient(rgba(var(--veil), 0), rgba(var(--veil), 0.97) 30px); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .hilo-beat.wall .hilo-h { grid-row: 1 / 3; white-space: nowrap; font-size: clamp(30px, 3.4vw, 54px); }
+  .hilo-beat.wall .hilo-p { margin: 0; align-self: end; font-size: clamp(15px, 1.12vw, 17px); line-height: 1.4; }
+  .hilo-beat.wall .hilo-p.why { max-width: 46ch; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.3; }
+  .hilo-beat.wall .hilo-p.why + .hilo-p { margin-top: 5px; align-self: start; }
+  .hilo-beat.wall .hilo-tech { display: none; }
+  .hilo-beat.wall .hilo-actions { grid-column: 3; grid-row: 1 / 3; margin: 0; flex-wrap: nowrap; }
+}
+.hilo-p.why { max-width: 30ch; font-size: clamp(18px, 1.5vw, 24px); line-height: 1.32; font-weight: 560; letter-spacing: -0.012em; color: var(--ink); text-wrap: pretty; }
+.hilo-p.why + .hilo-p { margin-top: 12px; }
 .hilo-tech { margin: 14px 0 0; font-size: 14px; font-weight: 500; color: var(--muted); }
 .hilo-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 .hilo-beat.on .hilo-actions { pointer-events: auto; }
@@ -129,8 +148,7 @@ html.hilo .contact-lead { align-self: center; margin-top: 5vh; }
 html.hilo .skip-link.mac-kb-entry { position: fixed; }
 html.hilo .contact-shell { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; gap: clamp(22px, 4vh, 44px); }
 html.hilo .contact-lead { max-width: 560px; }
-html.hilo .contact-sub { margin-bottom: 20px; }
-html.hilo .contact-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+html.hilo .contact-sub { margin-bottom: 14px; }
 html.hilo .footer-colophon-right { display: none; }
 html.hilo .footer-colophon { margin-top: 20px; padding-top: 0; border: 0; }
 
@@ -162,13 +180,16 @@ html.hilo .footer-colophon { margin-top: 20px; padding-top: 0; border: 0; }
 @media (min-width: 721px) and (max-width: 900px) { .nav-pill .brand-meta, .nav-pill #cmdkTrigger { display: none; } }
 /* Tableta en vertical: pantalla arriba, texto debajo */
 @media (min-width: 721px) and (max-aspect-ratio: 9/10) {
+  .hilo-beat.proj .hilo-in::before { inset: -34px -100vw -100vh; background: linear-gradient(rgba(var(--veil), 0), rgb(var(--veil)) 34px); mask-image: none; -webkit-mask-image: none; }
+  .hilo-beat.proj { overflow: clip; }
   .hilo-beat.proj { align-items: flex-end; justify-content: flex-start; padding-bottom: 130px; }
   .hilo-beat.proj .hilo-in { width: 100%; }
   html.hilo .hero-3d-stage { width: 104vw; bottom: -1vh; }
   html.hilo .contact-lead { align-self: start; }
-  html.hilo .contact-cards { grid-template-columns: minmax(0, 1fr); max-width: 380px; }
 }
 @media (max-height: 760px) and (min-width: 721px) {
+  .hilo-beat.proj .hilo-tech { display: none; }
+  .hilo-beat.proj .hilo-actions { margin-top: 14px; }
   html.hilo .hero-studio { padding-top: 76px; }
   html.hilo .stack-constellation { display: none; }
   html.hilo .footer-cta-title { font-size: 38px; }
@@ -181,8 +202,9 @@ html.hilo .footer-colophon { margin-top: 20px; padding-top: 0; border: 0; }
   .hilo-beat.proj { align-items: flex-end; justify-content: flex-start; padding-bottom: 88px; }
   .hilo-beat.proj .hilo-in { width: 100%; }
   .hilo-beat.proj .hilo-p { margin-top: 10px; }
-  .hilo-beat.proj .hilo-tech { margin-top: 8px; }
+  .hilo-beat.proj .hilo-tech { display: none; }
   .hilo-beat.proj .hilo-actions { margin-top: 16px; }
+  .hilo-beat.proj .hilo-p.why { max-width: none; font-size: 17px; }
   .hilo-h { font-size: clamp(27px, 7.8vw, 36px); }
   .hilo-h.big { font-size: clamp(36px, 11vw, 52px); }
   html.hilo .hilo-rail { left: 50%; bottom: 8px; width: calc(100vw - 32px); }
@@ -203,9 +225,6 @@ html.hilo .footer-colophon { margin-top: 20px; padding-top: 0; border: 0; }
   html.hilo .site-footer > .container { position: relative; }
   html.hilo .contact-shell { grid-template-rows: 1fr; }
   html.hilo .contact-lead { align-self: end; margin: 0; width: 100%; }
-  html.hilo .contact-sub, html.hilo .footer-colophon, html.hilo .contact-cards { display: none; }
+  html.hilo .footer-colophon { display: none; }
   html.hilo .footer-cta-title { font-size: 31px; }
-  html.hilo .contact-actions { margin-bottom: 0; width: 100%; }
-  html.hilo .contact-actions .btn-primary-pill { width: 100%; }
-  html.hilo .contact-actions .btn-secondary-pill { width: auto; flex: 1; }
 }

@@ -1,5 +1,5 @@
 /* =====================================================
-   WOW LAYER: Command Palette (⌘K), Roger AI & Job-Fit Analyzer,
+   WOW LAYER: Command Palette (⌘K), Roger AI,
    Tactile Sound Toggle, and Live GitHub macOS Widget
    ===================================================== */
 
@@ -184,7 +184,7 @@
   color: var(--muted);
 }
 
-/* Roger AI & Job-Fit Analyzer Modal */
+/* Roger AI Modal */
 .ai-modal {
   width: min(680px, 100%);
   max-height: min(82vh, 720px);
@@ -237,28 +237,6 @@
 }
 .ai-close:hover { color: var(--ink); background: var(--accent-soft); }
 
-.ai-tabs {
-  display: flex;
-  gap: 6px;
-  padding: 10px 20px;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-2);
-}
-.ai-tab {
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--muted);
-  border: 1px solid transparent;
-  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
-}
-.ai-tab:hover { color: var(--ink); }
-.ai-tab.active {
-  background: var(--surface);
-  color: var(--ink);
-  border-color: var(--border-strong);
-}
 
 .ai-body {
   flex: 1;
@@ -355,59 +333,6 @@
   flex-shrink: 0;
 }
 
-/* Job-Fit Analyzer Pane */
-.fit-textarea {
-  width: 100%;
-  min-height: 118px;
-  padding: 13px 14px;
-  border-radius: 14px;
-  resize: vertical;
-  background: var(--surface-2);
-  border: 1px solid var(--border-strong);
-  color: var(--ink);
-  font: 400 13.5px/1.55 var(--font-sans);
-  outline: none;
-}
-.fit-textarea:focus { border-color: var(--accent); }
-.fit-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.fit-result {
-  padding: 16px;
-  border-radius: 16px;
-  background: var(--surface-2);
-  border: 1px solid var(--border-strong);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.fit-score-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.fit-score-num {
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--accent);
-}
-.fit-bar { height: 7px; border-radius: 999px; background: rgba(146, 137, 125, 0.18); overflow: hidden; }
-.fit-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--emerald)); transition: width 480ms var(--ease-out); }
-.fit-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.fit-chip-hit {
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  background: color-mix(in srgb, var(--emerald) 18%, transparent);
-  color: var(--emerald);
-  border: 1px solid color-mix(in srgb, var(--emerald) 38%, transparent);
-}
-.fit-chip-miss {
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  background: rgba(146, 137, 125, 0.14);
-  color: var(--muted);
-}
 
 /* Live GitHub Activity Widget inside macOS Sequoia Desktop */
 .gh-widget-head {
